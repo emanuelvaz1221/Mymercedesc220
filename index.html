@@ -25,6 +25,9 @@
       --green: #22c55e;
       --teal: #14b8a6;
       --amber: #f59e0b;
+      --indigo: #818cf8;
+      --pink: #f472b6;
+      --emerald: #34d399;
       --red: #ef4444;
       --radius: 16px;
     }
@@ -42,7 +45,7 @@
       color: var(--text);
       line-height: 1.45;
       min-height: 100vh;
-      padding-bottom: 90px;
+      padding-bottom: 92px;
     }
 
     .app-container {
@@ -184,6 +187,11 @@
       border-color: #543d1a;
     }
 
+    .stat-box.docs-box {
+      background: linear-gradient(145deg, #1b1d33, #131922);
+      border-color: #363c6b;
+    }
+
     .stat-label {
       font-size: 0.72rem;
       color: var(--muted);
@@ -193,7 +201,7 @@
     }
 
     .stat-value {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: #fff;
     }
@@ -201,11 +209,54 @@
     .stat-sub {
       font-size: 0.72rem;
       color: var(--muted);
-      margin-top: 2px;
-      line-height: 1.3;
+      margin-top: 3px;
+      line-height: 1.35;
     }
 
-    /* Forms & Segmented Toggle */
+    /* Validades Documentação */
+    .validity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .validity-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .validity-chip .v-title {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .validity-chip .v-date {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--silver);
+    }
+
+    .validity-chip.warn {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .validity-chip.warn .v-date { color: #fbbf24; }
+
+    .validity-chip.expired {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .validity-chip.expired .v-date { color: #f87171; }
+
+    /* Forms & Segmented Toggles */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -255,13 +306,18 @@
       border: 1px solid var(--border);
     }
 
+    .segmented-toggle.three {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
     .seg-btn {
       background: transparent;
       border: none;
       color: var(--muted);
-      padding: 9px 10px;
+      padding: 9px 6px;
       border-radius: 9px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
@@ -279,21 +335,41 @@
       border: 1px solid rgba(245, 158, 11, 0.4);
     }
 
+    .seg-btn.active-insurance {
+      background: rgba(129, 140, 248, 0.22);
+      color: #a5b4fc;
+      border: 1px solid rgba(129, 140, 248, 0.45);
+    }
+
+    .seg-btn.active-iuc {
+      background: rgba(244, 114, 182, 0.2);
+      color: #f9a8d4;
+      border: 1px solid rgba(244, 114, 182, 0.45);
+    }
+
+    .seg-btn.active-inspection {
+      background: rgba(52, 211, 153, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+
     /* Filter Pills */
     .filter-pills {
       display: flex;
       gap: 6px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .pill-btn {
       flex: 1;
+      min-width: 70px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 7px 8px;
+      padding: 7px 6px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -305,9 +381,10 @@
     }
 
     .helper-text {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: var(--accent);
       margin-top: 2px;
+      line-height: 1.35;
     }
 
     .btn-primary {
@@ -409,7 +486,11 @@
     .badge-fuel { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
     .badge-maint { background: rgba(20, 184, 166, 0.16); color: #2dd4bf; }
     .badge-repair { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+    .badge-insurance { background: rgba(129, 140, 248, 0.18); color: #a5b4fc; }
+    .badge-iuc { background: rgba(244, 114, 182, 0.18); color: #f9a8d4; }
+    .badge-inspection { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
     .badge-avg { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+    .badge-pending { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
 
     .action-btn {
       background: none;
@@ -461,12 +542,12 @@
     .month-breakdown {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px 12px;
       font-size: 0.74rem;
       color: var(--muted);
     }
 
-    /* Bottom Navigation */
+    /* Bottom Navigation (4 Abas) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -475,9 +556,9 @@
       background: rgba(15, 18, 24, 0.95);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
       z-index: 100;
     }
 
@@ -489,10 +570,10 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 600;
       cursor: pointer;
-      padding: 4px 12px;
+      padding: 4px 2px;
     }
 
     .nav-btn.active {
@@ -500,7 +581,7 @@
     }
 
     .nav-icon {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
     }
 
     .tab-section {
@@ -590,7 +671,7 @@
         <div class="stat-box highlight">
           <div class="stat-label" id="home-current-month-label">Mês Selecionado</div>
           <div class="stat-value" id="home-month-total">0,00 €</div>
-          <div class="stat-sub" id="home-month-split">Comb: 0 € • Manut: 0 € • Rep: 0 €</div>
+          <div class="stat-sub" id="home-month-split">Comb: 0 € • Ofic: 0 € • Docs: 0 €</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Total Acumulado</div>
@@ -639,12 +720,12 @@
               <input type="date" id="fuel-date" required />
             </div>
             <div class="form-group">
-              <label for="fuel-odo">Quilómetros (Odómetro)</label>
-              <input type="number" id="fuel-odo" placeholder="Ex: 215400" min="1" step="1" required oninput="updateFuelPreview()" />
+              <label for="fuel-odo">Quilómetros (opcional)</label>
+              <input type="number" id="fuel-odo" placeholder="Ex: 215400" min="1" step="1" oninput="updateFuelPreview()" />
             </div>
             <div class="form-group">
-              <label for="fuel-liters">Litros (L)</label>
-              <input type="number" id="fuel-liters" placeholder="Ex: 52.4" min="0.1" step="0.01" required oninput="updateFuelPreview()" />
+              <label for="fuel-liters">Litros (opcional)</label>
+              <input type="number" id="fuel-liters" placeholder="Ex: 52.4" min="0.1" step="0.01" oninput="updateFuelPreview()" />
             </div>
             <div class="form-group">
               <label for="fuel-cost">Valor (€)</label>
@@ -652,7 +733,7 @@
             </div>
             <div class="form-group full">
               <label for="fuel-trip">Km percorridos neste depósito (opcional)</label>
-              <input type="number" id="fuel-trip" placeholder="Automático se já tiveres um registo anterior" min="1" step="1" oninput="updateFuelPreview()" />
+              <input type="number" id="fuel-trip" placeholder="Automático se colocares o odómetro" min="1" step="1" oninput="updateFuelPreview()" />
               <div class="helper-text" id="fuel-preview-text"></div>
             </div>
           </div>
@@ -666,7 +747,7 @@
       </div>
     </section>
 
-    <!-- ABA 3: MANUTENÇÃO & REPARAÇÕES -->
+    <!-- ABA 3: OFICINA (MANUTENÇÃO & REPARAÇÕES) -->
     <section id="tab-repairs" class="tab-section">
       <div class="stats-grid">
         <div class="stat-box maint-box">
@@ -721,7 +802,7 @@
 
       <div class="card">
         <div class="card-title">
-          <span>Histórico</span>
+          <span>Histórico de Oficina</span>
           <span id="office-grand-total" style="font-size: 0.8rem; color: var(--silver);">Total: 0,00 €</span>
         </div>
         <div class="filter-pills">
@@ -732,9 +813,74 @@
         <div class="list" id="repairs-history-list"></div>
       </div>
     </section>
+
+    <!-- ABA 4: DOCUMENTAÇÃO (SEGUROS, IUC, INSPEÇÃO) -->
+    <section id="tab-docs" class="tab-section">
+      <div class="stats-grid">
+        <div class="stat-box docs-box">
+          <div class="stat-label">Total Documentação</div>
+          <div class="stat-value" id="docs-total-spent">0,00 €</div>
+          <div class="stat-sub" id="docs-total-count">0 registos efetuados</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Próx. Vencimento</div>
+          <div class="stat-value" id="docs-next-due" style="font-size: 1rem;">--</div>
+          <div class="stat-sub" id="docs-next-due-label">Sem validade definida</div>
+        </div>
+      </div>
+
+      <!-- Barra de Validades Atuais -->
+      <div class="validity-grid" id="docs-validity-bar"></div>
+
+      <div class="card">
+        <div class="card-title">Registar Documentação</div>
+        <form id="doc-form" onsubmit="addDoc(event)">
+          <div class="form-group full">
+            <label>Tipo de Documento</label>
+            <input type="hidden" id="doc-type" value="insurance" />
+            <div class="segmented-toggle three">
+              <button type="button" id="add-doc-insurance" class="seg-btn active-insurance" onclick="setDocType('add', 'insurance')">🛡️ Seguro</button>
+              <button type="button" id="add-doc-iuc" class="seg-btn" onclick="setDocType('add', 'iuc')">🏛️ IUC</button>
+              <button type="button" id="add-doc-inspection" class="seg-btn" onclick="setDocType('add', 'inspection')">✅ Inspeção</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="doc-date">Data do Pagamento</label>
+              <input type="date" id="doc-date" required />
+            </div>
+            <div class="form-group">
+              <label for="doc-valid">Válido até (opcional)</label>
+              <input type="date" id="doc-valid" />
+            </div>
+            <div class="form-group">
+              <label for="doc-cost">Valor (€)</label>
+              <input type="number" id="doc-cost" placeholder="Ex: 290.00" min="0" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label for="doc-notes">Entidade / Notas (opcional)</label>
+              <input type="text" id="doc-notes" placeholder="Ex: Fidelidade / IPO" />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Guardar Documento</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Histórico de Documentação</div>
+        <div class="filter-pills">
+          <button type="button" class="pill-btn active" onclick="setDocFilter('all', this)">Todos</button>
+          <button type="button" class="pill-btn" onclick="setDocFilter('insurance', this)">🛡️ Seguro</button>
+          <button type="button" class="pill-btn" onclick="setDocFilter('iuc', this)">🏛️ IUC</button>
+          <button type="button" class="pill-btn" onclick="setDocFilter('inspection', this)">✅ Inspeção</button>
+        </div>
+        <div class="list" id="docs-history-list"></div>
+      </div>
+    </section>
   </div>
 
-  <!-- NAVEGAÇÃO INFERIOR -->
+  <!-- NAVEGAÇÃO INFERIOR (4 ABAS) -->
   <nav class="bottom-nav">
     <button class="nav-btn active" onclick="switchTab('home', this)">
       <span class="nav-icon">📊</span>
@@ -746,15 +892,56 @@
     </button>
     <button class="nav-btn" onclick="switchTab('repairs', this)">
       <span class="nav-icon">🔧</span>
-      <span>Manut. / Rep.</span>
+      <span>Oficina</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('docs', this)">
+      <span class="nav-icon">📋</span>
+      <span>Documentação</span>
     </button>
   </nav>
 
-  <!-- MODAL DE EDIÇÃO DE MANUTENÇÃO / REPARAÇÃO -->
+  <!-- MODAL DE EDIÇÃO DE ABASTECIMENTO -->
+  <div class="modal-backdrop" id="edit-fuel-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size: 1rem;">Editar Abastecimento</h3>
+        <button class="close-modal" onclick="closeEditFuelModal()">✕</button>
+      </div>
+      <form onsubmit="saveEditFuel(event)">
+        <input type="hidden" id="edit-fuel-id" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="edit-fuel-date">Data</label>
+            <input type="date" id="edit-fuel-date" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-fuel-odo">Quilómetros (opcional)</label>
+            <input type="number" id="edit-fuel-odo" placeholder="Sem km" min="1" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="edit-fuel-liters">Litros (opcional)</label>
+            <input type="number" id="edit-fuel-liters" placeholder="Sem litros" min="0.1" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="edit-fuel-cost">Valor (€)</label>
+            <input type="number" id="edit-fuel-cost" min="0.1" step="0.01" required />
+          </div>
+          <div class="form-group full">
+            <label for="edit-fuel-trip">Km percorridos (opcional)</label>
+            <input type="number" id="edit-fuel-trip" min="1" step="1" />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="margin-bottom: 8px;">Guardar Alterações</button>
+        <button type="button" class="btn-secondary" style="margin-bottom: 0;" onclick="closeEditFuelModal()">Cancelar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE EDIÇÃO DE OFICINA -->
   <div class="modal-backdrop" id="edit-repair-modal">
     <div class="modal">
       <div class="modal-header">
-        <h3 style="font-size: 1rem;">Editar Registo</h3>
+        <h3 style="font-size: 1rem;">Editar Registo de Oficina</h3>
         <button class="close-modal" onclick="closeEditRepairModal()">✕</button>
       </div>
       <form onsubmit="saveEditRepair(event)">
@@ -798,6 +985,51 @@
     </div>
   </div>
 
+  <!-- MODAL DE EDIÇÃO DE DOCUMENTAÇÃO -->
+  <div class="modal-backdrop" id="edit-doc-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size: 1rem;">Editar Documentação</h3>
+        <button class="close-modal" onclick="closeEditDocModal()">✕</button>
+      </div>
+      <form onsubmit="saveEditDoc(event)">
+        <input type="hidden" id="edit-doc-id" />
+        <input type="hidden" id="edit-doc-type" value="insurance" />
+
+        <div class="form-group full">
+          <label>Tipo de Documento</label>
+          <div class="segmented-toggle three">
+            <button type="button" id="edit-doc-insurance" class="seg-btn" onclick="setDocType('edit', 'insurance')">🛡️ Seguro</button>
+            <button type="button" id="edit-doc-iuc" class="seg-btn" onclick="setDocType('edit', 'iuc')">🏛️ IUC</button>
+            <button type="button" id="edit-doc-inspection" class="seg-btn" onclick="setDocType('edit', 'inspection')">✅ Inspeção</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="edit-doc-date">Data do Pagamento</label>
+            <input type="date" id="edit-doc-date" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-doc-valid">Válido até (opcional)</label>
+            <input type="date" id="edit-doc-valid" />
+          </div>
+          <div class="form-group">
+            <label for="edit-doc-cost">Valor (€)</label>
+            <input type="number" id="edit-doc-cost" min="0" step="0.01" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-doc-notes">Entidade / Notas</label>
+            <input type="text" id="edit-doc-notes" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-bottom: 8px;">Guardar Alterações</button>
+        <button type="button" class="btn-secondary" style="margin-bottom: 0;" onclick="closeEditDocModal()">Cancelar</button>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL DE DEFINIÇÕES / ÍCONE / BACKUP -->
   <div class="modal-backdrop" id="settings-modal">
     <div class="modal">
@@ -822,9 +1054,16 @@
   <script>
     const STORAGE_KEY = 'my_mercedes_c220_data_v1';
     const ICON_STORAGE_KEY = 'my_mercedes_c220_custom_icon_v1';
-    let appData = { fuel: [], repairs: [] };
+    let appData = { fuel: [], repairs: [], docs: [] };
     let selectedMonth = new Date().toISOString().slice(0, 7);
     let repairFilter = 'all';
+    let docFilter = 'all';
+
+    const DOC_LABELS = {
+      insurance: 'Seguro',
+      iuc: 'IUC',
+      inspection: 'Inspeção'
+    };
 
     window.addEventListener('DOMContentLoaded', () => {
       loadData();
@@ -837,6 +1076,7 @@
       const today = new Date().toISOString().slice(0, 10);
       document.getElementById('fuel-date').value = today;
       document.getElementById('repair-date').value = today;
+      document.getElementById('doc-date').value = today;
     }
 
     function loadData() {
@@ -846,14 +1086,14 @@
           appData = JSON.parse(saved);
           if (!Array.isArray(appData.fuel)) appData.fuel = [];
           if (!Array.isArray(appData.repairs)) appData.repairs = [];
-          // Compatibilidade com registos antigos sem categoria
+          if (!Array.isArray(appData.docs)) appData.docs = [];
           appData.repairs = appData.repairs.map(r => ({
             ...r,
             category: r.category === 'maintenance' ? 'maintenance' : 'repair'
           }));
         }
       } catch (e) {
-        appData = { fuel: [], repairs: [] };
+        appData = { fuel: [], repairs: [], docs: [] };
       }
     }
 
@@ -953,25 +1193,39 @@
       if (tab === 'fuel') updateFuelPreview();
     }
 
-    // Seletor Manutenção / Reparação (Add e Edit)
+    // Seletores
     function setCategory(mode, category) {
       const inputId = mode === 'add' ? 'repair-category' : 'edit-repair-category';
       const maintBtnId = mode === 'add' ? 'add-cat-maint' : 'edit-cat-maint';
       const repairBtnId = mode === 'add' ? 'add-cat-repair' : 'edit-cat-repair';
 
       document.getElementById(inputId).value = category;
-      const maintBtn = document.getElementById(maintBtnId);
-      const repairBtn = document.getElementById(repairBtnId);
+      document.getElementById(maintBtnId).className = 'seg-btn' + (category === 'maintenance' ? ' active-maint' : '');
+      document.getElementById(repairBtnId).className = 'seg-btn' + (category === 'repair' ? ' active-repair' : '');
+    }
 
-      maintBtn.className = 'seg-btn' + (category === 'maintenance' ? ' active-maint' : '');
-      repairBtn.className = 'seg-btn' + (category === 'repair' ? ' active-repair' : '');
+    function setDocType(mode, type) {
+      const prefix = mode === 'add' ? 'add-doc-' : 'edit-doc-';
+      const inputId = mode === 'add' ? 'doc-type' : 'edit-doc-type';
+      document.getElementById(inputId).value = type;
+
+      document.getElementById(prefix + 'insurance').className = 'seg-btn' + (type === 'insurance' ? ' active-insurance' : '');
+      document.getElementById(prefix + 'iuc').className = 'seg-btn' + (type === 'iuc' ? ' active-iuc' : '');
+      document.getElementById(prefix + 'inspection').className = 'seg-btn' + (type === 'inspection' ? ' active-inspection' : '');
     }
 
     function setRepairFilter(filter, btn) {
       repairFilter = filter;
-      document.querySelectorAll('.filter-pills .pill-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#tab-repairs .filter-pills .pill-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       renderRepairs();
+    }
+
+    function setDocFilter(filter, btn) {
+      docFilter = filter;
+      document.querySelectorAll('#tab-docs .filter-pills .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderDocs();
     }
 
     // Formatação
@@ -995,6 +1249,14 @@
       return d.toLocaleDateString('pt-PT', { month: 'long', year: 'numeric' });
     }
 
+    function daysUntil(dateStr) {
+      if (!dateStr) return null;
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const t1 = new Date(todayStr + 'T00:00:00').getTime();
+      const t2 = new Date(dateStr + 'T00:00:00').getTime();
+      return Math.round((t2 - t1) / 86400000);
+    }
+
     function escapeHTML(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -1002,60 +1264,139 @@
     }
 
     // Médias de Combustível
-    function getComputedFuelList() {
-      const sorted = [...appData.fuel].sort((a, b) => {
-        if (a.odo !== b.odo) return a.odo - b.odo;
-        return a.date.localeCompare(b.date);
+    function computeFuelState() {
+      const sorted = appData.fuel.map((item, idx) => ({ ...item, _idx: idx })).sort((a, b) => {
+        const dateCmp = a.date.localeCompare(b.date);
+        if (dateCmp !== 0) return dateCmp;
+        if (a.odo && b.odo && a.odo !== b.odo) return a.odo - b.odo;
+        return (a.createdAt || a._idx) - (b.createdAt || b._idx);
       });
 
-      return sorted.map((entry, idx) => {
-        let kmDriven = null;
-        if (entry.manualTrip && entry.manualTrip > 0) {
-          kmDriven = entry.manualTrip;
-        } else if (idx > 0 && entry.odo > sorted[idx - 1].odo) {
-          kmDriven = entry.odo - sorted[idx - 1].odo;
+      let lastKnownOdo = null;
+      let pendingLiters = 0;
+      let brokenChain = false;
+
+      const list = sorted.map(entry => {
+        const hasOdo = entry.odo !== null && entry.odo !== undefined && entry.odo > 0;
+        const hasLiters = entry.liters !== null && entry.liters !== undefined && entry.liters > 0;
+        const hasTrip = entry.manualTrip !== null && entry.manualTrip !== undefined && entry.manualTrip > 0;
+        const pricePerLiter = hasLiters ? (entry.cost / entry.liters) : null;
+
+        let kmDriven = null, effectiveLiters = null, includedPendingLiters = 0, avg = null, statusText = '';
+
+        if (hasOdo) {
+          if (!hasLiters) {
+            lastKnownOdo = entry.odo;
+            pendingLiters = 0;
+            brokenChain = true;
+            statusText = 'Sem litros (reinicia média)';
+          } else if (hasTrip) {
+            kmDriven = entry.manualTrip;
+            effectiveLiters = entry.liters + pendingLiters;
+            includedPendingLiters = pendingLiters;
+            avg = (effectiveLiters / kmDriven) * 100;
+            lastKnownOdo = entry.odo;
+            pendingLiters = 0;
+            brokenChain = false;
+          } else if (lastKnownOdo !== null && !brokenChain && entry.odo > lastKnownOdo) {
+            kmDriven = entry.odo - lastKnownOdo;
+            effectiveLiters = entry.liters + pendingLiters;
+            includedPendingLiters = pendingLiters;
+            avg = (effectiveLiters / kmDriven) * 100;
+            lastKnownOdo = entry.odo;
+            pendingLiters = 0;
+            brokenChain = false;
+          } else {
+            statusText = brokenChain ? 'Nova base (anterior sem litros)' : '1.º registo (base)';
+            lastKnownOdo = entry.odo;
+            pendingLiters = 0;
+            brokenChain = false;
+          }
+        } else {
+          if (hasLiters) {
+            if (lastKnownOdo !== null && !brokenChain) {
+              pendingLiters += entry.liters;
+              statusText = 'Sem km (acumula para o próximo)';
+            } else if (hasTrip) {
+              kmDriven = entry.manualTrip;
+              effectiveLiters = entry.liters;
+              avg = (effectiveLiters / kmDriven) * 100;
+            } else {
+              statusText = 'Sem km (aguarda 1.º odómetro)';
+            }
+          } else {
+            if (lastKnownOdo !== null) brokenChain = true;
+            pendingLiters = 0;
+            statusText = 'Só valor € (pausa média)';
+          }
         }
-        const avg = (kmDriven && kmDriven > 0) ? (entry.liters / kmDriven) * 100 : null;
-        const pricePerLiter = entry.liters > 0 ? (entry.cost / entry.liters) : 0;
-        return { ...entry, kmDriven, avg, pricePerLiter };
+
+        return { ...entry, hasOdo, hasLiters, kmDriven, effectiveLiters, includedPendingLiters, avg, pricePerLiter, statusText };
       });
+
+      return { list, lastKnownOdo, pendingLiters, brokenChain };
     }
 
     function updateFuelPreview() {
-      const odo = parseFloat(document.getElementById('fuel-odo').value);
-      const liters = parseFloat(document.getElementById('fuel-liters').value);
-      const manualTrip = parseFloat(document.getElementById('fuel-trip').value);
+      const odoVal = document.getElementById('fuel-odo').value;
+      const litersVal = document.getElementById('fuel-liters').value;
+      const tripVal = document.getElementById('fuel-trip').value;
+
+      const odo = odoVal ? parseFloat(odoVal) : null;
+      const liters = litersVal ? parseFloat(litersVal) : null;
+      const manualTrip = tripVal ? parseFloat(tripVal) : null;
       const previewEl = document.getElementById('fuel-preview-text');
 
-      const computed = getComputedFuelList();
-      const lastEntry = computed.length > 0 ? computed[computed.length - 1] : null;
+      const { lastKnownOdo, pendingLiters, brokenChain } = computeFuelState();
+
+      if (!odo && liters) {
+        if (lastKnownOdo !== null && !brokenChain) {
+          previewEl.textContent = `Sem km: estes ${formatNumber(liters, 2)} L vão acumular (total em espera: ${formatNumber(pendingLiters + liters, 2)} L) para o próximo abastecimento com km.`;
+        } else {
+          previewEl.textContent = 'Sem km: será registado na despesa mensal.';
+        }
+        return;
+      }
+
+      if (!odo && !liters) {
+        previewEl.textContent = 'Sem km nem litros: será registado apenas o valor (€) nas despesas e a próxima média reinicia.';
+        return;
+      }
 
       let km = null;
       if (manualTrip > 0) km = manualTrip;
-      else if (lastEntry && odo > lastEntry.odo) km = odo - lastEntry.odo;
+      else if (lastKnownOdo !== null && !brokenChain && odo > lastKnownOdo) km = odo - lastKnownOdo;
 
       if (km && liters > 0) {
-        const avg = (liters / km) * 100;
-        previewEl.textContent = `Distância: ${formatNumber(km)} km • Média estimada: ${formatNumber(avg, 2)} L/100km`;
-      } else if (lastEntry) {
-        previewEl.textContent = `Último odómetro registado: ${formatNumber(lastEntry.odo)} km`;
+        const totalL = liters + pendingLiters;
+        const avg = (totalL / km) * 100;
+        const extra = pendingLiters > 0 ? ` (inclui +${formatNumber(pendingLiters, 2)} L acumulados)` : '';
+        previewEl.textContent = `Distância: ${formatNumber(km)} km • Média: ${formatNumber(avg, 2)} L/100km${extra}`;
+      } else if (brokenChain) {
+        previewEl.textContent = 'Abastecimento anterior não tinha litros: este registo servirá de nova base para a média.';
+      } else if (lastKnownOdo !== null) {
+        previewEl.textContent = `Último odómetro registado: ${formatNumber(lastKnownOdo)} km` + (pendingLiters > 0 ? ` • ${formatNumber(pendingLiters, 2)} L em espera` : '');
       } else {
-        previewEl.textContent = '1.º registo: opcionalmente coloca os km do contador parcial para calcular logo a média.';
+        previewEl.textContent = '1.º registo com km: serve de base (ou coloca os km do contador parcial).';
       }
     }
 
     function addFuel(e) {
       e.preventDefault();
       const date = document.getElementById('fuel-date').value;
-      const odo = parseFloat(document.getElementById('fuel-odo').value);
-      const liters = parseFloat(document.getElementById('fuel-liters').value);
+      const odoVal = document.getElementById('fuel-odo').value;
+      const litersVal = document.getElementById('fuel-liters').value;
       const cost = parseFloat(document.getElementById('fuel-cost').value);
-      const manualTripVal = document.getElementById('fuel-trip').value;
-      const manualTrip = manualTripVal ? parseFloat(manualTripVal) : null;
+      const tripVal = document.getElementById('fuel-trip').value;
 
       appData.fuel.push({
         id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        date, odo, liters, cost, manualTrip
+        createdAt: Date.now(),
+        date,
+        odo: odoVal ? parseFloat(odoVal) : null,
+        liters: litersVal ? parseFloat(litersVal) : null,
+        cost,
+        manualTrip: tripVal ? parseFloat(tripVal) : null
       });
 
       selectedMonth = date.slice(0, 7);
@@ -1066,7 +1407,51 @@
       updateFuelPreview();
     }
 
-    // Adicionar & Editar Manutenção / Reparação
+    function openEditFuelModal(id) {
+      const item = appData.fuel.find(f => f.id === id);
+      if (!item) return;
+
+      document.getElementById('edit-fuel-id').value = item.id;
+      document.getElementById('edit-fuel-date').value = item.date;
+      document.getElementById('edit-fuel-odo').value = item.odo || '';
+      document.getElementById('edit-fuel-liters').value = item.liters || '';
+      document.getElementById('edit-fuel-cost').value = item.cost;
+      document.getElementById('edit-fuel-trip').value = item.manualTrip || '';
+      document.getElementById('edit-fuel-modal').classList.add('open');
+    }
+
+    function closeEditFuelModal() {
+      document.getElementById('edit-fuel-modal').classList.remove('open');
+    }
+
+    function saveEditFuel(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-fuel-id').value;
+      const idx = appData.fuel.findIndex(f => f.id === id);
+      if (idx === -1) return;
+
+      const updatedDate = document.getElementById('edit-fuel-date').value;
+      const odoVal = document.getElementById('edit-fuel-odo').value;
+      const litersVal = document.getElementById('edit-fuel-liters').value;
+      const tripVal = document.getElementById('edit-fuel-trip').value;
+
+      appData.fuel[idx] = {
+        ...appData.fuel[idx],
+        date: updatedDate,
+        odo: odoVal ? parseFloat(odoVal) : null,
+        liters: litersVal ? parseFloat(litersVal) : null,
+        cost: parseFloat(document.getElementById('edit-fuel-cost').value),
+        manualTrip: tripVal ? parseFloat(tripVal) : null
+      };
+
+      selectedMonth = updatedDate.slice(0, 7);
+      saveData();
+      closeEditFuelModal();
+      renderAll();
+      updateFuelPreview();
+    }
+
+    // Oficina (Manutenção & Reparações)
     function addRepair(e) {
       e.preventDefault();
       const category = document.getElementById('repair-category').value;
@@ -1100,7 +1485,6 @@
       document.getElementById('edit-repair-cost').value = item.cost;
       document.getElementById('edit-repair-notes').value = item.notes || '';
       setCategory('edit', item.category === 'maintenance' ? 'maintenance' : 'repair');
-
       document.getElementById('edit-repair-modal').classList.add('open');
     }
 
@@ -1131,12 +1515,75 @@
       renderAll();
     }
 
+    // Documentação (Seguros, IUC, Inspeção)
+    function addDoc(e) {
+      e.preventDefault();
+      const type = document.getElementById('doc-type').value;
+      const date = document.getElementById('doc-date').value;
+      const validUntil = document.getElementById('doc-valid').value || null;
+      const cost = parseFloat(document.getElementById('doc-cost').value);
+      const notes = document.getElementById('doc-notes').value.trim();
+
+      appData.docs.push({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        type, date, validUntil, cost, notes
+      });
+
+      selectedMonth = date.slice(0, 7);
+      saveData();
+      document.getElementById('doc-form').reset();
+      setDefaultDates();
+      setDocType('add', type);
+      renderAll();
+    }
+
+    function openEditDocModal(id) {
+      const item = appData.docs.find(d => d.id === id);
+      if (!item) return;
+
+      document.getElementById('edit-doc-id').value = item.id;
+      document.getElementById('edit-doc-date').value = item.date;
+      document.getElementById('edit-doc-valid').value = item.validUntil || '';
+      document.getElementById('edit-doc-cost').value = item.cost;
+      document.getElementById('edit-doc-notes').value = item.notes || '';
+      setDocType('edit', item.type || 'insurance');
+      document.getElementById('edit-doc-modal').classList.add('open');
+    }
+
+    function closeEditDocModal() {
+      document.getElementById('edit-doc-modal').classList.remove('open');
+    }
+
+    function saveEditDoc(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-doc-id').value;
+      const idx = appData.docs.findIndex(d => d.id === id);
+      if (idx === -1) return;
+
+      const updatedDate = document.getElementById('edit-doc-date').value;
+      appData.docs[idx] = {
+        ...appData.docs[idx],
+        type: document.getElementById('edit-doc-type').value,
+        date: updatedDate,
+        validUntil: document.getElementById('edit-doc-valid').value || null,
+        cost: parseFloat(document.getElementById('edit-doc-cost').value),
+        notes: document.getElementById('edit-doc-notes').value.trim()
+      };
+
+      selectedMonth = updatedDate.slice(0, 7);
+      saveData();
+      closeEditDocModal();
+      renderAll();
+    }
+
     function deleteItem(type, id) {
       if (!confirm('Tens a certeza que queres apagar este registo?')) return;
       if (type === 'fuel') appData.fuel = appData.fuel.filter(x => x.id !== id);
-      else appData.repairs = appData.repairs.filter(x => x.id !== id);
+      else if (type === 'repair') appData.repairs = appData.repairs.filter(x => x.id !== id);
+      else appData.docs = appData.docs.filter(x => x.id !== id);
       saveData();
       renderAll();
+      updateFuelPreview();
     }
 
     function selectMonth(ym) {
@@ -1148,35 +1595,47 @@
       renderHome();
       renderFuel();
       renderRepairs();
+      renderDocs();
     }
 
     function renderHome() {
       const allItems = [
-        ...appData.fuel.map(f => ({
-          id: f.id, type: 'fuel', date: f.date, month: f.date.slice(0, 7),
-          title: `Abastecimento (${formatNumber(f.liters, 2)} L)`,
-          subtitle: `${formatDatePT(f.date)} • ${formatNumber(f.odo)} km`,
-          cost: f.cost
-        })),
+        ...appData.fuel.map(f => {
+          const litrosTxt = f.liters ? ` (${formatNumber(f.liters, 2)} L)` : '';
+          const kmTxt = f.odo ? ` • ${formatNumber(f.odo)} km` : ' • Sem km';
+          return {
+            id: f.id, source: 'fuel', type: 'fuel', date: f.date, month: f.date.slice(0, 7),
+            title: `Abastecimento${litrosTxt}`,
+            subtitle: `${formatDatePT(f.date)}${kmTxt}`,
+            cost: f.cost
+          };
+        }),
         ...appData.repairs.map(r => ({
-          id: r.id,
+          id: r.id, source: 'repair',
           type: r.category === 'maintenance' ? 'maintenance' : 'repair',
-          date: r.date,
-          month: r.date.slice(0, 7),
+          date: r.date, month: r.date.slice(0, 7),
           title: r.desc,
           subtitle: `${formatDatePT(r.date)} • ${formatNumber(r.odo)} km${r.notes ? ' • ' + r.notes : ''}`,
           cost: r.cost
+        })),
+        ...appData.docs.map(d => ({
+          id: d.id, source: 'doc',
+          type: d.type, // insurance | iuc | inspection
+          date: d.date, month: d.date.slice(0, 7),
+          title: DOC_LABELS[d.type] || 'Documento',
+          subtitle: `${formatDatePT(d.date)}${d.validUntil ? ' • Válido até ' + formatDatePT(d.validUntil) : ''}${d.notes ? ' • ' + d.notes : ''}`,
+          cost: d.cost
         }))
       ];
 
       const monthsMap = {};
       allItems.forEach(item => {
         if (!monthsMap[item.month]) {
-          monthsMap[item.month] = { month: item.month, fuel: 0, maintenance: 0, repairs: 0, total: 0, items: [] };
+          monthsMap[item.month] = { month: item.month, fuel: 0, office: 0, docs: 0, total: 0, items: [] };
         }
-        if (item.type === 'fuel') monthsMap[item.month].fuel += item.cost;
-        else if (item.type === 'maintenance') monthsMap[item.month].maintenance += item.cost;
-        else monthsMap[item.month].repairs += item.cost;
+        if (item.source === 'fuel') monthsMap[item.month].fuel += item.cost;
+        else if (item.source === 'repair') monthsMap[item.month].office += item.cost;
+        else monthsMap[item.month].docs += item.cost;
         monthsMap[item.month].total += item.cost;
         monthsMap[item.month].items.push(item);
       });
@@ -1186,19 +1645,19 @@
         selectedMonth = monthsSorted[0].month;
       }
 
-      const activeMonthObj = monthsMap[selectedMonth] || { month: selectedMonth, fuel: 0, maintenance: 0, repairs: 0, total: 0, items: [] };
+      const activeMonthObj = monthsMap[selectedMonth] || { month: selectedMonth, fuel: 0, office: 0, docs: 0, total: 0, items: [] };
       const grandTotal = allItems.reduce((sum, i) => sum + i.cost, 0);
 
       document.getElementById('home-current-month-label').textContent = formatMonthName(selectedMonth);
       document.getElementById('home-month-total').textContent = formatEuro(activeMonthObj.total);
       document.getElementById('home-month-split').textContent =
-        `Comb: ${formatEuro(activeMonthObj.fuel)} • Manut: ${formatEuro(activeMonthObj.maintenance)} • Rep: ${formatEuro(activeMonthObj.repairs)}`;
+        `Comb: ${formatEuro(activeMonthObj.fuel)} • Ofic: ${formatEuro(activeMonthObj.office)} • Docs: ${formatEuro(activeMonthObj.docs)}`;
       document.getElementById('home-all-total').textContent = formatEuro(grandTotal);
       document.getElementById('home-all-count').textContent = `${allItems.length} registo(s) totais`;
 
       const summaryListEl = document.getElementById('monthly-summary-list');
       if (monthsSorted.length === 0) {
-        summaryListEl.innerHTML = `<div class="empty-state">Ainda não tens despesas registadas.<br>Adiciona um abastecimento, manutenção ou reparação nas abas abaixo.</div>`;
+        summaryListEl.innerHTML = `<div class="empty-state">Ainda não tens despesas registadas.<br>Adiciona abastecimentos, oficina ou documentação nas abas abaixo.</div>`;
       } else {
         summaryListEl.innerHTML = monthsSorted.map(m => `
           <div class="month-card ${m.month === selectedMonth ? 'active' : ''}" onclick="selectMonth('${m.month}')">
@@ -1208,8 +1667,8 @@
             </div>
             <div class="month-breakdown">
               <span>⛽ Combustível: ${formatEuro(m.fuel)}</span>
-              <span>🛠️ Manutenção: ${formatEuro(m.maintenance)}</span>
-              <span>🔧 Reparações: ${formatEuro(m.repairs)}</span>
+              <span>🔧 Oficina: ${formatEuro(m.office)}</span>
+              <span>📋 Documentação: ${formatEuro(m.docs)}</span>
             </div>
           </div>
         `).join('');
@@ -1223,11 +1682,21 @@
         detailListEl.innerHTML = `<div class="empty-state">Sem despesas neste mês.</div>`;
       } else {
         detailListEl.innerHTML = monthItems.map(item => {
-          let badgeClass = 'badge-fuel', badgeLabel = 'Gasóleo';
-          if (item.type === 'maintenance') { badgeClass = 'badge-maint'; badgeLabel = 'Manutenção'; }
-          else if (item.type === 'repair') { badgeClass = 'badge-repair'; badgeLabel = 'Reparação'; }
+          const badgeMap = {
+            fuel: ['badge-fuel', 'Gasóleo'],
+            maintenance: ['badge-maint', 'Manutenção'],
+            repair: ['badge-repair', 'Reparação'],
+            insurance: ['badge-insurance', 'Seguro'],
+            iuc: ['badge-iuc', 'IUC'],
+            inspection: ['badge-inspection', 'Inspeção']
+          };
+          const [badgeClass, badgeLabel] = badgeMap[item.type] || ['badge-fuel', 'Despesa'];
 
-          const isOffice = item.type !== 'fuel';
+          let editFn = '';
+          if (item.source === 'fuel') editFn = `openEditFuelModal('${item.id}')`;
+          else if (item.source === 'repair') editFn = `openEditRepairModal('${item.id}')`;
+          else editFn = `openEditDocModal('${item.id}')`;
+
           return `
             <div class="list-item">
               <div class="item-left">
@@ -1240,8 +1709,8 @@
               <div class="item-right">
                 <div class="item-price">${formatEuro(item.cost)}</div>
                 <div class="item-actions">
-                  ${isOffice ? `<button class="action-btn edit-btn" onclick="openEditRepairModal('${item.id}')">Editar</button>` : ''}
-                  <button class="action-btn delete-btn" onclick="deleteItem('${isOffice ? 'repair' : 'fuel'}', '${item.id}')">Apagar</button>
+                  <button class="action-btn edit-btn" onclick="${editFn}">Editar</button>
+                  <button class="action-btn delete-btn" onclick="deleteItem('${item.source}', '${item.id}')">Apagar</button>
                 </div>
               </div>
             </div>
@@ -1251,14 +1720,14 @@
     }
 
     function renderFuel() {
-      const computed = getComputedFuelList();
+      const { list: computed } = computeFuelState();
       let validKm = 0, validLiters = 0, totalSpent = 0, lastAvg = null;
 
       computed.forEach(item => {
         totalSpent += item.cost;
-        if (item.kmDriven && item.kmDriven > 0) {
+        if (item.avg !== null && item.kmDriven > 0) {
           validKm += item.kmDriven;
-          validLiters += item.liters;
+          validLiters += item.effectiveLiters;
           lastAvg = item.avg;
         }
       });
@@ -1275,29 +1744,41 @@
         return;
       }
 
-      listEl.innerHTML = [...computed].reverse().map(item => `
-        <div class="list-item">
-          <div class="item-left">
-            <div class="item-title">
-              <span>${formatNumber(item.odo)} km</span>
-              ${item.avg !== null
-                ? `<span class="badge badge-avg">${formatNumber(item.avg, 2)} L/100km</span>`
-                : `<span class="badge badge-fuel">1.º registo (base)</span>`
-              }
+      listEl.innerHTML = [...computed].reverse().map(item => {
+        const odoLabel = item.hasOdo ? `${formatNumber(item.odo)} km` : 'Sem km';
+        const badgeHtml = item.avg !== null
+          ? `<span class="badge badge-avg">${formatNumber(item.avg, 2)} L/100km</span>`
+          : `<span class="badge badge-pending">${escapeHTML(item.statusText)}</span>`;
+
+        const litersLine = item.hasLiters
+          ? ` • ${formatNumber(item.liters, 2)} L (${formatNumber(item.pricePerLiter, 3)} €/L)`
+          : ' • Sem litros anotados';
+        const kmLine = item.kmDriven ? ` • +${formatNumber(item.kmDriven)} km` : '';
+        const accumLine = item.includedPendingLiters > 0
+          ? `<br><span style="color: var(--accent);">Inclui +${formatNumber(item.includedPendingLiters, 2)} L de abastecimento(s) sem km</span>`
+          : '';
+
+        return `
+          <div class="list-item">
+            <div class="item-left">
+              <div class="item-title">
+                <span>${odoLabel}</span>
+                ${badgeHtml}
+              </div>
+              <div class="item-meta">
+                ${formatDatePT(item.date)}${litersLine}${kmLine}${accumLine}
+              </div>
             </div>
-            <div class="item-meta">
-              ${formatDatePT(item.date)} • ${formatNumber(item.liters, 2)} L (${formatNumber(item.pricePerLiter, 3)} €/L)
-              ${item.kmDriven ? ` • +${formatNumber(item.kmDriven)} km` : ''}
+            <div class="item-right">
+              <div class="item-price">${formatEuro(item.cost)}</div>
+              <div class="item-actions">
+                <button class="action-btn edit-btn" onclick="openEditFuelModal('${item.id}')">Editar</button>
+                <button class="action-btn delete-btn" onclick="deleteItem('fuel', '${item.id}')">Apagar</button>
+              </div>
             </div>
           </div>
-          <div class="item-right">
-            <div class="item-price">${formatEuro(item.cost)}</div>
-            <div class="item-actions">
-              <button class="action-btn delete-btn" onclick="deleteItem('fuel', '${item.id}')">Apagar</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function renderRepairs() {
@@ -1352,6 +1833,119 @@
       }).join('');
     }
 
+    function renderDocs() {
+      const total = appData.docs.reduce((s, d) => s + d.cost, 0);
+      document.getElementById('docs-total-spent').textContent = formatEuro(total);
+      document.getElementById('docs-total-count').textContent = `${appData.docs.length} registo(s) efetuados`;
+
+      // Última validade por tipo
+      const types = [
+        { key: 'insurance', icon: '🛡️', label: 'Seguro' },
+        { key: 'iuc', icon: '🏛️', label: 'IUC' },
+        { key: 'inspection', icon: '✅', label: 'Inspeção' }
+      ];
+
+      let nearestDoc = null;
+      let nearestDays = Infinity;
+
+      const validityHtml = types.map(t => {
+        const ofType = appData.docs
+          .filter(d => d.type === t.key && d.validUntil)
+          .sort((a, b) => b.validUntil.localeCompare(a.validUntil));
+
+        const latest = ofType[0];
+        let chipClass = '';
+        let dateText = 'Por definir';
+
+        if (latest) {
+          dateText = formatDatePT(latest.validUntil);
+          const diff = daysUntil(latest.validUntil);
+          if (diff < 0) chipClass = 'expired';
+          else if (diff <= 30) chipClass = 'warn';
+
+          if (diff < nearestDays) {
+            nearestDays = diff;
+            nearestDoc = { label: t.label, validUntil: latest.validUntil, diff };
+          }
+        }
+
+        return `
+          <div class="validity-chip ${chipClass}">
+            <div class="v-title">${t.icon} ${t.label}</div>
+            <div class="v-date">${dateText}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('docs-validity-bar').innerHTML = validityHtml;
+
+      const nextDueEl = document.getElementById('docs-next-due');
+      const nextDueLabelEl = document.getElementById('docs-next-due-label');
+      if (nearestDoc) {
+        nextDueEl.textContent = `${nearestDoc.label} (${formatDatePT(nearestDoc.validUntil)})`;
+        if (nearestDoc.diff < 0) {
+          nextDueLabelEl.textContent = `Expirado há ${Math.abs(nearestDoc.diff)} dia(s)!`;
+          nextDueLabelEl.style.color = '#f87171';
+        } else if (nearestDoc.diff === 0) {
+          nextDueLabelEl.textContent = 'Expira hoje!';
+          nextDueLabelEl.style.color = '#fbbf24';
+        } else {
+          nextDueLabelEl.textContent = `Faltam ${nearestDoc.diff} dia(s)`;
+          nextDueLabelEl.style.color = nearestDoc.diff <= 30 ? '#fbbf24' : 'var(--muted)';
+        }
+      } else {
+        nextDueEl.textContent = '--';
+        nextDueLabelEl.textContent = 'Sem validade definida';
+        nextDueLabelEl.style.color = 'var(--muted)';
+      }
+
+      let filtered = appData.docs;
+      if (docFilter !== 'all') filtered = appData.docs.filter(d => d.type === docFilter);
+
+      const listEl = document.getElementById('docs-history-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Sem registos de documentação nesta categoria.</div>`;
+        return;
+      }
+
+      const sorted = [...filtered].sort((a, b) => b.date.localeCompare(a.date));
+      listEl.innerHTML = sorted.map(d => {
+        const badgeClass = d.type === 'insurance' ? 'badge-insurance' : (d.type === 'iuc' ? 'badge-iuc' : 'badge-inspection');
+        const label = DOC_LABELS[d.type] || 'Documento';
+
+        let validTxt = '';
+        if (d.validUntil) {
+          const diff = daysUntil(d.validUntil);
+          let color = 'var(--muted)';
+          if (diff < 0) color = '#f87171';
+          else if (diff <= 30) color = '#fbbf24';
+          validTxt = ` • <span style="color:${color};">Válido até ${formatDatePT(d.validUntil)}</span>`;
+        }
+
+        return `
+          <div class="list-item">
+            <div class="item-left">
+              <div class="item-title">
+                <span class="badge ${badgeClass}">${label}</span>
+                <span>${formatDatePT(d.date)}</span>
+              </div>
+              <div class="item-meta">
+                Pago em ${formatDatePT(d.date)}${validTxt}
+                ${d.notes ? `<br>${escapeHTML(d.notes)}` : ''}
+              </div>
+            </div>
+            <div class="item-right">
+              <div class="item-price">${formatEuro(d.cost)}</div>
+              <div class="item-actions">
+                <button class="action-btn edit-btn" onclick="openEditDocModal('${d.id}')">Editar</button>
+                <button class="action-btn delete-btn" onclick="deleteItem('doc', '${d.id}')">Apagar</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function openSettings() { document.getElementById('settings-modal').classList.add('open'); }
     function closeSettings() { document.getElementById('settings-modal').classList.remove('open'); }
 
@@ -1373,11 +1967,14 @@
         try {
           const parsed = JSON.parse(evt.target.result);
           if (Array.isArray(parsed.fuel) && Array.isArray(parsed.repairs)) {
-            appData = parsed;
-            appData.repairs = appData.repairs.map(r => ({
-              ...r,
-              category: r.category === 'maintenance' ? 'maintenance' : 'repair'
-            }));
+            appData = {
+              fuel: parsed.fuel,
+              repairs: parsed.repairs.map(r => ({
+                ...r,
+                category: r.category === 'maintenance' ? 'maintenance' : 'repair'
+              })),
+              docs: Array.isArray(parsed.docs) ? parsed.docs : []
+            };
             saveData();
             renderAll();
             closeSettings();
@@ -1394,8 +1991,8 @@
     }
 
     function clearAllData() {
-      if (confirm('Atenção: isto vai apagar TODOS os abastecimentos, manutenções e reparações. Continuar?')) {
-        appData = { fuel: [], repairs: [] };
+      if (confirm('Atenção: isto vai apagar TODOS os registos (combustível, oficina e documentação). Continuar?')) {
+        appData = { fuel: [], repairs: [], docs: [] };
         saveData();
         renderAll();
         closeSettings();
