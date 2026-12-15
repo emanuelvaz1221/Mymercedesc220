@@ -8,8 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="My Mercedes C220" />
   <title>My Mercedes C220</title>
-  <link id="dynamic-favicon" rel="icon" type="image/png" href="" />
-  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="" />
+  <link rel="manifest" href="manifest.json" />
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="icon.png" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="icon.png" />
 
   <style>
     :root {
@@ -21,8 +22,8 @@
       --muted: #94a3b8;
       --silver: #cbd5e1;
       --accent: #38bdf8;
-      --accent-dark: #0284c7;
       --green: #22c55e;
+      --teal: #14b8a6;
       --amber: #f59e0b;
       --red: #ef4444;
       --radius: 16px;
@@ -70,13 +71,42 @@
     }
 
     .brand-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
+      width: 54px;
+      height: 54px;
+      border-radius: 13px;
       overflow: hidden;
       border: 1px solid #3a4356;
       flex-shrink: 0;
       background: #0a0c10;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.6rem;
+      color: var(--silver);
+      padding: 4px;
+      line-height: 1.1;
+    }
+
+    .brand-placeholder span {
+      font-size: 1.15rem;
+      margin-bottom: 2px;
     }
 
     .brand-title h1 {
@@ -122,6 +152,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .stats-grid {
@@ -143,6 +174,16 @@
       border-color: #274463;
     }
 
+    .stat-box.maint-box {
+      background: linear-gradient(145deg, #112423, #131922);
+      border-color: #1f4d49;
+    }
+
+    .stat-box.repair-box {
+      background: linear-gradient(145deg, #271e12, #131922);
+      border-color: #543d1a;
+    }
+
     .stat-label {
       font-size: 0.72rem;
       color: var(--muted);
@@ -152,18 +193,19 @@
     }
 
     .stat-value {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: #fff;
     }
 
     .stat-sub {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--muted);
       margin-top: 2px;
+      line-height: 1.3;
     }
 
-    /* Forms */
+    /* Forms & Segmented Toggle */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -200,6 +242,65 @@
     }
 
     input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .segmented-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .seg-btn.active-maint {
+      background: rgba(20, 184, 166, 0.2);
+      color: #2dd4bf;
+      border: 1px solid rgba(20, 184, 166, 0.4);
+    }
+
+    .seg-btn.active-repair {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    /* Filter Pills */
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .pill-btn {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: #091017;
       border-color: var(--accent);
     }
 
@@ -276,7 +377,7 @@
     .item-meta {
       font-size: 0.78rem;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .item-right {
@@ -290,31 +391,38 @@
       color: #fff;
     }
 
+    .item-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
     .badge {
       display: inline-block;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
     }
 
     .badge-fuel { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
-    .badge-repair { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+    .badge-maint { background: rgba(20, 184, 166, 0.16); color: #2dd4bf; }
+    .badge-repair { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
     .badge-avg { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
 
-    .delete-btn {
+    .action-btn {
       background: none;
       border: none;
-      color: #64748b;
       font-size: 0.78rem;
       cursor: pointer;
-      margin-top: 6px;
       padding: 2px 4px;
+      font-weight: 500;
     }
 
-    .delete-btn:hover {
-      color: var(--red);
-    }
+    .edit-btn { color: var(--accent); }
+    .delete-btn { color: #64748b; }
+    .delete-btn:hover { color: var(--red); }
 
     /* Monthly Summary Chips */
     .month-card {
@@ -335,7 +443,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .month-name {
@@ -352,8 +460,9 @@
 
     .month-breakdown {
       display: flex;
-      gap: 12px;
-      font-size: 0.76rem;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
@@ -383,7 +492,7 @@
       font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
-      padding: 4px 16px;
+      padding: 4px 12px;
     }
 
     .nav-btn.active {
@@ -409,11 +518,11 @@
       font-size: 0.85rem;
     }
 
-    /* Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -429,9 +538,11 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      max-width: 400px;
+      max-width: 420px;
       width: 100%;
       padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .modal-header {
@@ -456,103 +567,22 @@
     <!-- HEADER -->
     <header class="header">
       <div class="brand">
-        <div class="brand-icon" id="app-svg-container">
-          <!-- Ícone Vetorial: Mercedes C220 Carrinha 2012 Preta (S204) -->
-          <svg id="mercedes-icon-svg" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#1e2430"/>
-                <stop offset="100%" stop-color="#07090d"/>
-              </linearGradient>
-              <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#2b313a"/>
-                <stop offset="45%" stop-color="#0d1015"/>
-                <stop offset="100%" stop-color="#040507"/>
-              </linearGradient>
-              <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#3b4859"/>
-                <stop offset="100%" stop-color="#121821"/>
-              </linearGradient>
-              <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f8fafc"/>
-                <stop offset="100%" stop-color="#64748b"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Fundo do Ícone -->
-            <rect width="512" height="512" rx="96" fill="url(#bgGrad)"/>
-            <!-- Reflexo subtil no chão -->
-            <ellipse cx="256" cy="368" rx="205" ry="18" fill="#000000" opacity="0.75"/>
-
-            <!-- Barras de tejadilho prateadas (Carrinha S204) -->
-            <path d="M122 184 Q225 166 346 184" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
-
-            <!-- Carroçaria Carrinha Mercedes C220 S204 2012 Preta -->
-            <path d="M54 314
-                     C52 292, 60 272, 74 260
-                     L110 198
-                     C122 184, 146 182, 232 182
-                     C284 182, 318 198, 354 234
-                     L432 246
-                     C454 250, 466 266, 468 292
-                     L468 322
-                     C468 334, 456 340, 442 340
-                     L412 340
-                     A44 44 0 0 0 324 340
-                     L186 340
-                     A44 44 0 0 0 98 340
-                     L72 340
-                     C58 340, 54 330, 54 314 Z"
-                  fill="url(#carBody)" stroke="#475569" stroke-width="3"/>
-
-            <!-- Vidros laterais (perfil Estate S204) -->
-            <path d="M120 202 L226 196 C268 196, 298 210, 330 236 L112 242 Z"
-                  fill="url(#glassGrad)" stroke="#94a3b8" stroke-width="2.5"/>
-            <!-- Pilar B e Pilar C -->
-            <line x1="226" y1="196" x2="220" y2="240" stroke="#0b0d11" stroke-width="8"/>
-            <line x1="162" y1="200" x2="152" y2="241" stroke="#0b0d11" stroke-width="6"/>
-
-            <!-- Friso cromado lateral inferior (Elegance/Avantgarde 2012) -->
-            <path d="M188 322 L322 322" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-            <!-- Linha de cintura caraterística W204/S204 -->
-            <path d="M78 274 Q240 264 442 256" fill="none" stroke="#475569" stroke-width="2.5" opacity="0.7"/>
-
-            <!-- Farol dianteiro Facelift 2012 + LED -->
-            <path d="M416 256 L456 260 C462 268, 458 278, 444 280 L414 276 Z" fill="#e2e8f0" opacity="0.9"/>
-            <path d="M424 274 L452 276" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
-
-            <!-- Farolim traseiro carrinha 2012 -->
-            <path d="M62 264 L88 260 L82 280 L58 282 Z" fill="#dc2626"/>
-            <path d="M64 270 L84 268" stroke="#fca5a5" stroke-width="2"/>
-
-            <!-- Puxadores das portas -->
-            <rect x="234" y="256" width="22" height="5" rx="2" fill="#94a3b8"/>
-            <rect x="168" y="258" width="20" height="5" rx="2" fill="#94a3b8"/>
-
-            <!-- Roda Traseira -->
-            <circle cx="142" cy="340" r="42" fill="#090b0f" stroke="#1e293b" stroke-width="4"/>
-            <circle cx="142" cy="340" r="28" fill="#1e293b" stroke="url(#rimGrad)" stroke-width="4"/>
-            <circle cx="142" cy="340" r="8" fill="#cbd5e1"/>
-            <path d="M142 312 L142 368 M115 330 L169 350 M115 350 L169 330" stroke="url(#rimGrad)" stroke-width="4" stroke-linecap="round"/>
-
-            <!-- Roda Dianteira -->
-            <circle cx="368" cy="340" r="42" fill="#090b0f" stroke="#1e293b" stroke-width="4"/>
-            <circle cx="368" cy="340" r="28" fill="#1e293b" stroke="url(#rimGrad)" stroke-width="4"/>
-            <circle cx="368" cy="340" r="8" fill="#cbd5e1"/>
-            <path d="M368 312 L368 368 M341 330 L395 350 M341 350 L395 330" stroke="url(#rimGrad)" stroke-width="4" stroke-linecap="round"/>
-
-            <!-- Texto subtil no fundo -->
-            <text x="256" y="106" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="30" font-weight="bold" letter-spacing="3">C 220</text>
-            <text x="256" y="438" text-anchor="middle" fill="#64748b" font-family="Arial, sans-serif" font-size="20" font-weight="bold" letter-spacing="4">ESTATE • 2012</text>
-          </svg>
+        <div class="brand-icon" onclick="triggerIconUpload()" title="Toca para escolher uma foto real da carrinha">
+          <img id="brand-photo" src="icon.png" alt="My Mercedes C220" onload="onIconLoad()" onerror="onIconError()" />
+          <div id="brand-placeholder" class="brand-placeholder">
+            <span>📷</span>
+            Pôr Foto
+          </div>
         </div>
         <div class="brand-title">
           <h1>My Mercedes C220</h1>
           <p>Carrinha 2012 • Preta</p>
         </div>
       </div>
-      <button class="icon-btn" onclick="openSettings()" title="Opções e Backup">⚙️</button>
+      <button class="icon-btn" onclick="openSettings()" title="Opções, Foto e Backup">⚙️</button>
     </header>
+
+    <input type="file" id="icon-upload" accept="image/*" style="display:none" onchange="handleIconUpload(event)" />
 
     <!-- ABA 1: PÁGINA INICIAL (DESPESAS POR MÊS) -->
     <section id="tab-home" class="tab-section active">
@@ -560,7 +590,7 @@
         <div class="stat-box highlight">
           <div class="stat-label" id="home-current-month-label">Mês Selecionado</div>
           <div class="stat-value" id="home-month-total">0,00 €</div>
-          <div class="stat-sub" id="home-month-split">Comb: 0 € • Rep: 0 €</div>
+          <div class="stat-sub" id="home-month-split">Comb: 0 € • Manut: 0 € • Rep: 0 €</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Total Acumulado</div>
@@ -572,7 +602,7 @@
       <div class="card">
         <div class="card-title">
           <span>Despesas por Mês</span>
-          <span style="font-size: 0.75rem; color: var(--muted);">Toca num mês para ver detalhes</span>
+          <span style="font-size: 0.74rem; color: var(--muted);">Toca num mês</span>
         </div>
         <div class="list" id="monthly-summary-list"></div>
       </div>
@@ -636,24 +666,33 @@
       </div>
     </section>
 
-    <!-- ABA 3: REPARAÇÕES -->
+    <!-- ABA 3: MANUTENÇÃO & REPARAÇÕES -->
     <section id="tab-repairs" class="tab-section">
       <div class="stats-grid">
-        <div class="stat-box highlight">
-          <div class="stat-label">Total Reparações</div>
-          <div class="stat-value" id="repairs-total-spent">0,00 €</div>
-          <div class="stat-sub">Manutenção e oficinas</div>
+        <div class="stat-box maint-box">
+          <div class="stat-label">Manutenção</div>
+          <div class="stat-value" id="maint-total-spent">0,00 €</div>
+          <div class="stat-sub" id="maint-count">0 intervenções</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Intervenções</div>
-          <div class="stat-value" id="repairs-count">0</div>
-          <div class="stat-sub">Registos efetuados</div>
+        <div class="stat-box repair-box">
+          <div class="stat-label">Reparações</div>
+          <div class="stat-value" id="repairs-total-spent">0,00 €</div>
+          <div class="stat-sub" id="repairs-count">0 intervenções</div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">Adicionar Reparação / Manutenção</div>
+        <div class="card-title">Novo Registo de Oficina</div>
         <form id="repair-form" onsubmit="addRepair(event)">
+          <div class="form-group full">
+            <label>Tipo de Intervenção</label>
+            <input type="hidden" id="repair-category" value="maintenance" />
+            <div class="segmented-toggle">
+              <button type="button" id="add-cat-maint" class="seg-btn active-maint" onclick="setCategory('add', 'maintenance')">🛠️ Manutenção</button>
+              <button type="button" id="add-cat-repair" class="seg-btn" onclick="setCategory('add', 'repair')">🔧 Reparação</button>
+            </div>
+          </div>
+
           <div class="form-grid">
             <div class="form-group">
               <label for="repair-date">Data</label>
@@ -664,8 +703,8 @@
               <input type="number" id="repair-odo" placeholder="Ex: 215800" min="0" step="1" required />
             </div>
             <div class="form-group full">
-              <label for="repair-desc">Descrição da Reparação</label>
-              <input type="text" id="repair-desc" placeholder="Ex: Revisão óleo + filtros / Pastilhas" required />
+              <label for="repair-desc">Descrição</label>
+              <input type="text" id="repair-desc" placeholder="Ex: Óleo e filtros / Troca de alternador" required />
             </div>
             <div class="form-group">
               <label for="repair-cost">Valor (€)</label>
@@ -676,12 +715,20 @@
               <input type="text" id="repair-notes" placeholder="Ex: Garantia 2 anos" />
             </div>
           </div>
-          <button type="submit" class="btn-primary">Guardar Reparação</button>
+          <button type="submit" class="btn-primary">Guardar Registo</button>
         </form>
       </div>
 
       <div class="card">
-        <div class="card-title">Histórico de Reparações</div>
+        <div class="card-title">
+          <span>Histórico</span>
+          <span id="office-grand-total" style="font-size: 0.8rem; color: var(--silver);">Total: 0,00 €</span>
+        </div>
+        <div class="filter-pills">
+          <button type="button" class="pill-btn active" onclick="setRepairFilter('all', this)">Todos</button>
+          <button type="button" class="pill-btn" onclick="setRepairFilter('maintenance', this)">🛠️ Manutenção</button>
+          <button type="button" class="pill-btn" onclick="setRepairFilter('repair', this)">🔧 Reparações</button>
+        </div>
         <div class="list" id="repairs-history-list"></div>
       </div>
     </section>
@@ -699,21 +746,72 @@
     </button>
     <button class="nav-btn" onclick="switchTab('repairs', this)">
       <span class="nav-icon">🔧</span>
-      <span>Reparações</span>
+      <span>Manut. / Rep.</span>
     </button>
   </nav>
 
-  <!-- MODAL DE DEFINIÇÕES / BACKUP -->
+  <!-- MODAL DE EDIÇÃO DE MANUTENÇÃO / REPARAÇÃO -->
+  <div class="modal-backdrop" id="edit-repair-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size: 1rem;">Editar Registo</h3>
+        <button class="close-modal" onclick="closeEditRepairModal()">✕</button>
+      </div>
+      <form onsubmit="saveEditRepair(event)">
+        <input type="hidden" id="edit-repair-id" />
+        <input type="hidden" id="edit-repair-category" value="maintenance" />
+
+        <div class="form-group full">
+          <label>Tipo de Intervenção</label>
+          <div class="segmented-toggle">
+            <button type="button" id="edit-cat-maint" class="seg-btn" onclick="setCategory('edit', 'maintenance')">🛠️ Manutenção</button>
+            <button type="button" id="edit-cat-repair" class="seg-btn" onclick="setCategory('edit', 'repair')">🔧 Reparação</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="edit-repair-date">Data</label>
+            <input type="date" id="edit-repair-date" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-repair-odo">Quilómetros</label>
+            <input type="number" id="edit-repair-odo" min="0" step="1" required />
+          </div>
+          <div class="form-group full">
+            <label for="edit-repair-desc">Descrição</label>
+            <input type="text" id="edit-repair-desc" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-repair-cost">Valor (€)</label>
+            <input type="number" id="edit-repair-cost" min="0" step="0.01" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-repair-notes">Oficina / Notas</label>
+            <input type="text" id="edit-repair-notes" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-bottom: 8px;">Guardar Alterações</button>
+        <button type="button" class="btn-secondary" style="margin-bottom: 0;" onclick="closeEditRepairModal()">Cancelar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE DEFINIÇÕES / ÍCONE / BACKUP -->
   <div class="modal-backdrop" id="settings-modal">
     <div class="modal">
       <div class="modal-header">
-        <h3 style="font-size: 1rem;">Opções & Ícone</h3>
+        <h3 style="font-size: 1rem;">Foto Real, Ícone & Backup</h3>
         <button class="close-modal" onclick="closeSettings()">✕</button>
       </div>
       <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;">
-        Os dados são guardados neste dispositivo. Faz uma cópia de segurança periodicamente.
+        Carrega uma foto real da tua Mercedes C220. Podes descarregar o ficheiro <b>icon.png</b> (512×512) e colocá-lo na mesma pasta que este HTML para aparecer no ecrã inicial do telemóvel.
       </p>
-      <button class="btn-secondary" onclick="downloadIconPng()">🖼️ Descarregar Ícone PNG (512x512)</button>
+      <button class="btn-primary" style="margin-bottom: 10px;" onclick="triggerIconUpload()">📷 Escolher Foto Real da Carrinha</button>
+      <button class="btn-secondary" onclick="downloadCroppedIconPng()">🖼️ Descarregar icon.png (512×512)</button>
+      <button class="btn-secondary" onclick="resetCustomIcon()">↩️ Limpar Foto Guardada</button>
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 12px 0;" />
       <button class="btn-secondary" onclick="exportData()">💾 Exportar Dados (Backup JSON)</button>
       <button class="btn-secondary" onclick="document.getElementById('import-file').click()">📂 Importar Dados</button>
       <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)" />
@@ -723,14 +821,15 @@
 
   <script>
     const STORAGE_KEY = 'my_mercedes_c220_data_v1';
+    const ICON_STORAGE_KEY = 'my_mercedes_c220_custom_icon_v1';
     let appData = { fuel: [], repairs: [] };
-    let selectedMonth = new Date().toISOString().slice(0, 7); // YYYY-MM
+    let selectedMonth = new Date().toISOString().slice(0, 7);
+    let repairFilter = 'all';
 
-    // Inicialização
     window.addEventListener('DOMContentLoaded', () => {
       loadData();
+      loadSavedIcon();
       setDefaultDates();
-      generatePngIconLinks();
       renderAll();
     });
 
@@ -747,6 +846,11 @@
           appData = JSON.parse(saved);
           if (!Array.isArray(appData.fuel)) appData.fuel = [];
           if (!Array.isArray(appData.repairs)) appData.repairs = [];
+          // Compatibilidade com registos antigos sem categoria
+          appData.repairs = appData.repairs.map(r => ({
+            ...r,
+            category: r.category === 'maintenance' ? 'maintenance' : 'repair'
+          }));
         }
       } catch (e) {
         appData = { fuel: [], repairs: [] };
@@ -757,44 +861,117 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
     }
 
-    // Conversão do SVG da carrinha para PNG para favicon e Apple Touch Icon
-    function generatePngIconLinks(callback) {
-      const svg = document.getElementById('mercedes-icon-svg');
-      const xml = new XMLSerializer().serializeToString(svg);
-      const svg64 = btoa(unescape(encodeURIComponent(xml)));
-      const image64 = 'data:image/svg+xml;base64,' + svg64;
+    // Gestão do Ícone com Foto Real
+    function loadSavedIcon() {
+      const savedIcon = localStorage.getItem(ICON_STORAGE_KEY);
+      if (savedIcon) applyIconUrl(savedIcon);
+    }
 
+    function applyIconUrl(url) {
+      document.getElementById('brand-photo').src = url;
+      document.getElementById('dynamic-favicon').href = url;
+      document.getElementById('dynamic-apple-icon').href = url;
+    }
+
+    function onIconLoad() {
+      document.getElementById('brand-photo').style.display = 'block';
+      document.getElementById('brand-placeholder').style.display = 'none';
+    }
+
+    function onIconError() {
+      document.getElementById('brand-photo').style.display = 'none';
+      document.getElementById('brand-placeholder').style.display = 'flex';
+    }
+
+    function triggerIconUpload() {
+      document.getElementById('icon-upload').click();
+    }
+
+    function handleIconUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const size = 512;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#0b0d11';
+          ctx.fillRect(0, 0, size, size);
+
+          const scale = Math.max(size / img.width, size / img.height);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+
+          const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.9);
+          localStorage.setItem(ICON_STORAGE_KEY, jpegDataUrl);
+          applyIconUrl(jpegDataUrl);
+          closeSettings();
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function downloadCroppedIconPng() {
+      const savedIcon = localStorage.getItem(ICON_STORAGE_KEY);
+      if (!savedIcon) {
+        alert('Primeiro escolhe uma foto real da carrinha!');
+        return;
+      }
       const img = new Image();
-      img.onload = function () {
+      img.onload = function() {
         const canvas = document.createElement('canvas');
         canvas.width = 512;
         canvas.height = 512;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, 512, 512);
-        const pngUrl = canvas.toDataURL('image/png');
-        document.getElementById('dynamic-favicon').href = pngUrl;
-        document.getElementById('dynamic-apple-icon').href = pngUrl;
-        if (callback) callback(pngUrl);
-      };
-      img.src = image64;
-    }
-
-    function downloadIconPng() {
-      generatePngIconLinks((pngUrl) => {
+        canvas.getContext('2d').drawImage(img, 0, 0, 512, 512);
         const a = document.createElement('a');
-        a.href = pngUrl;
-        a.download = 'My-Mercedes-C220-Icon.png';
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'icon.png';
         a.click();
-      });
+      };
+      img.src = savedIcon;
     }
 
-    // Navegação por abas
+    function resetCustomIcon() {
+      localStorage.removeItem(ICON_STORAGE_KEY);
+      applyIconUrl('icon.png');
+      closeSettings();
+    }
+
+    // Navegação
     function switchTab(tab, btn) {
       document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
       document.getElementById('tab-' + tab).classList.add('active');
       btn.classList.add('active');
       if (tab === 'fuel') updateFuelPreview();
+    }
+
+    // Seletor Manutenção / Reparação (Add e Edit)
+    function setCategory(mode, category) {
+      const inputId = mode === 'add' ? 'repair-category' : 'edit-repair-category';
+      const maintBtnId = mode === 'add' ? 'add-cat-maint' : 'edit-cat-maint';
+      const repairBtnId = mode === 'add' ? 'add-cat-repair' : 'edit-cat-repair';
+
+      document.getElementById(inputId).value = category;
+      const maintBtn = document.getElementById(maintBtnId);
+      const repairBtn = document.getElementById(repairBtnId);
+
+      maintBtn.className = 'seg-btn' + (category === 'maintenance' ? ' active-maint' : '');
+      repairBtn.className = 'seg-btn' + (category === 'repair' ? ' active-repair' : '');
+    }
+
+    function setRepairFilter(filter, btn) {
+      repairFilter = filter;
+      document.querySelectorAll('.filter-pills .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderRepairs();
     }
 
     // Formatação
@@ -824,7 +1001,7 @@
       }[s]));
     }
 
-    // Cálculo das médias de combustível (ordenado por odómetro crescente)
+    // Médias de Combustível
     function getComputedFuelList() {
       const sorted = [...appData.fuel].sort((a, b) => {
         if (a.odo !== b.odo) return a.odo - b.odo;
@@ -838,16 +1015,9 @@
         } else if (idx > 0 && entry.odo > sorted[idx - 1].odo) {
           kmDriven = entry.odo - sorted[idx - 1].odo;
         }
-
         const avg = (kmDriven && kmDriven > 0) ? (entry.liters / kmDriven) * 100 : null;
         const pricePerLiter = entry.liters > 0 ? (entry.cost / entry.liters) : 0;
-
-        return {
-          ...entry,
-          kmDriven,
-          avg,
-          pricePerLiter
-        };
+        return { ...entry, kmDriven, avg, pricePerLiter };
       });
     }
 
@@ -861,11 +1031,8 @@
       const lastEntry = computed.length > 0 ? computed[computed.length - 1] : null;
 
       let km = null;
-      if (manualTrip > 0) {
-        km = manualTrip;
-      } else if (lastEntry && odo > lastEntry.odo) {
-        km = odo - lastEntry.odo;
-      }
+      if (manualTrip > 0) km = manualTrip;
+      else if (lastEntry && odo > lastEntry.odo) km = odo - lastEntry.odo;
 
       if (km && liters > 0) {
         const avg = (liters / km) * 100;
@@ -877,7 +1044,6 @@
       }
     }
 
-    // Adicionar Abastecimento
     function addFuel(e) {
       e.preventDefault();
       const date = document.getElementById('fuel-date').value;
@@ -889,11 +1055,7 @@
 
       appData.fuel.push({
         id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        date,
-        odo,
-        liters,
-        cost,
-        manualTrip
+        date, odo, liters, cost, manualTrip
       });
 
       selectedMonth = date.slice(0, 7);
@@ -904,9 +1066,10 @@
       updateFuelPreview();
     }
 
-    // Adicionar Reparação
+    // Adicionar & Editar Manutenção / Reparação
     function addRepair(e) {
       e.preventDefault();
+      const category = document.getElementById('repair-category').value;
       const date = document.getElementById('repair-date').value;
       const odo = parseFloat(document.getElementById('repair-odo').value);
       const desc = document.getElementById('repair-desc').value.trim();
@@ -915,27 +1078,63 @@
 
       appData.repairs.push({
         id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        date,
-        odo,
-        desc,
-        cost,
-        notes
+        category, date, odo, desc, cost, notes
       });
 
       selectedMonth = date.slice(0, 7);
       saveData();
       document.getElementById('repair-form').reset();
       setDefaultDates();
+      setCategory('add', category);
+      renderAll();
+    }
+
+    function openEditRepairModal(id) {
+      const item = appData.repairs.find(r => r.id === id);
+      if (!item) return;
+
+      document.getElementById('edit-repair-id').value = item.id;
+      document.getElementById('edit-repair-date').value = item.date;
+      document.getElementById('edit-repair-odo').value = item.odo;
+      document.getElementById('edit-repair-desc').value = item.desc;
+      document.getElementById('edit-repair-cost').value = item.cost;
+      document.getElementById('edit-repair-notes').value = item.notes || '';
+      setCategory('edit', item.category === 'maintenance' ? 'maintenance' : 'repair');
+
+      document.getElementById('edit-repair-modal').classList.add('open');
+    }
+
+    function closeEditRepairModal() {
+      document.getElementById('edit-repair-modal').classList.remove('open');
+    }
+
+    function saveEditRepair(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-repair-id').value;
+      const idx = appData.repairs.findIndex(r => r.id === id);
+      if (idx === -1) return;
+
+      const updatedDate = document.getElementById('edit-repair-date').value;
+      appData.repairs[idx] = {
+        ...appData.repairs[idx],
+        category: document.getElementById('edit-repair-category').value,
+        date: updatedDate,
+        odo: parseFloat(document.getElementById('edit-repair-odo').value),
+        desc: document.getElementById('edit-repair-desc').value.trim(),
+        cost: parseFloat(document.getElementById('edit-repair-cost').value),
+        notes: document.getElementById('edit-repair-notes').value.trim()
+      };
+
+      selectedMonth = updatedDate.slice(0, 7);
+      saveData();
+      closeEditRepairModal();
       renderAll();
     }
 
     function deleteItem(type, id) {
       if (!confirm('Tens a certeza que queres apagar este registo?')) return;
-      if (type === 'fuel') {
-        appData.fuel = appData.fuel.filter(x => x.id !== id);
-      } else {
-        appData.repairs = appData.repairs.filter(x => x.id !== id);
-      }
+      if (type === 'fuel') appData.fuel = appData.fuel.filter(x => x.id !== id);
+      else appData.repairs = appData.repairs.filter(x => x.id !== id);
       saveData();
       renderAll();
     }
@@ -945,7 +1144,6 @@
       renderHome();
     }
 
-    // Renderização Geral
     function renderAll() {
       renderHome();
       renderFuel();
@@ -955,17 +1153,14 @@
     function renderHome() {
       const allItems = [
         ...appData.fuel.map(f => ({
-          id: f.id,
-          type: 'fuel',
-          date: f.date,
-          month: f.date.slice(0, 7),
+          id: f.id, type: 'fuel', date: f.date, month: f.date.slice(0, 7),
           title: `Abastecimento (${formatNumber(f.liters, 2)} L)`,
           subtitle: `${formatDatePT(f.date)} • ${formatNumber(f.odo)} km`,
           cost: f.cost
         })),
         ...appData.repairs.map(r => ({
           id: r.id,
-          type: 'repair',
+          type: r.category === 'maintenance' ? 'maintenance' : 'repair',
           date: r.date,
           month: r.date.slice(0, 7),
           title: r.desc,
@@ -974,40 +1169,36 @@
         }))
       ];
 
-      // Agrupar por mês
       const monthsMap = {};
       allItems.forEach(item => {
         if (!monthsMap[item.month]) {
-          monthsMap[item.month] = { month: item.month, fuel: 0, repairs: 0, total: 0, items: [] };
+          monthsMap[item.month] = { month: item.month, fuel: 0, maintenance: 0, repairs: 0, total: 0, items: [] };
         }
         if (item.type === 'fuel') monthsMap[item.month].fuel += item.cost;
+        else if (item.type === 'maintenance') monthsMap[item.month].maintenance += item.cost;
         else monthsMap[item.month].repairs += item.cost;
         monthsMap[item.month].total += item.cost;
         monthsMap[item.month].items.push(item);
       });
 
       const monthsSorted = Object.values(monthsMap).sort((a, b) => b.month.localeCompare(a.month));
-
-      // Garantir que selectedMonth existe na lista se houver dados
       if (monthsSorted.length > 0 && !monthsMap[selectedMonth]) {
         selectedMonth = monthsSorted[0].month;
       }
 
-      const activeMonthObj = monthsMap[selectedMonth] || { month: selectedMonth, fuel: 0, repairs: 0, total: 0, items: [] };
+      const activeMonthObj = monthsMap[selectedMonth] || { month: selectedMonth, fuel: 0, maintenance: 0, repairs: 0, total: 0, items: [] };
       const grandTotal = allItems.reduce((sum, i) => sum + i.cost, 0);
 
       document.getElementById('home-current-month-label').textContent = formatMonthName(selectedMonth);
       document.getElementById('home-month-total').textContent = formatEuro(activeMonthObj.total);
       document.getElementById('home-month-split').textContent =
-        `Comb: ${formatEuro(activeMonthObj.fuel)} • Rep: ${formatEuro(activeMonthObj.repairs)}`;
-
+        `Comb: ${formatEuro(activeMonthObj.fuel)} • Manut: ${formatEuro(activeMonthObj.maintenance)} • Rep: ${formatEuro(activeMonthObj.repairs)}`;
       document.getElementById('home-all-total').textContent = formatEuro(grandTotal);
       document.getElementById('home-all-count').textContent = `${allItems.length} registo(s) totais`;
 
-      // Lista de Meses
       const summaryListEl = document.getElementById('monthly-summary-list');
       if (monthsSorted.length === 0) {
-        summaryListEl.innerHTML = `<div class="empty-state">Ainda não tens despesas registadas.<br>Adiciona um abastecimento ou uma reparação nas abas abaixo.</div>`;
+        summaryListEl.innerHTML = `<div class="empty-state">Ainda não tens despesas registadas.<br>Adiciona um abastecimento, manutenção ou reparação nas abas abaixo.</div>`;
       } else {
         summaryListEl.innerHTML = monthsSorted.map(m => `
           <div class="month-card ${m.month === selectedMonth ? 'active' : ''}" onclick="selectMonth('${m.month}')">
@@ -1017,13 +1208,13 @@
             </div>
             <div class="month-breakdown">
               <span>⛽ Combustível: ${formatEuro(m.fuel)}</span>
+              <span>🛠️ Manutenção: ${formatEuro(m.maintenance)}</span>
               <span>🔧 Reparações: ${formatEuro(m.repairs)}</span>
             </div>
           </div>
         `).join('');
       }
 
-      // Movimentos do mês selecionado
       document.getElementById('month-detail-title').textContent = `Despesas de ${formatMonthName(selectedMonth)}`;
       const detailListEl = document.getElementById('month-expenses-list');
       const monthItems = [...activeMonthObj.items].sort((a, b) => b.date.localeCompare(a.date));
@@ -1031,33 +1222,37 @@
       if (monthItems.length === 0) {
         detailListEl.innerHTML = `<div class="empty-state">Sem despesas neste mês.</div>`;
       } else {
-        detailListEl.innerHTML = monthItems.map(item => `
-          <div class="list-item">
-            <div class="item-left">
-              <div class="item-title">
-                <span class="badge ${item.type === 'fuel' ? 'badge-fuel' : 'badge-repair'}">
-                  ${item.type === 'fuel' ? 'Gasóleo' : 'Reparação'}
-                </span>
-                <span>${escapeHTML(item.title)}</span>
+        detailListEl.innerHTML = monthItems.map(item => {
+          let badgeClass = 'badge-fuel', badgeLabel = 'Gasóleo';
+          if (item.type === 'maintenance') { badgeClass = 'badge-maint'; badgeLabel = 'Manutenção'; }
+          else if (item.type === 'repair') { badgeClass = 'badge-repair'; badgeLabel = 'Reparação'; }
+
+          const isOffice = item.type !== 'fuel';
+          return `
+            <div class="list-item">
+              <div class="item-left">
+                <div class="item-title">
+                  <span class="badge ${badgeClass}">${badgeLabel}</span>
+                  <span>${escapeHTML(item.title)}</span>
+                </div>
+                <div class="item-meta">${escapeHTML(item.subtitle)}</div>
               </div>
-              <div class="item-meta">${escapeHTML(item.subtitle)}</div>
+              <div class="item-right">
+                <div class="item-price">${formatEuro(item.cost)}</div>
+                <div class="item-actions">
+                  ${isOffice ? `<button class="action-btn edit-btn" onclick="openEditRepairModal('${item.id}')">Editar</button>` : ''}
+                  <button class="action-btn delete-btn" onclick="deleteItem('${isOffice ? 'repair' : 'fuel'}', '${item.id}')">Apagar</button>
+                </div>
+              </div>
             </div>
-            <div class="item-right">
-              <div class="item-price">${formatEuro(item.cost)}</div>
-              <button class="delete-btn" onclick="deleteItem('${item.type}', '${item.id}')">Apagar</button>
-            </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
     }
 
     function renderFuel() {
       const computed = getComputedFuelList();
-
-      let validKm = 0;
-      let validLiters = 0;
-      let totalSpent = 0;
-      let lastAvg = null;
+      let validKm = 0, validLiters = 0, totalSpent = 0, lastAvg = null;
 
       computed.forEach(item => {
         totalSpent += item.cost;
@@ -1069,7 +1264,6 @@
       });
 
       const globalAvg = validKm > 0 ? (validLiters / validKm) * 100 : null;
-
       document.getElementById('fuel-global-avg').textContent = globalAvg !== null ? `${formatNumber(globalAvg, 2)} L/100` : '-- L/100';
       document.getElementById('fuel-total-km').textContent = `${formatNumber(validKm)} km calculados`;
       document.getElementById('fuel-last-avg').textContent = lastAvg !== null ? `${formatNumber(lastAvg, 2)} L/100` : '-- L/100';
@@ -1081,8 +1275,7 @@
         return;
       }
 
-      const newestFirst = [...computed].reverse();
-      listEl.innerHTML = newestFirst.map(item => `
+      listEl.innerHTML = [...computed].reverse().map(item => `
         <div class="list-item">
           <div class="item-left">
             <div class="item-title">
@@ -1099,49 +1292,68 @@
           </div>
           <div class="item-right">
             <div class="item-price">${formatEuro(item.cost)}</div>
-            <button class="delete-btn" onclick="deleteItem('fuel', '${item.id}')">Apagar</button>
+            <div class="item-actions">
+              <button class="action-btn delete-btn" onclick="deleteItem('fuel', '${item.id}')">Apagar</button>
+            </div>
           </div>
         </div>
       `).join('');
     }
 
     function renderRepairs() {
-      const total = appData.repairs.reduce((s, r) => s + r.cost, 0);
-      document.getElementById('repairs-total-spent').textContent = formatEuro(total);
-      document.getElementById('repairs-count').textContent = appData.repairs.length;
+      const maintItems = appData.repairs.filter(r => r.category === 'maintenance');
+      const repairItems = appData.repairs.filter(r => r.category !== 'maintenance');
+
+      const maintTotal = maintItems.reduce((s, r) => s + r.cost, 0);
+      const repairTotal = repairItems.reduce((s, r) => s + r.cost, 0);
+
+      document.getElementById('maint-total-spent').textContent = formatEuro(maintTotal);
+      document.getElementById('maint-count').textContent = `${maintItems.length} registo(s)`;
+      document.getElementById('repairs-total-spent').textContent = formatEuro(repairTotal);
+      document.getElementById('repairs-count').textContent = `${repairItems.length} registo(s)`;
+      document.getElementById('office-grand-total').textContent = `Total: ${formatEuro(maintTotal + repairTotal)}`;
+
+      let filtered = appData.repairs;
+      if (repairFilter === 'maintenance') filtered = maintItems;
+      else if (repairFilter === 'repair') filtered = repairItems;
 
       const listEl = document.getElementById('repairs-history-list');
-      if (appData.repairs.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">Nenhuma reparação registada ainda.</div>`;
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Sem registos nesta categoria.</div>`;
         return;
       }
 
-      const sorted = [...appData.repairs].sort((a, b) => b.date.localeCompare(a.date));
-      listEl.innerHTML = sorted.map(r => `
-        <div class="list-item">
-          <div class="item-left">
-            <div class="item-title">${escapeHTML(r.desc)}</div>
-            <div class="item-meta">
-              ${formatDatePT(r.date)} • ${formatNumber(r.odo)} km
-              ${r.notes ? `<br>${escapeHTML(r.notes)}` : ''}
+      const sorted = [...filtered].sort((a, b) => b.date.localeCompare(a.date));
+      listEl.innerHTML = sorted.map(r => {
+        const isMaint = r.category === 'maintenance';
+        return `
+          <div class="list-item">
+            <div class="item-left">
+              <div class="item-title">
+                <span class="badge ${isMaint ? 'badge-maint' : 'badge-repair'}">
+                  ${isMaint ? 'Manutenção' : 'Reparação'}
+                </span>
+                <span>${escapeHTML(r.desc)}</span>
+              </div>
+              <div class="item-meta">
+                ${formatDatePT(r.date)} • ${formatNumber(r.odo)} km
+                ${r.notes ? `<br>${escapeHTML(r.notes)}` : ''}
+              </div>
+            </div>
+            <div class="item-right">
+              <div class="item-price">${formatEuro(r.cost)}</div>
+              <div class="item-actions">
+                <button class="action-btn edit-btn" onclick="openEditRepairModal('${r.id}')">Editar</button>
+                <button class="action-btn delete-btn" onclick="deleteItem('repair', '${r.id}')">Apagar</button>
+              </div>
             </div>
           </div>
-          <div class="item-right">
-            <div class="item-price">${formatEuro(r.cost)}</div>
-            <button class="delete-btn" onclick="deleteItem('repair', '${r.id}')">Apagar</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    // Modal e Backups
-    function openSettings() {
-      document.getElementById('settings-modal').classList.add('open');
-    }
-
-    function closeSettings() {
-      document.getElementById('settings-modal').classList.remove('open');
-    }
+    function openSettings() { document.getElementById('settings-modal').classList.add('open'); }
+    function closeSettings() { document.getElementById('settings-modal').classList.remove('open'); }
 
     function exportData() {
       const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
@@ -1162,6 +1374,10 @@
           const parsed = JSON.parse(evt.target.result);
           if (Array.isArray(parsed.fuel) && Array.isArray(parsed.repairs)) {
             appData = parsed;
+            appData.repairs = appData.repairs.map(r => ({
+              ...r,
+              category: r.category === 'maintenance' ? 'maintenance' : 'repair'
+            }));
             saveData();
             renderAll();
             closeSettings();
@@ -1178,7 +1394,7 @@
     }
 
     function clearAllData() {
-      if (confirm('Atenção: isto vai apagar TODOS os abastecimentos e reparações. Continuar?')) {
+      if (confirm('Atenção: isto vai apagar TODOS os abastecimentos, manutenções e reparações. Continuar?')) {
         appData = { fuel: [], repairs: [] };
         saveData();
         renderAll();
@@ -1187,4 +1403,4 @@
     }
   </script>
 </body>
-</html>
+  </html>
