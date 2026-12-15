@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0d11" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="My Mercedes C220" />
+  <title>My Mercedes C220</title>
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="" />
+
+  <style>
+    :root {
+      --bg: #0b0d11;
+      --surface: #151921;
+      --surface-2: #1d232e;
+      --border: #2a3140;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --silver: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: linear-gradient(145deg, #171c26, #0f1218);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #3a4356;
+      flex-shrink: 0;
+      background: #0a0c10;
+    }
+
+    .brand-title h1 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #ffffff;
+    }
+
+    .brand-title p {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--silver);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--silver);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat-box.highlight {
+      background: linear-gradient(145deg, #162231, #131922);
+      border-color: #274463;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .stat-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.78rem;
+      color: var(--silver);
+      font-weight: 500;
+    }
+
+    input, textarea, select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .helper-text {
+      font-size: 0.74rem;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .btn-primary:active {
+      opacity: 0.9;
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--silver);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 8px;
+    }
+
+    /* Lists */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .item-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .item-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .item-price {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .badge-fuel { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+    .badge-repair { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+    .badge-avg { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: #64748b;
+      font-size: 0.78rem;
+      cursor: pointer;
+      margin-top: 6px;
+      padding: 2px 4px;
+    }
+
+    .delete-btn:hover {
+      color: var(--red);
+    }
+
+    /* Monthly Summary Chips */
+    .month-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .month-card.active {
+      border-color: var(--accent);
+      background: #172334;
+    }
+
+    .month-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .month-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-transform: capitalize;
+    }
+
+    .month-total {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .month-breakdown {
+      display: flex;
+      gap: 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 18, 24, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 16px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .nav-icon {
+      font-size: 1.25rem;
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 400px;
+      width: 100%;
+      padding: 18px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" id="app-svg-container">
+          <!-- Ícone Vetorial: Mercedes C220 Carrinha 2012 Preta (S204) -->
+          <svg id="mercedes-icon-svg" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e2430"/>
+                <stop offset="100%" stop-color="#07090d"/>
+              </linearGradient>
+              <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2b313a"/>
+                <stop offset="45%" stop-color="#0d1015"/>
+                <stop offset="100%" stop-color="#040507"/>
+              </linearGradient>
+              <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3b4859"/>
+                <stop offset="100%" stop-color="#121821"/>
+              </linearGradient>
+              <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="100%" stop-color="#64748b"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Fundo do Ícone -->
+            <rect width="512" height="512" rx="96" fill="url(#bgGrad)"/>
+            <!-- Reflexo subtil no chão -->
+            <ellipse cx="256" cy="368" rx="205" ry="18" fill="#000000" opacity="0.75"/>
+
+            <!-- Barras de tejadilho prateadas (Carrinha S204) -->
+            <path d="M122 184 Q225 166 346 184" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- Carroçaria Carrinha Mercedes C220 S204 2012 Preta -->
+            <path d="M54 314
+                     C52 292, 60 272, 74 260
+                     L110 198
+                     C122 184, 146 182, 232 182
+                     C284 182, 318 198, 354 234
+                     L432 246
+                     C454 250, 466 266, 468 292
+                     L468 322
+                     C468 334, 456 340, 442 340
+                     L412 340
+                     A44 44 0 0 0 324 340
+                     L186 340
+                     A44 44 0 0 0 98 340
+                     L72 340
+                     C58 340, 54 330, 54 314 Z"
+                  fill="url(#carBody)" stroke="#475569" stroke-width="3"/>
+
+            <!-- Vidros laterais (perfil Estate S204) -->
+            <path d="M120 202 L226 196 C268 196, 298 210, 330 236 L112 242 Z"
+                  fill="url(#glassGrad)" stroke="#94a3b8" stroke-width="2.5"/>
+            <!-- Pilar B e Pilar C -->
+            <line x1="226" y1="196" x2="220" y2="240" stroke="#0b0d11" stroke-width="8"/>
+            <line x1="162" y1="200" x2="152" y2="241" stroke="#0b0d11" stroke-width="6"/>
+
+            <!-- Friso cromado lateral inferior (Elegance/Avantgarde 2012) -->
+            <path d="M188 322 L322 322" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+            <!-- Linha de cintura caraterística W204/S204 -->
+            <path d="M78 274 Q240 264 442 256" fill="none" stroke="#475569" stroke-width="2.5" opacity="0.7"/>
+
+            <!-- Farol dianteiro Facelift 2012 + LED -->
+            <path d="M416 256 L456 260 C462 268, 458 278, 444 280 L414 276 Z" fill="#e2e8f0" opacity="0.9"/>
+            <path d="M424 274 L452 276" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Farolim traseiro carrinha 2012 -->
+            <path d="M62 264 L88 260 L82 280 L58 282 Z" fill="#dc2626"/>
+            <path d="M64 270 L84 268" stroke="#fca5a5" stroke-width="2"/>
+
+            <!-- Puxadores das portas -->
+            <rect x="234" y="256" width="22" height="5" rx="2" fill="#94a3b8"/>
+            <rect x="168" y="258" width="20" height="5" rx="2" fill="#94a3b8"/>
+
+            <!-- Roda Traseira -->
+            <circle cx="142" cy="340" r="42" fill="#090b0f" stroke="#1e293b" stroke-width="4"/>
+            <circle cx="142" cy="340" r="28" fill="#1e293b" stroke="url(#rimGrad)" stroke-width="4"/>
+            <circle cx="142" cy="340" r="8" fill="#cbd5e1"/>
+            <path d="M142 312 L142 368 M115 330 L169 350 M115 350 L169 330" stroke="url(#rimGrad)" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Roda Dianteira -->
+            <circle cx="368" cy="340" r="42" fill="#090b0f" stroke="#1e293b" stroke-width="4"/>
+            <circle cx="368" cy="340" r="28" fill="#1e293b" stroke="url(#rimGrad)" stroke-width="4"/>
+            <circle cx="368" cy="340" r="8" fill="#cbd5e1"/>
+            <path d="M368 312 L368 368 M341 330 L395 350 M341 350 L395 330" stroke="url(#rimGrad)" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Texto subtil no fundo -->
+            <text x="256" y="106" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="30" font-weight="bold" letter-spacing="3">C 220</text>
+            <text x="256" y="438" text-anchor="middle" fill="#64748b" font-family="Arial, sans-serif" font-size="20" font-weight="bold" letter-spacing="4">ESTATE • 2012</text>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>My Mercedes C220</h1>
+          <p>Carrinha 2012 • Preta</p>
+        </div>
+      </div>
+      <button class="icon-btn" onclick="openSettings()" title="Opções e Backup">⚙️</button>
+    </header>
+
+    <!-- ABA 1: PÁGINA INICIAL (DESPESAS POR MÊS) -->
+    <section id="tab-home" class="tab-section active">
+      <div class="stats-grid">
+        <div class="stat-box highlight">
+          <div class="stat-label" id="home-current-month-label">Mês Selecionado</div>
+          <div class="stat-value" id="home-month-total">0,00 €</div>
+          <div class="stat-sub" id="home-month-split">Comb: 0 € • Rep: 0 €</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Acumulado</div>
+          <div class="stat-value" id="home-all-total">0,00 €</div>
+          <div class="stat-sub" id="home-all-count">0 registos totais</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Despesas por Mês</span>
+          <span style="font-size: 0.75rem; color: var(--muted);">Toca num mês para ver detalhes</span>
+        </div>
+        <div class="list" id="monthly-summary-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span id="month-detail-title">Movimentos do Mês</span>
+        </div>
+        <div class="list" id="month-expenses-list"></div>
+      </div>
+    </section>
+
+    <!-- ABA 2: MÉDIA E ABASTECIMENTOS -->
+    <section id="tab-fuel" class="tab-section">
+      <div class="stats-grid">
+        <div class="stat-box highlight">
+          <div class="stat-label">Média Global</div>
+          <div class="stat-value" id="fuel-global-avg">-- L/100</div>
+          <div class="stat-sub" id="fuel-total-km">0 km calculados</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Última Média</div>
+          <div class="stat-value" id="fuel-last-avg">-- L/100</div>
+          <div class="stat-sub" id="fuel-total-spent">0,00 € em gasóleo</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Registar Abastecimento</div>
+        <form id="fuel-form" onsubmit="addFuel(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fuel-date">Data</label>
+              <input type="date" id="fuel-date" required />
+            </div>
+            <div class="form-group">
+              <label for="fuel-odo">Quilómetros (Odómetro)</label>
+              <input type="number" id="fuel-odo" placeholder="Ex: 215400" min="1" step="1" required oninput="updateFuelPreview()" />
+            </div>
+            <div class="form-group">
+              <label for="fuel-liters">Litros (L)</label>
+              <input type="number" id="fuel-liters" placeholder="Ex: 52.4" min="0.1" step="0.01" required oninput="updateFuelPreview()" />
+            </div>
+            <div class="form-group">
+              <label for="fuel-cost">Valor (€)</label>
+              <input type="number" id="fuel-cost" placeholder="Ex: 84.50" min="0.1" step="0.01" required />
+            </div>
+            <div class="form-group full">
+              <label for="fuel-trip">Km percorridos neste depósito (opcional)</label>
+              <input type="number" id="fuel-trip" placeholder="Automático se já tiveres um registo anterior" min="1" step="1" oninput="updateFuelPreview()" />
+              <div class="helper-text" id="fuel-preview-text"></div>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Guardar Abastecimento</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Histórico de Médias</div>
+        <div class="list" id="fuel-history-list"></div>
+      </div>
+    </section>
+
+    <!-- ABA 3: REPARAÇÕES -->
+    <section id="tab-repairs" class="tab-section">
+      <div class="stats-grid">
+        <div class="stat-box highlight">
+          <div class="stat-label">Total Reparações</div>
+          <div class="stat-value" id="repairs-total-spent">0,00 €</div>
+          <div class="stat-sub">Manutenção e oficinas</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Intervenções</div>
+          <div class="stat-value" id="repairs-count">0</div>
+          <div class="stat-sub">Registos efetuados</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Adicionar Reparação / Manutenção</div>
+        <form id="repair-form" onsubmit="addRepair(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="repair-date">Data</label>
+              <input type="date" id="repair-date" required />
+            </div>
+            <div class="form-group">
+              <label for="repair-odo">Quilómetros</label>
+              <input type="number" id="repair-odo" placeholder="Ex: 215800" min="0" step="1" required />
+            </div>
+            <div class="form-group full">
+              <label for="repair-desc">Descrição da Reparação</label>
+              <input type="text" id="repair-desc" placeholder="Ex: Revisão óleo + filtros / Pastilhas" required />
+            </div>
+            <div class="form-group">
+              <label for="repair-cost">Valor (€)</label>
+              <input type="number" id="repair-cost" placeholder="Ex: 185.00" min="0" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label for="repair-notes">Oficina / Notas (opcional)</label>
+              <input type="text" id="repair-notes" placeholder="Ex: Garantia 2 anos" />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Guardar Reparação</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Histórico de Reparações</div>
+        <div class="list" id="repairs-history-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- NAVEGAÇÃO INFERIOR -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('home', this)">
+      <span class="nav-icon">📊</span>
+      <span>Início</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('fuel', this)">
+      <span class="nav-icon">⛽</span>
+      <span>Média</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('repairs', this)">
+      <span class="nav-icon">🔧</span>
+      <span>Reparações</span>
+    </button>
+  </nav>
+
+  <!-- MODAL DE DEFINIÇÕES / BACKUP -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size: 1rem;">Opções & Ícone</h3>
+        <button class="close-modal" onclick="closeSettings()">✕</button>
+      </div>
+      <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;">
+        Os dados são guardados neste dispositivo. Faz uma cópia de segurança periodicamente.
+      </p>
+      <button class="btn-secondary" onclick="downloadIconPng()">🖼️ Descarregar Ícone PNG (512x512)</button>
+      <button class="btn-secondary" onclick="exportData()">💾 Exportar Dados (Backup JSON)</button>
+      <button class="btn-secondary" onclick="document.getElementById('import-file').click()">📂 Importar Dados</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)" />
+      <button class="btn-secondary" style="color: var(--red); border-color: rgba(239,68,68,0.35);" onclick="clearAllData()">🗑️ Apagar Todos os Registos</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'my_mercedes_c220_data_v1';
+    let appData = { fuel: [], repairs: [] };
+    let selectedMonth = new Date().toISOString().slice(0, 7); // YYYY-MM
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      setDefaultDates();
+      generatePngIconLinks();
+      renderAll();
+    });
+
+    function setDefaultDates() {
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById('fuel-date').value = today;
+      document.getElementById('repair-date').value = today;
+    }
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          appData = JSON.parse(saved);
+          if (!Array.isArray(appData.fuel)) appData.fuel = [];
+          if (!Array.isArray(appData.repairs)) appData.repairs = [];
+        }
+      } catch (e) {
+        appData = { fuel: [], repairs: [] };
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    // Conversão do SVG da carrinha para PNG para favicon e Apple Touch Icon
+    function generatePngIconLinks(callback) {
+      const svg = document.getElementById('mercedes-icon-svg');
+      const xml = new XMLSerializer().serializeToString(svg);
+      const svg64 = btoa(unescape(encodeURIComponent(xml)));
+      const image64 = 'data:image/svg+xml;base64,' + svg64;
+
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, 512, 512);
+        const pngUrl = canvas.toDataURL('image/png');
+        document.getElementById('dynamic-favicon').href = pngUrl;
+        document.getElementById('dynamic-apple-icon').href = pngUrl;
+        if (callback) callback(pngUrl);
+      };
+      img.src = image64;
+    }
+
+    function downloadIconPng() {
+      generatePngIconLinks((pngUrl) => {
+        const a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = 'My-Mercedes-C220-Icon.png';
+        a.click();
+      });
+    }
+
+    // Navegação por abas
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      btn.classList.add('active');
+      if (tab === 'fuel') updateFuelPreview();
+    }
+
+    // Formatação
+    function formatEuro(val) {
+      return Number(val || 0).toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    }
+
+    function formatNumber(val, decimals = 0) {
+      return Number(val || 0).toLocaleString('pt-PT', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    function formatDatePT(dateStr) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatMonthName(ym) {
+      const [y, m] = ym.split('-');
+      const d = new Date(Number(y), Number(m) - 1, 1);
+      return d.toLocaleDateString('pt-PT', { month: 'long', year: 'numeric' });
+    }
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    // Cálculo das médias de combustível (ordenado por odómetro crescente)
+    function getComputedFuelList() {
+      const sorted = [...appData.fuel].sort((a, b) => {
+        if (a.odo !== b.odo) return a.odo - b.odo;
+        return a.date.localeCompare(b.date);
+      });
+
+      return sorted.map((entry, idx) => {
+        let kmDriven = null;
+        if (entry.manualTrip && entry.manualTrip > 0) {
+          kmDriven = entry.manualTrip;
+        } else if (idx > 0 && entry.odo > sorted[idx - 1].odo) {
+          kmDriven = entry.odo - sorted[idx - 1].odo;
+        }
+
+        const avg = (kmDriven && kmDriven > 0) ? (entry.liters / kmDriven) * 100 : null;
+        const pricePerLiter = entry.liters > 0 ? (entry.cost / entry.liters) : 0;
+
+        return {
+          ...entry,
+          kmDriven,
+          avg,
+          pricePerLiter
+        };
+      });
+    }
+
+    function updateFuelPreview() {
+      const odo = parseFloat(document.getElementById('fuel-odo').value);
+      const liters = parseFloat(document.getElementById('fuel-liters').value);
+      const manualTrip = parseFloat(document.getElementById('fuel-trip').value);
+      const previewEl = document.getElementById('fuel-preview-text');
+
+      const computed = getComputedFuelList();
+      const lastEntry = computed.length > 0 ? computed[computed.length - 1] : null;
+
+      let km = null;
+      if (manualTrip > 0) {
+        km = manualTrip;
+      } else if (lastEntry && odo > lastEntry.odo) {
+        km = odo - lastEntry.odo;
+      }
+
+      if (km && liters > 0) {
+        const avg = (liters / km) * 100;
+        previewEl.textContent = `Distância: ${formatNumber(km)} km • Média estimada: ${formatNumber(avg, 2)} L/100km`;
+      } else if (lastEntry) {
+        previewEl.textContent = `Último odómetro registado: ${formatNumber(lastEntry.odo)} km`;
+      } else {
+        previewEl.textContent = '1.º registo: opcionalmente coloca os km do contador parcial para calcular logo a média.';
+      }
+    }
+
+    // Adicionar Abastecimento
+    function addFuel(e) {
+      e.preventDefault();
+      const date = document.getElementById('fuel-date').value;
+      const odo = parseFloat(document.getElementById('fuel-odo').value);
+      const liters = parseFloat(document.getElementById('fuel-liters').value);
+      const cost = parseFloat(document.getElementById('fuel-cost').value);
+      const manualTripVal = document.getElementById('fuel-trip').value;
+      const manualTrip = manualTripVal ? parseFloat(manualTripVal) : null;
+
+      appData.fuel.push({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        date,
+        odo,
+        liters,
+        cost,
+        manualTrip
+      });
+
+      selectedMonth = date.slice(0, 7);
+      saveData();
+      document.getElementById('fuel-form').reset();
+      setDefaultDates();
+      renderAll();
+      updateFuelPreview();
+    }
+
+    // Adicionar Reparação
+    function addRepair(e) {
+      e.preventDefault();
+      const date = document.getElementById('repair-date').value;
+      const odo = parseFloat(document.getElementById('repair-odo').value);
+      const desc = document.getElementById('repair-desc').value.trim();
+      const cost = parseFloat(document.getElementById('repair-cost').value);
+      const notes = document.getElementById('repair-notes').value.trim();
+
+      appData.repairs.push({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        date,
+        odo,
+        desc,
+        cost,
+        notes
+      });
+
+      selectedMonth = date.slice(0, 7);
+      saveData();
+      document.getElementById('repair-form').reset();
+      setDefaultDates();
+      renderAll();
+    }
+
+    function deleteItem(type, id) {
+      if (!confirm('Tens a certeza que queres apagar este registo?')) return;
+      if (type === 'fuel') {
+        appData.fuel = appData.fuel.filter(x => x.id !== id);
+      } else {
+        appData.repairs = appData.repairs.filter(x => x.id !== id);
+      }
+      saveData();
+      renderAll();
+    }
+
+    function selectMonth(ym) {
+      selectedMonth = ym;
+      renderHome();
+    }
+
+    // Renderização Geral
+    function renderAll() {
+      renderHome();
+      renderFuel();
+      renderRepairs();
+    }
+
+    function renderHome() {
+      const allItems = [
+        ...appData.fuel.map(f => ({
+          id: f.id,
+          type: 'fuel',
+          date: f.date,
+          month: f.date.slice(0, 7),
+          title: `Abastecimento (${formatNumber(f.liters, 2)} L)`,
+          subtitle: `${formatDatePT(f.date)} • ${formatNumber(f.odo)} km`,
+          cost: f.cost
+        })),
+        ...appData.repairs.map(r => ({
+          id: r.id,
+          type: 'repair',
+          date: r.date,
+          month: r.date.slice(0, 7),
+          title: r.desc,
+          subtitle: `${formatDatePT(r.date)} • ${formatNumber(r.odo)} km${r.notes ? ' • ' + r.notes : ''}`,
+          cost: r.cost
+        }))
+      ];
+
+      // Agrupar por mês
+      const monthsMap = {};
+      allItems.forEach(item => {
+        if (!monthsMap[item.month]) {
+          monthsMap[item.month] = { month: item.month, fuel: 0, repairs: 0, total: 0, items: [] };
+        }
+        if (item.type === 'fuel') monthsMap[item.month].fuel += item.cost;
+        else monthsMap[item.month].repairs += item.cost;
+        monthsMap[item.month].total += item.cost;
+        monthsMap[item.month].items.push(item);
+      });
+
+      const monthsSorted = Object.values(monthsMap).sort((a, b) => b.month.localeCompare(a.month));
+
+      // Garantir que selectedMonth existe na lista se houver dados
+      if (monthsSorted.length > 0 && !monthsMap[selectedMonth]) {
+        selectedMonth = monthsSorted[0].month;
+      }
+
+      const activeMonthObj = monthsMap[selectedMonth] || { month: selectedMonth, fuel: 0, repairs: 0, total: 0, items: [] };
+      const grandTotal = allItems.reduce((sum, i) => sum + i.cost, 0);
+
+      document.getElementById('home-current-month-label').textContent = formatMonthName(selectedMonth);
+      document.getElementById('home-month-total').textContent = formatEuro(activeMonthObj.total);
+      document.getElementById('home-month-split').textContent =
+        `Comb: ${formatEuro(activeMonthObj.fuel)} • Rep: ${formatEuro(activeMonthObj.repairs)}`;
+
+      document.getElementById('home-all-total').textContent = formatEuro(grandTotal);
+      document.getElementById('home-all-count').textContent = `${allItems.length} registo(s) totais`;
+
+      // Lista de Meses
+      const summaryListEl = document.getElementById('monthly-summary-list');
+      if (monthsSorted.length === 0) {
+        summaryListEl.innerHTML = `<div class="empty-state">Ainda não tens despesas registadas.<br>Adiciona um abastecimento ou uma reparação nas abas abaixo.</div>`;
+      } else {
+        summaryListEl.innerHTML = monthsSorted.map(m => `
+          <div class="month-card ${m.month === selectedMonth ? 'active' : ''}" onclick="selectMonth('${m.month}')">
+            <div class="month-row">
+              <span class="month-name">${formatMonthName(m.month)}</span>
+              <span class="month-total">${formatEuro(m.total)}</span>
+            </div>
+            <div class="month-breakdown">
+              <span>⛽ Combustível: ${formatEuro(m.fuel)}</span>
+              <span>🔧 Reparações: ${formatEuro(m.repairs)}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Movimentos do mês selecionado
+      document.getElementById('month-detail-title').textContent = `Despesas de ${formatMonthName(selectedMonth)}`;
+      const detailListEl = document.getElementById('month-expenses-list');
+      const monthItems = [...activeMonthObj.items].sort((a, b) => b.date.localeCompare(a.date));
+
+      if (monthItems.length === 0) {
+        detailListEl.innerHTML = `<div class="empty-state">Sem despesas neste mês.</div>`;
+      } else {
+        detailListEl.innerHTML = monthItems.map(item => `
+          <div class="list-item">
+            <div class="item-left">
+              <div class="item-title">
+                <span class="badge ${item.type === 'fuel' ? 'badge-fuel' : 'badge-repair'}">
+                  ${item.type === 'fuel' ? 'Gasóleo' : 'Reparação'}
+                </span>
+                <span>${escapeHTML(item.title)}</span>
+              </div>
+              <div class="item-meta">${escapeHTML(item.subtitle)}</div>
+            </div>
+            <div class="item-right">
+              <div class="item-price">${formatEuro(item.cost)}</div>
+              <button class="delete-btn" onclick="deleteItem('${item.type}', '${item.id}')">Apagar</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderFuel() {
+      const computed = getComputedFuelList();
+
+      let validKm = 0;
+      let validLiters = 0;
+      let totalSpent = 0;
+      let lastAvg = null;
+
+      computed.forEach(item => {
+        totalSpent += item.cost;
+        if (item.kmDriven && item.kmDriven > 0) {
+          validKm += item.kmDriven;
+          validLiters += item.liters;
+          lastAvg = item.avg;
+        }
+      });
+
+      const globalAvg = validKm > 0 ? (validLiters / validKm) * 100 : null;
+
+      document.getElementById('fuel-global-avg').textContent = globalAvg !== null ? `${formatNumber(globalAvg, 2)} L/100` : '-- L/100';
+      document.getElementById('fuel-total-km').textContent = `${formatNumber(validKm)} km calculados`;
+      document.getElementById('fuel-last-avg').textContent = lastAvg !== null ? `${formatNumber(lastAvg, 2)} L/100` : '-- L/100';
+      document.getElementById('fuel-total-spent').textContent = `${formatEuro(totalSpent)} no total`;
+
+      const listEl = document.getElementById('fuel-history-list');
+      if (computed.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Nenhum abastecimento registado ainda.</div>`;
+        return;
+      }
+
+      const newestFirst = [...computed].reverse();
+      listEl.innerHTML = newestFirst.map(item => `
+        <div class="list-item">
+          <div class="item-left">
+            <div class="item-title">
+              <span>${formatNumber(item.odo)} km</span>
+              ${item.avg !== null
+                ? `<span class="badge badge-avg">${formatNumber(item.avg, 2)} L/100km</span>`
+                : `<span class="badge badge-fuel">1.º registo (base)</span>`
+              }
+            </div>
+            <div class="item-meta">
+              ${formatDatePT(item.date)} • ${formatNumber(item.liters, 2)} L (${formatNumber(item.pricePerLiter, 3)} €/L)
+              ${item.kmDriven ? ` • +${formatNumber(item.kmDriven)} km` : ''}
+            </div>
+          </div>
+          <div class="item-right">
+            <div class="item-price">${formatEuro(item.cost)}</div>
+            <button class="delete-btn" onclick="deleteItem('fuel', '${item.id}')">Apagar</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRepairs() {
+      const total = appData.repairs.reduce((s, r) => s + r.cost, 0);
+      document.getElementById('repairs-total-spent').textContent = formatEuro(total);
+      document.getElementById('repairs-count').textContent = appData.repairs.length;
+
+      const listEl = document.getElementById('repairs-history-list');
+      if (appData.repairs.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Nenhuma reparação registada ainda.</div>`;
+        return;
+      }
+
+      const sorted = [...appData.repairs].sort((a, b) => b.date.localeCompare(a.date));
+      listEl.innerHTML = sorted.map(r => `
+        <div class="list-item">
+          <div class="item-left">
+            <div class="item-title">${escapeHTML(r.desc)}</div>
+            <div class="item-meta">
+              ${formatDatePT(r.date)} • ${formatNumber(r.odo)} km
+              ${r.notes ? `<br>${escapeHTML(r.notes)}` : ''}
+            </div>
+          </div>
+          <div class="item-right">
+            <div class="item-price">${formatEuro(r.cost)}</div>
+            <button class="delete-btn" onclick="deleteItem('repair', '${r.id}')">Apagar</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Modal e Backups
+    function openSettings() {
+      document.getElementById('settings-modal').classList.add('open');
+    }
+
+    function closeSettings() {
+      document.getElementById('settings-modal').classList.remove('open');
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `My-Mercedes-C220-Backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          if (Array.isArray(parsed.fuel) && Array.isArray(parsed.repairs)) {
+            appData = parsed;
+            saveData();
+            renderAll();
+            closeSettings();
+            alert('Dados importados com sucesso!');
+          } else {
+            alert('Ficheiro inválido.');
+          }
+        } catch {
+          alert('Erro ao ler o ficheiro.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function clearAllData() {
+      if (confirm('Atenção: isto vai apagar TODOS os abastecimentos e reparações. Continuar?')) {
+        appData = { fuel: [], repairs: [] };
+        saveData();
+        renderAll();
+        closeSettings();
+      }
+    }
+  </script>
+</body>
+</html>
