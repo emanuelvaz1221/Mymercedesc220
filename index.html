@@ -190,6 +190,11 @@
     .stat-box.docs-box {
       background: linear-gradient(145deg, #1b1d33, #131922);
       border-color: #363c6b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 14px 16px;
     }
 
     .stat-label {
@@ -201,7 +206,7 @@
     }
 
     .stat-value {
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: #fff;
     }
@@ -225,36 +230,51 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 9px 8px;
+      padding: 10px 6px;
       text-align: center;
     }
 
     .validity-chip .v-title {
-      font-size: 0.7rem;
-      color: var(--muted);
+      font-size: 0.72rem;
+      color: var(--silver);
       font-weight: 600;
       margin-bottom: 3px;
     }
 
     .validity-chip .v-date {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--silver);
+      color: #ffffff;
     }
 
+    .validity-chip .v-days {
+      font-size: 0.66rem;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.2;
+    }
+
+    /* <= 30 dias: Amarelo */
     .validity-chip.warn {
-      border-color: rgba(245, 158, 11, 0.5);
-      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(245, 158, 11, 0.7);
+      background: rgba(245, 158, 11, 0.14);
+    }
+    .validity-chip.warn .v-title,
+    .validity-chip.warn .v-date,
+    .validity-chip.warn .v-days {
+      color: #fbbf24;
     }
 
-    .validity-chip.warn .v-date { color: #fbbf24; }
-
-    .validity-chip.expired {
-      border-color: rgba(239, 68, 68, 0.55);
-      background: rgba(239, 68, 68, 0.1);
+    /* <= 7 dias ou expirado: Vermelho */
+    .validity-chip.danger {
+      border-color: rgba(239, 68, 68, 0.75);
+      background: rgba(239, 68, 68, 0.15);
     }
-
-    .validity-chip.expired .v-date { color: #f87171; }
+    .validity-chip.danger .v-title,
+    .validity-chip.danger .v-date,
+    .validity-chip.danger .v-days {
+      color: #f87171;
+    }
 
     /* Forms & Segmented Toggles */
     .form-grid {
@@ -816,20 +836,15 @@
 
     <!-- ABA 4: DOCUMENTAÇÃO (SEGUROS, IUC, INSPEÇÃO) -->
     <section id="tab-docs" class="tab-section">
-      <div class="stats-grid">
-        <div class="stat-box docs-box">
+      <div class="stat-box docs-box">
+        <div>
           <div class="stat-label">Total Documentação</div>
           <div class="stat-value" id="docs-total-spent">0,00 €</div>
-          <div class="stat-sub" id="docs-total-count">0 registos efetuados</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Próx. Vencimento</div>
-          <div class="stat-value" id="docs-next-due" style="font-size: 1rem;">--</div>
-          <div class="stat-sub" id="docs-next-due-label">Sem validade definida</div>
-        </div>
+        <div class="stat-sub" id="docs-total-count" style="text-align: right;">0 registos efetuados</div>
       </div>
 
-      <!-- Barra de Validades Atuais -->
+      <!-- Cartões Seguro, IUC e Inspeção com dias restantes -->
       <div class="validity-grid" id="docs-validity-bar"></div>
 
       <div class="card">
@@ -860,7 +875,7 @@
             </div>
             <div class="form-group">
               <label for="doc-notes">Entidade / Notas (opcional)</label>
-              <input type="text" id="doc-notes" placeholder="Ex: Fidelidade / IPO" />
+              <input type="text" id="doc-notes" placeholder="Ex: Seguradora / IPO" />
             </div>
           </div>
           <button type="submit" class="btn-primary">Guardar Documento</button>
@@ -1193,7 +1208,6 @@
       if (tab === 'fuel') updateFuelPreview();
     }
 
-    // Seletores
     function setCategory(mode, category) {
       const inputId = mode === 'add' ? 'repair-category' : 'edit-repair-category';
       const maintBtnId = mode === 'add' ? 'add-cat-maint' : 'edit-cat-maint';
@@ -1255,6 +1269,17 @@
       const t1 = new Date(todayStr + 'T00:00:00').getTime();
       const t2 = new Date(dateStr + 'T00:00:00').getTime();
       return Math.round((t2 - t1) / 86400000);
+    }
+
+    function formatRemainingDays(diff) {
+      if (diff === null) return 'Sem validade';
+      if (diff < 0) {
+        const abs = Math.abs(diff);
+        return `Expirou há ${abs} ${abs === 1 ? 'dia' : 'dias'}`;
+      }
+      if (diff === 0) return 'Expira hoje!';
+      if (diff === 1) return 'Falta 1 dia';
+      return `Faltam ${diff} dias`;
     }
 
     function escapeHTML(str) {
@@ -1451,7 +1476,7 @@
       updateFuelPreview();
     }
 
-    // Oficina (Manutenção & Reparações)
+    // Oficina
     function addRepair(e) {
       e.preventDefault();
       const category = document.getElementById('repair-category').value;
@@ -1515,7 +1540,7 @@
       renderAll();
     }
 
-    // Documentação (Seguros, IUC, Inspeção)
+    // Documentação
     function addDoc(e) {
       e.preventDefault();
       const type = document.getElementById('doc-type').value;
@@ -1620,7 +1645,7 @@
         })),
         ...appData.docs.map(d => ({
           id: d.id, source: 'doc',
-          type: d.type, // insurance | iuc | inspection
+          type: d.type,
           date: d.date, month: d.date.slice(0, 7),
           title: DOC_LABELS[d.type] || 'Documento',
           subtitle: `${formatDatePT(d.date)}${d.validUntil ? ' • Válido até ' + formatDatePT(d.validUntil) : ''}${d.notes ? ' • ' + d.notes : ''}`,
@@ -1838,15 +1863,11 @@
       document.getElementById('docs-total-spent').textContent = formatEuro(total);
       document.getElementById('docs-total-count').textContent = `${appData.docs.length} registo(s) efetuados`;
 
-      // Última validade por tipo
       const types = [
         { key: 'insurance', icon: '🛡️', label: 'Seguro' },
         { key: 'iuc', icon: '🏛️', label: 'IUC' },
         { key: 'inspection', icon: '✅', label: 'Inspeção' }
       ];
-
-      let nearestDoc = null;
-      let nearestDays = Infinity;
 
       const validityHtml = types.map(t => {
         const ofType = appData.docs
@@ -1856,48 +1877,27 @@
         const latest = ofType[0];
         let chipClass = '';
         let dateText = 'Por definir';
+        let daysText = 'Sem validade';
 
         if (latest) {
           dateText = formatDatePT(latest.validUntil);
           const diff = daysUntil(latest.validUntil);
-          if (diff < 0) chipClass = 'expired';
-          else if (diff <= 30) chipClass = 'warn';
+          daysText = formatRemainingDays(diff);
 
-          if (diff < nearestDays) {
-            nearestDays = diff;
-            nearestDoc = { label: t.label, validUntil: latest.validUntil, diff };
-          }
+          if (diff <= 7) chipClass = 'danger';       // 7 dias ou menos / expirado -> Vermelho
+          else if (diff <= 30) chipClass = 'warn';   // 30 a 8 dias -> Amarelo
         }
 
         return `
           <div class="validity-chip ${chipClass}">
             <div class="v-title">${t.icon} ${t.label}</div>
             <div class="v-date">${dateText}</div>
+            <div class="v-days">${daysText}</div>
           </div>
         `;
       }).join('');
 
       document.getElementById('docs-validity-bar').innerHTML = validityHtml;
-
-      const nextDueEl = document.getElementById('docs-next-due');
-      const nextDueLabelEl = document.getElementById('docs-next-due-label');
-      if (nearestDoc) {
-        nextDueEl.textContent = `${nearestDoc.label} (${formatDatePT(nearestDoc.validUntil)})`;
-        if (nearestDoc.diff < 0) {
-          nextDueLabelEl.textContent = `Expirado há ${Math.abs(nearestDoc.diff)} dia(s)!`;
-          nextDueLabelEl.style.color = '#f87171';
-        } else if (nearestDoc.diff === 0) {
-          nextDueLabelEl.textContent = 'Expira hoje!';
-          nextDueLabelEl.style.color = '#fbbf24';
-        } else {
-          nextDueLabelEl.textContent = `Faltam ${nearestDoc.diff} dia(s)`;
-          nextDueLabelEl.style.color = nearestDoc.diff <= 30 ? '#fbbf24' : 'var(--muted)';
-        }
-      } else {
-        nextDueEl.textContent = '--';
-        nextDueLabelEl.textContent = 'Sem validade definida';
-        nextDueLabelEl.style.color = 'var(--muted)';
-      }
 
       let filtered = appData.docs;
       if (docFilter !== 'all') filtered = appData.docs.filter(d => d.type === docFilter);
@@ -1917,9 +1917,9 @@
         if (d.validUntil) {
           const diff = daysUntil(d.validUntil);
           let color = 'var(--muted)';
-          if (diff < 0) color = '#f87171';
+          if (diff <= 7) color = '#f87171';
           else if (diff <= 30) color = '#fbbf24';
-          validTxt = ` • <span style="color:${color};">Válido até ${formatDatePT(d.validUntil)}</span>`;
+          validTxt = ` • <span style="color:${color};">Válido até ${formatDatePT(d.validUntil)} (${formatRemainingDays(diff)})</span>`;
         }
 
         return `
@@ -2000,4 +2000,4 @@
     }
   </script>
 </body>
-  </html>
+        </html>
