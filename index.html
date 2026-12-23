@@ -11,669 +11,160 @@
   <link rel="manifest" href="manifest.json" />
   <link id="dynamic-favicon" rel="icon" type="image/png" href="icon.png" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" href="icon.png" />
-
   <style>
     :root {
-      --bg: #0b0d11;
-      --surface: #151921;
-      --surface-2: #1d232e;
-      --border: #2a3140;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --silver: #cbd5e1;
-      --accent: #38bdf8;
-      --green: #22c55e;
-      --teal: #14b8a6;
-      --amber: #f59e0b;
-      --indigo: #818cf8;
-      --pink: #f472b6;
-      --emerald: #34d399;
-      --red: #ef4444;
-      --radius: 16px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      min-height: 100vh;
-      padding-bottom: 92px;
-    }
-
-    .app-container {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    /* Header */
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 14px;
-      background: linear-gradient(145deg, #171c26, #0f1218);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 13px;
-      overflow: hidden;
-      border: 1px solid #3a4356;
-      flex-shrink: 0;
-      background: #0a0c10;
-      cursor: pointer;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .brand-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .brand-placeholder {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 0.6rem;
-      color: var(--silver);
-      padding: 4px;
-      line-height: 1.1;
-    }
-
-    .brand-placeholder span {
-      font-size: 1.15rem;
-      margin-bottom: 2px;
-    }
-
-    .brand-title h1 {
-      font-size: 1.08rem;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      color: #ffffff;
-    }
-
-    .brand-title p {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .icon-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--silver);
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1.1rem;
-    }
-
-    /* Cards & Grids */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .card-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--silver);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .stat-box.highlight {
-      background: linear-gradient(145deg, #162231, #131922);
-      border-color: #274463;
-    }
-
-    .stat-box.maint-box {
-      background: linear-gradient(145deg, #112423, #131922);
-      border-color: #1f4d49;
-    }
-
-    .stat-box.repair-box {
-      background: linear-gradient(145deg, #271e12, #131922);
-      border-color: #543d1a;
-    }
-
-    .stat-box.docs-box {
-      background: linear-gradient(145deg, #1b1d33, #131922);
-      border-color: #363c6b;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      padding: 14px 16px;
-    }
-
-    .stat-label {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
-    }
-
-    .stat-value {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .stat-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 3px;
-      line-height: 1.35;
-    }
-
-    /* Validades Documentação */
-    .validity-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .validity-chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 6px;
-      text-align: center;
-    }
-
-    .validity-chip .v-title {
-      font-size: 0.72rem;
-      color: var(--silver);
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-
-    .validity-chip .v-date {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .validity-chip .v-days {
-      font-size: 0.66rem;
-      color: var(--muted);
-      margin-top: 3px;
-      line-height: 1.2;
-    }
-
-    /* <= 30 dias: Amarelo */
-    .validity-chip.warn {
-      border-color: rgba(245, 158, 11, 0.7);
-      background: rgba(245, 158, 11, 0.14);
-    }
-    .validity-chip.warn .v-title,
-    .validity-chip.warn .v-date,
-    .validity-chip.warn .v-days {
-      color: #fbbf24;
-    }
-
-    /* <= 7 dias ou expirado: Vermelho */
-    .validity-chip.danger {
-      border-color: rgba(239, 68, 68, 0.75);
-      background: rgba(239, 68, 68, 0.15);
-    }
-    .validity-chip.danger .v-title,
-    .validity-chip.danger .v-date,
-    .validity-chip.danger .v-days {
-      color: #f87171;
-    }
-
-    /* Forms & Segmented Toggles */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-bottom: 10px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      font-size: 0.78rem;
-      color: var(--silver);
-      font-weight: 500;
-    }
-
-    input, textarea, select {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      outline: none;
-      width: 100%;
-      font-family: inherit;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--accent);
-    }
-
-    .segmented-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .segmented-toggle.three {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .seg-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 9px 6px;
-      border-radius: 9px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .seg-btn.active-maint {
-      background: rgba(20, 184, 166, 0.2);
-      color: #2dd4bf;
-      border: 1px solid rgba(20, 184, 166, 0.4);
-    }
-
-    .seg-btn.active-repair {
-      background: rgba(245, 158, 11, 0.2);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.4);
-    }
-
-    .seg-btn.active-insurance {
-      background: rgba(129, 140, 248, 0.22);
-      color: #a5b4fc;
-      border: 1px solid rgba(129, 140, 248, 0.45);
-    }
-
-    .seg-btn.active-iuc {
-      background: rgba(244, 114, 182, 0.2);
-      color: #f9a8d4;
-      border: 1px solid rgba(244, 114, 182, 0.45);
-    }
-
-    .seg-btn.active-inspection {
-      background: rgba(52, 211, 153, 0.2);
-      color: #6ee7b7;
-      border: 1px solid rgba(52, 211, 153, 0.45);
-    }
-
-    /* Filter Pills */
-    .filter-pills {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .pill-btn {
-      flex: 1;
-      min-width: 70px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 6px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .pill-btn.active {
-      background: var(--accent);
-      color: #091017;
-      border-color: var(--accent);
-    }
-
-    .helper-text {
-      font-size: 0.75rem;
-      color: var(--accent);
-      margin-top: 2px;
-      line-height: 1.35;
-    }
-
-    .btn-primary {
-      width: 100%;
-      background: linear-gradient(135deg, #2563eb, #0284c7);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 4px;
-    }
-
-    .btn-primary:active {
-      opacity: 0.9;
-      transform: scale(0.99);
-    }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--silver);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      width: 100%;
-      margin-bottom: 8px;
-    }
-
-    /* Lists */
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .list-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .item-left {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .item-title {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .item-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .item-right {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .item-price {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .item-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.71rem;
-      font-weight: 600;
-    }
-
-    .badge-fuel { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
-    .badge-maint { background: rgba(20, 184, 166, 0.16); color: #2dd4bf; }
-    .badge-repair { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
-    .badge-insurance { background: rgba(129, 140, 248, 0.18); color: #a5b4fc; }
-    .badge-iuc { background: rgba(244, 114, 182, 0.18); color: #f9a8d4; }
-    .badge-inspection { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
-    .badge-avg { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
-    .badge-pending { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
-
-    .action-btn {
-      background: none;
-      border: none;
-      font-size: 0.78rem;
-      cursor: pointer;
-      padding: 2px 4px;
-      font-weight: 500;
-    }
-
-    .edit-btn { color: var(--accent); }
-    .delete-btn { color: #64748b; }
-    .delete-btn:hover { color: var(--red); }
-
-    /* Monthly Summary Chips */
-    .month-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      cursor: pointer;
-      transition: border-color 0.2s;
-    }
-
-    .month-card.active {
-      border-color: var(--accent);
-      background: #172334;
-    }
-
-    .month-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 5px;
-    }
-
-    .month-name {
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-transform: capitalize;
-    }
-
-    .month-total {
-      font-weight: 700;
-      font-size: 1rem;
-      color: #fff;
-    }
-
-    .month-breakdown {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    /* Bottom Navigation (4 Abas) */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(15, 18, 24, 0.95);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
-      z-index: 100;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.68rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 4px 2px;
-    }
-
-    .nav-btn.active {
-      color: var(--accent);
-    }
-
-    .nav-icon {
-      font-size: 1.2rem;
-    }
-
-    .tab-section {
-      display: none;
-    }
-
-    .tab-section.active {
-      display: block;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 24px 12px;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 200;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      max-width: 420px;
-      width: 100%;
-      padding: 18px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .close-modal {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 1.3rem;
-      cursor: pointer;
-    }
+      --bg:#0b0d11; --surface:#151921; --surface-2:#1d232e; --border:#2a3140;
+      --text:#f1f5f9; --muted:#94a3b8; --silver:#cbd5e1; --accent:#38bdf8;
+      --green:#22c55e; --teal:#14b8a6; --amber:#f59e0b; --indigo:#818cf8;
+      --pink:#f472b6; --emerald:#34d399; --red:#ef4444; --radius:16px;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; min-height:100vh; padding-bottom:92px; }
+    .app-container { max-width:480px; margin:0 auto; padding:16px; }
+    .header { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; background:linear-gradient(145deg,#171c26,#0f1218); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:16px; box-shadow:0 8px 24px rgba(0,0,0,.35); }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand-icon { width:54px; height:54px; border-radius:13px; overflow:hidden; border:1px solid #3a4356; flex-shrink:0; background:#0a0c10; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .brand-icon img { width:100%; height:100%; object-fit:cover; display:block; }
+    .brand-placeholder { display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-size:.6rem; color:var(--silver); padding:4px; line-height:1.1; }
+    .brand-placeholder span { font-size:1.15rem; margin-bottom:2px; }
+    .brand-title h1 { font-size:1.08rem; font-weight:700; color:#fff; }
+    .brand-title p { font-size:.75rem; color:var(--muted); }
+    .icon-btn { background:var(--surface-2); border:1px solid var(--border); color:var(--silver); width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:1.1rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin-bottom:14px; }
+    .card-title { font-size:.9rem; font-weight:600; color:var(--silver); margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .stats-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px; }
+    .stats-grid.three { grid-template-columns:repeat(3,1fr); gap:8px; }
+    .stat-box { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .stat-box.compact { padding:10px 8px; text-align:center; }
+    .stat-box.compact .stat-value { font-size:.98rem; }
+    .stat-box.highlight { background:linear-gradient(145deg,#162231,#131922); border-color:#274463; }
+    .stat-box.maint-box { background:linear-gradient(145deg,#112423,#131922); border-color:#1f4d49; }
+    .stat-box.repair-box { background:linear-gradient(145deg,#271e12,#131922); border-color:#543d1a; }
+    .stat-box.docs-box { background:linear-gradient(145deg,#1b1d33,#131922); border-color:#363c6b; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding:14px 16px; }
+    .stat-label { font-size:.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:.4px; margin-bottom:4px; }
+    .stat-value { font-size:1.18rem; font-weight:700; color:#fff; }
+    .stat-sub { font-size:.71rem; color:var(--muted); margin-top:3px; line-height:1.3; }
+    .alert-banner { border-radius:14px; padding:11px 13px; margin-bottom:14px; border:1px solid rgba(245,158,11,.55); background:rgba(245,158,11,.12); cursor:pointer; }
+    .alert-banner.danger { border-color:rgba(239,68,68,.65); background:rgba(239,68,68,.14); }
+    .alert-banner-title { font-size:.82rem; font-weight:700; color:#fbbf24; margin-bottom:4px; }
+    .alert-banner.danger .alert-banner-title { color:#f87171; }
+    .alert-banner-list { font-size:.76rem; color:var(--silver); line-height:1.4; }
+    .alert-item { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:11px 12px; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+    .alert-item.warn { border-color:rgba(245,158,11,.65); background:rgba(245,158,11,.1); }
+    .alert-item.danger { border-color:rgba(239,68,68,.7); background:rgba(239,68,68,.12); }
+    .quick-chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+    .quick-chip { background:var(--surface-2); border:1px solid var(--border); color:var(--accent); font-size:.72rem; font-weight:600; padding:4px 8px; border-radius:8px; cursor:pointer; }
+    .bar-chart { display:flex; align-items:flex-end; justify-content:space-between; gap:8px; height:150px; padding-top:22px; padding-bottom:4px; }
+    .bar-col { flex:1; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end; cursor:pointer; min-width:0; }
+    .bar-val { font-size:.66rem; color:var(--silver); margin-bottom:4px; font-weight:600; white-space:nowrap; }
+    .bar-stack { width:100%; max-width:34px; border-radius:6px 6px 3px 3px; overflow:hidden; display:flex; flex-direction:column-reverse; background:var(--surface-2); transition:transform .15s; border:1px solid transparent; }
+    .bar-col.active .bar-stack { border-color:#fff; transform:scaleY(1.03); }
+    .bar-seg-fuel { background:#38bdf8; }
+    .bar-seg-office { background:#f59e0b; }
+    .bar-seg-docs { background:#818cf8; }
+    .bar-label { font-size:.68rem; color:var(--muted); margin-top:6px; text-transform:capitalize; }
+    .bar-col.active .bar-label { color:var(--accent); font-weight:700; }
+    .chart-legend { display:flex; justify-content:center; gap:14px; font-size:.71rem; color:var(--muted); margin-top:10px; padding-top:8px; border-top:1px solid rgba(42,49,64,.5); }
+    .legend-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:4px; }
+    .svg-chart-wrap { width:100%; overflow:hidden; }
+    .chart-mini-stats { display:flex; justify-content:space-between; font-size:.73rem; color:var(--muted); margin-bottom:6px; }
+    .trip-result-box { display:grid; grid-template-columns:1fr 1fr; gap:10px; background:var(--bg); border:1px solid #274463; border-radius:12px; padding:12px; margin-top:6px; text-align:center; }
+    .trip-res-label { font-size:.7rem; color:var(--muted); text-transform:uppercase; }
+    .trip-res-val { font-size:1.15rem; font-weight:700; color:var(--accent); margin-top:2px; }
+    .checkbox-row { display:flex; align-items:center; gap:8px; font-size:.82rem; color:var(--silver); margin-bottom:10px; cursor:pointer; }
+    .checkbox-row input[type="checkbox"] { width:18px; height:18px; accent-color:var(--accent); }
+    .validity-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+    .validity-chip { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px 6px; text-align:center; }
+    .validity-chip .v-title { font-size:.72rem; color:var(--silver); font-weight:600; margin-bottom:3px; }
+    .validity-chip .v-date { font-size:.78rem; font-weight:700; color:#fff; }
+    .validity-chip .v-days { font-size:.66rem; color:var(--muted); margin-top:3px; line-height:1.2; }
+    .validity-chip.warn { border-color:rgba(245,158,11,.7); background:rgba(245,158,11,.14); }
+    .validity-chip.warn .v-title,.validity-chip.warn .v-date,.validity-chip.warn .v-days { color:#fbbf24; }
+    .validity-chip.danger { border-color:rgba(239,68,68,.75); background:rgba(239,68,68,.15); }
+    .validity-chip.danger .v-title,.validity-chip.danger .v-date,.validity-chip.danger .v-days { color:#f87171; }
+    .spec-header-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; }
+    .spec-row { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:8px 0; border-bottom:1px solid rgba(42,49,64,.6); }
+    .spec-row:last-child { border-bottom:none; padding-bottom:0; }
+    .spec-row:first-child { padding-top:0; }
+    .spec-row.stacked { flex-direction:column; gap:3px; }
+    .spec-key { font-size:.78rem; color:var(--muted); flex-shrink:0; }
+    .spec-val { font-size:.88rem; font-weight:600; color:#fff; text-align:right; word-break:break-word; }
+    .spec-row.stacked .spec-val { text-align:left; white-space:pre-line; }
+    .custom-spec-row { display:grid; grid-template-columns:1fr 1fr auto; gap:6px; margin-bottom:8px; align-items:center; }
+    .remove-custom-btn { background:var(--surface-2); border:1px solid var(--border); color:var(--red); width:38px; height:40px; border-radius:10px; cursor:pointer; font-weight:700; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .form-group { display:flex; flex-direction:column; gap:5px; margin-bottom:10px; }
+    .form-group.full { grid-column:1 / -1; }
+    label { font-size:.78rem; color:var(--silver); font-weight:500; }
+    input,textarea,select { background:var(--bg); border:1px solid var(--border); color:var(--text); padding:10px 12px; border-radius:10px; font-size:.92rem; outline:none; width:100%; font-family:inherit; }
+    textarea { resize:vertical; min-height:70px; }
+    input:focus,textarea:focus,select:focus { border-color:var(--accent); }
+    .segmented-toggle { display:grid; grid-template-columns:1fr 1fr; gap:8px; background:var(--bg); padding:4px; border-radius:12px; border:1px solid var(--border); }
+    .segmented-toggle.three { grid-template-columns:repeat(3,1fr); gap:6px; }
+    .seg-btn { background:transparent; border:none; color:var(--muted); padding:9px 6px; border-radius:9px; font-size:.82rem; font-weight:600; cursor:pointer; transition:all .15s; }
+    .seg-btn.active-maint { background:rgba(20,184,166,.2); color:#2dd4bf; border:1px solid rgba(20,184,166,.4); }
+    .seg-btn.active-repair { background:rgba(245,158,11,.2); color:#fbbf24; border:1px solid rgba(245,158,11,.4); }
+    .seg-btn.active-insurance { background:rgba(129,140,248,.22); color:#a5b4fc; border:1px solid rgba(129,140,248,.45); }
+    .seg-btn.active-iuc { background:rgba(244,114,182,.2); color:#f9a8d4; border:1px solid rgba(244,114,182,.45); }
+    .seg-btn.active-inspection { background:rgba(52,211,153,.2); color:#6ee7b7; border:1px solid rgba(52,211,153,.45); }
+    .filter-pills { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+    .pill-btn { flex:1; min-width:70px; background:var(--surface-2); border:1px solid var(--border); color:var(--muted); padding:7px 6px; border-radius:999px; font-size:.75rem; font-weight:600; cursor:pointer; }
+    .pill-btn.active { background:var(--accent); color:#091017; border-color:var(--accent); }
+    .helper-text { font-size:.75rem; color:var(--accent); margin-top:2px; line-height:1.35; }
+    .btn-primary { width:100%; background:linear-gradient(135deg,#2563eb,#0284c7); color:#fff; border:none; border-radius:12px; padding:12px; font-size:.95rem; font-weight:600; cursor:pointer; margin-top:4px; }
+    .btn-primary:active { opacity:.9; transform:scale(.99); }
+    .btn-secondary { background:var(--surface-2); color:var(--silver); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:.85rem; font-weight:600; cursor:pointer; width:100%; margin-bottom:8px; }
+    .btn-small { background:var(--surface-2); color:var(--accent); border:1px solid var(--border); border-radius:10px; padding:6px 11px; font-size:.78rem; font-weight:600; cursor:pointer; }
+    .list { display:flex; flex-direction:column; gap:10px; }
+    .list-item { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+    .item-left { flex:1; min-width:0; }
+    .item-title { font-size:.92rem; font-weight:600; color:#fff; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .item-meta { font-size:.78rem; color:var(--muted); margin-top:4px; }
+    .item-right { text-align:right; flex-shrink:0; }
+    .item-price { font-size:.98rem; font-weight:700; color:#fff; }
+    .item-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:6px; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:.71rem; font-weight:600; }
+    .badge-fuel { background:rgba(56,189,248,.15); color:#38bdf8; }
+    .badge-maint { background:rgba(20,184,166,.16); color:#2dd4bf; }
+    .badge-repair { background:rgba(245,158,11,.16); color:#fbbf24; }
+    .badge-insurance { background:rgba(129,140,248,.18); color:#a5b4fc; }
+    .badge-iuc { background:rgba(244,114,182,.18); color:#f9a8d4; }
+    .badge-inspection { background:rgba(52,211,153,.18); color:#6ee7b7; }
+    .badge-avg { background:rgba(34,197,94,.16); color:#4ade80; }
+    .badge-pending { background:rgba(148,163,184,.18); color:#cbd5e1; }
+    .badge-warn { background:rgba(245,158,11,.2); color:#fbbf24; }
+    .badge-danger { background:rgba(239,68,68,.22); color:#f87171; }
+    .action-btn { background:none; border:none; font-size:.78rem; cursor:pointer; padding:2px 4px; font-weight:500; }
+    .edit-btn { color:var(--accent); }
+    .delete-btn { color:#64748b; }
+    .delete-btn:hover { color:var(--red); }
+    .month-card { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:12px; cursor:pointer; transition:border-color .2s; }
+    .month-card.active { border-color:var(--accent); background:#172334; }
+    .month-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; }
+    .month-name { font-weight:600; font-size:.95rem; text-transform:capitalize; }
+    .month-total { font-weight:700; font-size:1rem; color:#fff; }
+    .month-breakdown { display:flex; flex-wrap:wrap; gap:8px 12px; font-size:.74rem; color:var(--muted); }
+    .bottom-nav { position:fixed; bottom:0; left:0; right:0; background:rgba(15,18,24,.95); backdrop-filter:blur(10px); border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(5,1fr); padding:8px 2px calc(8px + env(safe-area-inset-bottom)); z-index:100; }
+    .nav-btn { background:none; border:none; color:var(--muted); display:flex; flex-direction:column; align-items:center; gap:3px; font-size:.63rem; font-weight:600; cursor:pointer; padding:4px 1px; white-space:nowrap; overflow:hidden; }
+    .nav-btn.active { color:var(--accent); }
+    .nav-icon { font-size:1.15rem; }
+    .tab-section { display:none; }
+    .tab-section.active { display:block; }
+    .empty-state { text-align:center; padding:24px 12px; color:var(--muted); font-size:.85rem; }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.78); display:none; align-items:center; justify-content:center; padding:16px; z-index:200; }
+    .modal-backdrop.open { display:flex; }
+    .modal { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); max-width:420px; width:100%; padding:18px; max-height:90vh; overflow-y:auto; }
+    .modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+    .close-modal { background:none; border:none; color:var(--muted); font-size:1.3rem; cursor:pointer; }
   </style>
 </head>
 <body>
-
   <div class="app-container">
-    <!-- HEADER -->
     <header class="header">
       <div class="brand">
         <div class="brand-icon" onclick="triggerIconUpload()" title="Toca para escolher uma foto real da carrinha">
           <img id="brand-photo" src="icon.png" alt="My Mercedes C220" onload="onIconLoad()" onerror="onIconError()" />
-          <div id="brand-placeholder" class="brand-placeholder">
-            <span>📷</span>
-            Pôr Foto
-          </div>
+          <div id="brand-placeholder" class="brand-placeholder"><span>📷</span>Pôr Foto</div>
         </div>
         <div class="brand-title">
           <h1>My Mercedes C220</h1>
@@ -682,11 +173,10 @@
       </div>
       <button class="icon-btn" onclick="openSettings()" title="Opções, Foto e Backup">⚙️</button>
     </header>
-
     <input type="file" id="icon-upload" accept="image/*" style="display:none" onchange="handleIconUpload(event)" />
 
-    <!-- ABA 1: PÁGINA INICIAL (DESPESAS POR MÊS) -->
     <section id="tab-home" class="tab-section active">
+      <div id="home-alerts-banner"></div>
       <div class="stats-grid">
         <div class="stat-box highlight">
           <div class="stat-label" id="home-current-month-label">Mês Selecionado</div>
@@ -699,24 +189,42 @@
           <div class="stat-sub" id="home-all-count">0 registos totais</div>
         </div>
       </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>Despesas por Mês</span>
-          <span style="font-size: 0.74rem; color: var(--muted);">Toca num mês</span>
+      <div class="stats-grid three">
+        <div class="stat-box compact">
+          <div class="stat-label">Custo Total/km</div>
+          <div class="stat-value" id="stat-total-km-cost">-- €/km</div>
+          <div class="stat-sub" id="stat-total-km-span">Precisa 2 km</div>
         </div>
+        <div class="stat-box compact">
+          <div class="stat-label">Gasóleo/km</div>
+          <div class="stat-value" id="stat-fuel-km-cost">-- €/km</div>
+          <div class="stat-sub" id="stat-fuel-100-cost">-- €/100km</div>
+        </div>
+        <div class="stat-box compact">
+          <div class="stat-label">Média Mensal</div>
+          <div class="stat-value" id="stat-monthly-avg">0,00 €</div>
+          <div class="stat-sub" id="stat-months-count">0 meses</div>
+        </div>
+      </div>
+      <div class="card" id="home-chart-card" style="display:none;">
+        <div class="card-title"><span>Gráfico de Despesas por Mês</span><span style="font-size:.72rem;color:var(--muted);">Últimos meses</span></div>
+        <div class="bar-chart" id="home-bar-chart"></div>
+        <div class="chart-legend">
+          <span><span class="legend-dot" style="background:#38bdf8;"></span>Combustível</span>
+          <span><span class="legend-dot" style="background:#f59e0b;"></span>Oficina</span>
+          <span><span class="legend-dot" style="background:#818cf8;"></span>Docs</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Despesas por Mês</span><span style="font-size:.74rem;color:var(--muted);">Toca num mês</span></div>
         <div class="list" id="monthly-summary-list"></div>
       </div>
-
       <div class="card">
-        <div class="card-title">
-          <span id="month-detail-title">Movimentos do Mês</span>
-        </div>
+        <div class="card-title"><span id="month-detail-title">Movimentos do Mês</span></div>
         <div class="list" id="month-expenses-list"></div>
       </div>
     </section>
 
-    <!-- ABA 2: MÉDIA E ABASTECIMENTOS -->
     <section id="tab-fuel" class="tab-section">
       <div class="stats-grid">
         <div class="stat-box highlight">
@@ -730,27 +238,14 @@
           <div class="stat-sub" id="fuel-total-spent">0,00 € em gasóleo</div>
         </div>
       </div>
-
       <div class="card">
         <div class="card-title">Registar Abastecimento</div>
         <form id="fuel-form" onsubmit="addFuel(event)">
           <div class="form-grid">
-            <div class="form-group">
-              <label for="fuel-date">Data</label>
-              <input type="date" id="fuel-date" required />
-            </div>
-            <div class="form-group">
-              <label for="fuel-odo">Quilómetros (opcional)</label>
-              <input type="number" id="fuel-odo" placeholder="Ex: 215400" min="1" step="1" oninput="updateFuelPreview()" />
-            </div>
-            <div class="form-group">
-              <label for="fuel-liters">Litros (opcional)</label>
-              <input type="number" id="fuel-liters" placeholder="Ex: 52.4" min="0.1" step="0.01" oninput="updateFuelPreview()" />
-            </div>
-            <div class="form-group">
-              <label for="fuel-cost">Valor (€)</label>
-              <input type="number" id="fuel-cost" placeholder="Ex: 84.50" min="0.1" step="0.01" required />
-            </div>
+            <div class="form-group"><label for="fuel-date">Data</label><input type="date" id="fuel-date" required /></div>
+            <div class="form-group"><label for="fuel-odo">Quilómetros (opcional)</label><input type="number" id="fuel-odo" placeholder="Ex: 215400" min="1" step="1" oninput="updateFuelPreview()" /></div>
+            <div class="form-group"><label for="fuel-liters">Litros (opcional)</label><input type="number" id="fuel-liters" placeholder="Ex: 52.4" min="0.1" step="0.01" oninput="updateFuelPreview()" /></div>
+            <div class="form-group"><label for="fuel-cost">Valor (€)</label><input type="number" id="fuel-cost" placeholder="Ex: 84.50" min="0.1" step="0.01" required /></div>
             <div class="form-group full">
               <label for="fuel-trip">Km percorridos neste depósito (opcional)</label>
               <input type="number" id="fuel-trip" placeholder="Automático se colocares o odómetro" min="1" step="1" oninput="updateFuelPreview()" />
@@ -760,28 +255,43 @@
           <button type="submit" class="btn-primary">Guardar Abastecimento</button>
         </form>
       </div>
-
+      <div class="card" id="fuel-chart-card">
+        <div class="card-title"><span>Evolução</span></div>
+        <div class="filter-pills" style="margin-bottom:10px;">
+          <button type="button" class="pill-btn active" onclick="setFuelChartMode('avg',this)">⛽ Consumo (L/100)</button>
+          <button type="button" class="pill-btn" onclick="setFuelChartMode('price',this)">💶 Preço (€/L)</button>
+        </div>
+        <div id="fuel-chart-container"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>🧮 Calculadora de Viagem</span><span style="font-size:.72rem;color:var(--muted);">Baseada na tua média</span></div>
+        <div class="form-grid">
+          <div class="form-group full"><label for="trip-dist">Distância da viagem (km)</label><input type="number" id="trip-dist" placeholder="Ex: 320" min="1" step="1" oninput="updateTripCalc()" /></div>
+          <div class="form-group"><label for="trip-avg">Média (L/100km)</label><input type="number" id="trip-avg" step="0.01" min="1" oninput="tripUserEdited=true;updateTripCalc()" /></div>
+          <div class="form-group"><label for="trip-price">Preço Gasóleo (€/L)</label><input type="number" id="trip-price" step="0.001" min="0.1" oninput="tripUserEdited=true;updateTripCalc()" /></div>
+        </div>
+        <label class="checkbox-row"><input type="checkbox" id="trip-roundtrip" onchange="updateTripCalc()" /><span>Contar ida e volta (×2)</span></label>
+        <div class="trip-result-box">
+          <div><div class="trip-res-label">Litros Estimados</div><div class="trip-res-val" id="trip-res-liters">-- L</div></div>
+          <div><div class="trip-res-label">Custo Estimado</div><div class="trip-res-val" id="trip-res-cost">-- €</div></div>
+        </div>
+      </div>
       <div class="card">
         <div class="card-title">Histórico de Médias</div>
         <div class="list" id="fuel-history-list"></div>
       </div>
     </section>
 
-    <!-- ABA 3: OFICINA (MANUTENÇÃO & REPARAÇÕES) -->
     <section id="tab-repairs" class="tab-section">
-      <div class="stats-grid">
-        <div class="stat-box maint-box">
-          <div class="stat-label">Manutenção</div>
-          <div class="stat-value" id="maint-total-spent">0,00 €</div>
-          <div class="stat-sub" id="maint-count">0 intervenções</div>
-        </div>
-        <div class="stat-box repair-box">
-          <div class="stat-label">Reparações</div>
-          <div class="stat-value" id="repairs-total-spent">0,00 €</div>
-          <div class="stat-sub" id="repairs-count">0 intervenções</div>
-        </div>
+      <div class="card">
+        <div class="card-title"><span>🔔 Alertas de Manutenção</span><button type="button" class="btn-small" onclick="openAlertModal()">+ Novo Alerta</button></div>
+        <div id="alerts-odo-info" style="font-size:.74rem;color:var(--muted);margin-bottom:10px;"></div>
+        <div class="list" id="alerts-list"></div>
       </div>
-
+      <div class="stats-grid">
+        <div class="stat-box maint-box"><div class="stat-label">Manutenção</div><div class="stat-value" id="maint-total-spent">0,00 €</div><div class="stat-sub" id="maint-count">0 intervenções</div></div>
+        <div class="stat-box repair-box"><div class="stat-label">Reparações</div><div class="stat-value" id="repairs-total-spent">0,00 €</div><div class="stat-sub" id="repairs-count">0 intervenções</div></div>
+      </div>
       <div class="card">
         <div class="card-title">Novo Registo de Oficina</div>
         <form id="repair-form" onsubmit="addRepair(event)">
@@ -789,64 +299,37 @@
             <label>Tipo de Intervenção</label>
             <input type="hidden" id="repair-category" value="maintenance" />
             <div class="segmented-toggle">
-              <button type="button" id="add-cat-maint" class="seg-btn active-maint" onclick="setCategory('add', 'maintenance')">🛠️ Manutenção</button>
-              <button type="button" id="add-cat-repair" class="seg-btn" onclick="setCategory('add', 'repair')">🔧 Reparação</button>
+              <button type="button" id="add-cat-maint" class="seg-btn active-maint" onclick="setCategory('add','maintenance')">🛠️ Manutenção</button>
+              <button type="button" id="add-cat-repair" class="seg-btn" onclick="setCategory('add','repair')">🔧 Reparação</button>
             </div>
           </div>
-
           <div class="form-grid">
-            <div class="form-group">
-              <label for="repair-date">Data</label>
-              <input type="date" id="repair-date" required />
-            </div>
-            <div class="form-group">
-              <label for="repair-odo">Quilómetros</label>
-              <input type="number" id="repair-odo" placeholder="Ex: 215800" min="0" step="1" required />
-            </div>
-            <div class="form-group full">
-              <label for="repair-desc">Descrição</label>
-              <input type="text" id="repair-desc" placeholder="Ex: Óleo e filtros / Troca de alternador" required />
-            </div>
-            <div class="form-group">
-              <label for="repair-cost">Valor (€)</label>
-              <input type="number" id="repair-cost" placeholder="Ex: 185.00" min="0" step="0.01" required />
-            </div>
-            <div class="form-group">
-              <label for="repair-notes">Oficina / Notas (opcional)</label>
-              <input type="text" id="repair-notes" placeholder="Ex: Garantia 2 anos" />
-            </div>
+            <div class="form-group"><label for="repair-date">Data</label><input type="date" id="repair-date" required /></div>
+            <div class="form-group"><label for="repair-odo">Quilómetros</label><input type="number" id="repair-odo" placeholder="Ex: 215800" min="0" step="1" required /></div>
+            <div class="form-group full"><label for="repair-desc">Descrição</label><input type="text" id="repair-desc" placeholder="Ex: Óleo e filtros / Alternador" required /></div>
+            <div class="form-group"><label for="repair-cost">Valor (€)</label><input type="number" id="repair-cost" placeholder="Ex: 185.00" min="0" step="0.01" required /></div>
+            <div class="form-group"><label for="repair-notes">Oficina / Notas</label><input type="text" id="repair-notes" placeholder="Ex: Garantia 2 anos" /></div>
           </div>
           <button type="submit" class="btn-primary">Guardar Registo</button>
         </form>
       </div>
-
       <div class="card">
-        <div class="card-title">
-          <span>Histórico de Oficina</span>
-          <span id="office-grand-total" style="font-size: 0.8rem; color: var(--silver);">Total: 0,00 €</span>
-        </div>
+        <div class="card-title"><span>Histórico de Oficina</span><span id="office-grand-total" style="font-size:.8rem;color:var(--silver);">Total: 0,00 €</span></div>
         <div class="filter-pills">
-          <button type="button" class="pill-btn active" onclick="setRepairFilter('all', this)">Todos</button>
-          <button type="button" class="pill-btn" onclick="setRepairFilter('maintenance', this)">🛠️ Manutenção</button>
-          <button type="button" class="pill-btn" onclick="setRepairFilter('repair', this)">🔧 Reparações</button>
+          <button type="button" class="pill-btn active" onclick="setRepairFilter('all',this)">Todos</button>
+          <button type="button" class="pill-btn" onclick="setRepairFilter('maintenance',this)">🛠️ Manutenção</button>
+          <button type="button" class="pill-btn" onclick="setRepairFilter('repair',this)">🔧 Reparações</button>
         </div>
         <div class="list" id="repairs-history-list"></div>
       </div>
     </section>
 
-    <!-- ABA 4: DOCUMENTAÇÃO (SEGUROS, IUC, INSPEÇÃO) -->
     <section id="tab-docs" class="tab-section">
       <div class="stat-box docs-box">
-        <div>
-          <div class="stat-label">Total Documentação</div>
-          <div class="stat-value" id="docs-total-spent">0,00 €</div>
-        </div>
-        <div class="stat-sub" id="docs-total-count" style="text-align: right;">0 registos efetuados</div>
+        <div><div class="stat-label">Total Documentação</div><div class="stat-value" id="docs-total-spent">0,00 €</div></div>
+        <div class="stat-sub" id="docs-total-count" style="text-align:right;">0 registos efetuados</div>
       </div>
-
-      <!-- Cartões Seguro, IUC e Inspeção com dias restantes -->
       <div class="validity-grid" id="docs-validity-bar"></div>
-
       <div class="card">
         <div class="card-title">Registar Documentação</div>
         <form id="doc-form" onsubmit="addDoc(event)">
@@ -854,231 +337,226 @@
             <label>Tipo de Documento</label>
             <input type="hidden" id="doc-type" value="insurance" />
             <div class="segmented-toggle three">
-              <button type="button" id="add-doc-insurance" class="seg-btn active-insurance" onclick="setDocType('add', 'insurance')">🛡️ Seguro</button>
-              <button type="button" id="add-doc-iuc" class="seg-btn" onclick="setDocType('add', 'iuc')">🏛️ IUC</button>
-              <button type="button" id="add-doc-inspection" class="seg-btn" onclick="setDocType('add', 'inspection')">✅ Inspeção</button>
+              <button type="button" id="add-doc-insurance" class="seg-btn active-insurance" onclick="setDocType('add','insurance')">🛡️ Seguro</button>
+              <button type="button" id="add-doc-iuc" class="seg-btn" onclick="setDocType('add','iuc')">🏛️ IUC</button>
+              <button type="button" id="add-doc-inspection" class="seg-btn" onclick="setDocType('add','inspection')">✅ Inspeção</button>
             </div>
           </div>
-
           <div class="form-grid">
-            <div class="form-group">
-              <label for="doc-date">Data do Pagamento</label>
-              <input type="date" id="doc-date" required />
-            </div>
-            <div class="form-group">
-              <label for="doc-valid">Válido até (opcional)</label>
-              <input type="date" id="doc-valid" />
-            </div>
-            <div class="form-group">
-              <label for="doc-cost">Valor (€)</label>
-              <input type="number" id="doc-cost" placeholder="Ex: 290.00" min="0" step="0.01" required />
-            </div>
-            <div class="form-group">
-              <label for="doc-notes">Entidade / Notas (opcional)</label>
-              <input type="text" id="doc-notes" placeholder="Ex: Seguradora / IPO" />
-            </div>
+            <div class="form-group"><label for="doc-date">Data do Pagamento</label><input type="date" id="doc-date" required /></div>
+            <div class="form-group"><label for="doc-valid">Válido até (opcional)</label><input type="date" id="doc-valid" /></div>
+            <div class="form-group"><label for="doc-cost">Valor (€)</label><input type="number" id="doc-cost" placeholder="Ex: 290.00" min="0" step="0.01" required /></div>
+            <div class="form-group"><label for="doc-notes">Entidade / Notas</label><input type="text" id="doc-notes" placeholder="Ex: Seguradora / IPO" /></div>
           </div>
           <button type="submit" class="btn-primary">Guardar Documento</button>
         </form>
       </div>
-
       <div class="card">
         <div class="card-title">Histórico de Documentação</div>
         <div class="filter-pills">
-          <button type="button" class="pill-btn active" onclick="setDocFilter('all', this)">Todos</button>
-          <button type="button" class="pill-btn" onclick="setDocFilter('insurance', this)">🛡️ Seguro</button>
-          <button type="button" class="pill-btn" onclick="setDocFilter('iuc', this)">🏛️ IUC</button>
-          <button type="button" class="pill-btn" onclick="setDocFilter('inspection', this)">✅ Inspeção</button>
+          <button type="button" class="pill-btn active" onclick="setDocFilter('all',this)">Todos</button>
+          <button type="button" class="pill-btn" onclick="setDocFilter('insurance',this)">🛡️ Seguro</button>
+          <button type="button" class="pill-btn" onclick="setDocFilter('iuc',this)">🏛️ IUC</button>
+          <button type="button" class="pill-btn" onclick="setDocFilter('inspection',this)">✅ Inspeção</button>
         </div>
         <div class="list" id="docs-history-list"></div>
       </div>
     </section>
+
+    <section id="tab-specs" class="tab-section">
+      <div class="spec-header-bar">
+        <div><h2 style="font-size:1rem;font-weight:700;">Ficha Técnica C220</h2><p style="font-size:.75rem;color:var(--muted);">Pneus, óleos, fluidos e peças</p></div>
+        <button type="button" class="btn-small" id="btn-toggle-specs-edit" onclick="toggleSpecsEdit()">✏️ Editar</button>
+      </div>
+      <div id="specs-view-mode"></div>
+      <form id="specs-edit-mode" style="display:none;" onsubmit="saveSpecs(event)">
+        <div class="card">
+          <div class="card-title">🪪 Identificação</div>
+          <div class="form-grid">
+            <div class="form-group"><label for="spec-plate">Matrícula</label><input type="text" id="spec-plate" placeholder="Ex: 00-AA-00" /></div>
+            <div class="form-group"><label for="spec-paint">Código da Cor</label><input type="text" id="spec-paint" placeholder="Ex: 197 Preto Obsidiana" /></div>
+            <div class="form-group full"><label for="spec-vin">Nº de Quadro (VIN)</label><input type="text" id="spec-vin" placeholder="Ex: WDD2042021F..." style="text-transform:uppercase;" /></div>
+            <div class="form-group"><label for="spec-engine">Código do Motor</label><input type="text" id="spec-engine" placeholder="Ex: OM 651" /></div>
+            <div class="form-group"><label for="spec-power">Cilindrada / Potência</label><input type="text" id="spec-power" placeholder="Ex: 2143 cc • 170 cv" /></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🛞 Pneus & Pressões</div>
+          <div class="form-grid">
+            <div class="form-group"><label for="spec-tire-front">Pneus Frente</label><input type="text" id="spec-tire-front" placeholder="Ex: 225/45 R17 91W" /></div>
+            <div class="form-group"><label for="spec-tire-rear">Pneus Trás</label><input type="text" id="spec-tire-rear" placeholder="Ex: 245/40 R17 91W" /></div>
+            <div class="form-group"><label for="spec-press-front">Pressão Frente</label><input type="text" id="spec-press-front" placeholder="Ex: 2.2 / 2.5 bar" /></div>
+            <div class="form-group"><label for="spec-press-rear">Pressão Trás</label><input type="text" id="spec-press-rear" placeholder="Ex: 2.3 / 2.9 bar" /></div>
+            <div class="form-group full"><label for="spec-torque">Aperto das Jantes (Torque)</label><input type="text" id="spec-torque" placeholder="Ex: 130 Nm" /></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🛢️ Óleo & Fluidos</div>
+          <div class="form-grid">
+            <div class="form-group full"><label for="spec-oil">Óleo do Motor (Viscosidade e Norma)</label><input type="text" id="spec-oil" placeholder="Ex: 5W-30 • MB 229.51 / 229.52" /></div>
+            <div class="form-group"><label for="spec-oil-qty">Capacidade Óleo Motor</label><input type="text" id="spec-oil-qty" placeholder="Ex: 6,5 Litros" /></div>
+            <div class="form-group"><label for="spec-gearbox-oil">Óleo Caixa Velocidades</label><input type="text" id="spec-gearbox-oil" placeholder="Ex: MB 236.14 / 236.15" /></div>
+            <div class="form-group"><label for="spec-coolant">Anticongelante</label><input type="text" id="spec-coolant" placeholder="Ex: MB 325.0" /></div>
+            <div class="form-group"><label for="spec-brake-fluid">Óleo de Travões</label><input type="text" id="spec-brake-fluid" placeholder="Ex: DOT 4 Plus" /></div>
+            <div class="form-group full"><label for="spec-ac-gas">Gás Ar Condicionado</label><input type="text" id="spec-ac-gas" placeholder="Ex: R134a • 590 g" /></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🔧 Peças, Bateria & Elétrica</div>
+          <div class="form-grid">
+            <div class="form-group"><label for="spec-battery">Bateria</label><input type="text" id="spec-battery" placeholder="Ex: 12V 80Ah AGM" /></div>
+            <div class="form-group"><label for="spec-tank">Depósito Combustível</label><input type="text" id="spec-tank" placeholder="Ex: 59 L" /></div>
+            <div class="form-group full"><label for="spec-wipers">Escovas Limpa-Vidros</label><input type="text" id="spec-wipers" placeholder="Ex: Frente 600+600 mm • Trás 330 mm" /></div>
+            <div class="form-group full"><label for="spec-bulbs">Lâmpadas</label><input type="text" id="spec-bulbs" placeholder="Ex: Médios H7 / D1S • Mínimos W5W" /></div>
+            <div class="form-group full"><label for="spec-filters">Referências de Filtros / Peças</label><textarea id="spec-filters" placeholder="Filtro Óleo, Ar, Gasóleo, Habitáculo..."></textarea></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>➕ Campos Personalizados</span><button type="button" class="btn-small" onclick="addCustomSpecRow()">+ Adicionar</button></div>
+          <div id="custom-specs-container"></div>
+          <div class="form-group full" style="margin-top:8px;margin-bottom:0;"><label for="spec-notes">Notas Gerais</label><textarea id="spec-notes" placeholder="Outras medidas, códigos ou observações..."></textarea></div>
+        </div>
+        <button type="submit" class="btn-primary" style="margin-bottom:8px;">Guardar Especificações</button>
+        <button type="button" class="btn-secondary" onclick="toggleSpecsEdit(false)">Cancelar</button>
+      </form>
+    </section>
   </div>
 
-  <!-- NAVEGAÇÃO INFERIOR (4 ABAS) -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('home', this)">
-      <span class="nav-icon">📊</span>
-      <span>Início</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('fuel', this)">
-      <span class="nav-icon">⛽</span>
-      <span>Média</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('repairs', this)">
-      <span class="nav-icon">🔧</span>
-      <span>Oficina</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('docs', this)">
-      <span class="nav-icon">📋</span>
-      <span>Documentação</span>
-    </button>
+    <button class="nav-btn active" id="nav-home" onclick="switchTab('home',this)"><span class="nav-icon">📊</span><span>Início</span></button>
+    <button class="nav-btn" id="nav-fuel" onclick="switchTab('fuel',this)"><span class="nav-icon">⛽</span><span>Média</span></button>
+    <button class="nav-btn" id="nav-repairs" onclick="switchTab('repairs',this)"><span class="nav-icon">🔧</span><span>Oficina</span></button>
+    <button class="nav-btn" id="nav-docs" onclick="switchTab('docs',this)"><span class="nav-icon">📋</span><span>Docs</span></button>
+    <button class="nav-btn" id="nav-specs" onclick="switchTab('specs',this)"><span class="nav-icon">🚘</span><span>Especif.</span></button>
   </nav>
 
-  <!-- MODAL DE EDIÇÃO DE ABASTECIMENTO -->
+  <div class="modal-backdrop" id="alert-modal">
+    <div class="modal">
+      <div class="modal-header"><h3 style="font-size:1rem;" id="alert-modal-title">Novo Alerta de Manutenção</h3><button class="close-modal" onclick="closeAlertModal()">✕</button></div>
+      <form onsubmit="saveAlert(event)">
+        <input type="hidden" id="alert-id" />
+        <div class="form-group full"><label for="alert-title">Serviço / Revisão</label><input type="text" id="alert-title" placeholder="Ex: Mudança de Óleo e Filtros" required /></div>
+        <div class="form-group full">
+          <label for="alert-odo">Avisar aos (Km — opcional)</label>
+          <input type="number" id="alert-odo" placeholder="Ex: 230000" min="1" step="1" />
+          <div class="quick-chips">
+            <button type="button" class="quick-chip" onclick="bumpAlertOdo(10000)">+10.000 km</button>
+            <button type="button" class="quick-chip" onclick="bumpAlertOdo(15000)">+15.000 km</button>
+            <button type="button" class="quick-chip" onclick="bumpAlertOdo(20000)">+20.000 km</button>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label for="alert-date">Ou avisar na Data (opcional)</label>
+          <input type="date" id="alert-date" />
+          <div class="quick-chips">
+            <button type="button" class="quick-chip" onclick="bumpAlertMonths(6)">+6 meses</button>
+            <button type="button" class="quick-chip" onclick="bumpAlertMonths(12)">+1 ano</button>
+            <button type="button" class="quick-chip" onclick="bumpAlertMonths(24)">+2 anos</button>
+          </div>
+        </div>
+        <div class="form-group full"><label for="alert-notes">Notas (opcional)</label><input type="text" id="alert-notes" placeholder="Ex: Usar 5W-30 MB 229.51" /></div>
+        <button type="submit" class="btn-primary" style="margin-bottom:8px;">Guardar Alerta</button>
+        <button type="button" class="btn-secondary" style="margin-bottom:0;" onclick="closeAlertModal()">Cancelar</button>
+      </form>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="edit-fuel-modal">
     <div class="modal">
-      <div class="modal-header">
-        <h3 style="font-size: 1rem;">Editar Abastecimento</h3>
-        <button class="close-modal" onclick="closeEditFuelModal()">✕</button>
-      </div>
+      <div class="modal-header"><h3 style="font-size:1rem;">Editar Abastecimento</h3><button class="close-modal" onclick="closeEditFuelModal()">✕</button></div>
       <form onsubmit="saveEditFuel(event)">
         <input type="hidden" id="edit-fuel-id" />
         <div class="form-grid">
-          <div class="form-group">
-            <label for="edit-fuel-date">Data</label>
-            <input type="date" id="edit-fuel-date" required />
-          </div>
-          <div class="form-group">
-            <label for="edit-fuel-odo">Quilómetros (opcional)</label>
-            <input type="number" id="edit-fuel-odo" placeholder="Sem km" min="1" step="1" />
-          </div>
-          <div class="form-group">
-            <label for="edit-fuel-liters">Litros (opcional)</label>
-            <input type="number" id="edit-fuel-liters" placeholder="Sem litros" min="0.1" step="0.01" />
-          </div>
-          <div class="form-group">
-            <label for="edit-fuel-cost">Valor (€)</label>
-            <input type="number" id="edit-fuel-cost" min="0.1" step="0.01" required />
-          </div>
-          <div class="form-group full">
-            <label for="edit-fuel-trip">Km percorridos (opcional)</label>
-            <input type="number" id="edit-fuel-trip" min="1" step="1" />
-          </div>
+          <div class="form-group"><label for="edit-fuel-date">Data</label><input type="date" id="edit-fuel-date" required /></div>
+          <div class="form-group"><label for="edit-fuel-odo">Quilómetros (opcional)</label><input type="number" id="edit-fuel-odo" min="1" step="1" /></div>
+          <div class="form-group"><label for="edit-fuel-liters">Litros (opcional)</label><input type="number" id="edit-fuel-liters" min="0.1" step="0.01" /></div>
+          <div class="form-group"><label for="edit-fuel-cost">Valor (€)</label><input type="number" id="edit-fuel-cost" min="0.1" step="0.01" required /></div>
+          <div class="form-group full"><label for="edit-fuel-trip">Km percorridos (opcional)</label><input type="number" id="edit-fuel-trip" min="1" step="1" /></div>
         </div>
-        <button type="submit" class="btn-primary" style="margin-bottom: 8px;">Guardar Alterações</button>
-        <button type="button" class="btn-secondary" style="margin-bottom: 0;" onclick="closeEditFuelModal()">Cancelar</button>
+        <button type="submit" class="btn-primary" style="margin-bottom:8px;">Guardar Alterações</button>
+        <button type="button" class="btn-secondary" style="margin-bottom:0;" onclick="closeEditFuelModal()">Cancelar</button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL DE EDIÇÃO DE OFICINA -->
   <div class="modal-backdrop" id="edit-repair-modal">
     <div class="modal">
-      <div class="modal-header">
-        <h3 style="font-size: 1rem;">Editar Registo de Oficina</h3>
-        <button class="close-modal" onclick="closeEditRepairModal()">✕</button>
-      </div>
+      <div class="modal-header"><h3 style="font-size:1rem;">Editar Registo de Oficina</h3><button class="close-modal" onclick="closeEditRepairModal()">✕</button></div>
       <form onsubmit="saveEditRepair(event)">
         <input type="hidden" id="edit-repair-id" />
         <input type="hidden" id="edit-repair-category" value="maintenance" />
-
         <div class="form-group full">
           <label>Tipo de Intervenção</label>
           <div class="segmented-toggle">
-            <button type="button" id="edit-cat-maint" class="seg-btn" onclick="setCategory('edit', 'maintenance')">🛠️ Manutenção</button>
-            <button type="button" id="edit-cat-repair" class="seg-btn" onclick="setCategory('edit', 'repair')">🔧 Reparação</button>
+            <button type="button" id="edit-cat-maint" class="seg-btn" onclick="setCategory('edit','maintenance')">🛠️ Manutenção</button>
+            <button type="button" id="edit-cat-repair" class="seg-btn" onclick="setCategory('edit','repair')">🔧 Reparação</button>
           </div>
         </div>
-
         <div class="form-grid">
-          <div class="form-group">
-            <label for="edit-repair-date">Data</label>
-            <input type="date" id="edit-repair-date" required />
-          </div>
-          <div class="form-group">
-            <label for="edit-repair-odo">Quilómetros</label>
-            <input type="number" id="edit-repair-odo" min="0" step="1" required />
-          </div>
-          <div class="form-group full">
-            <label for="edit-repair-desc">Descrição</label>
-            <input type="text" id="edit-repair-desc" required />
-          </div>
-          <div class="form-group">
-            <label for="edit-repair-cost">Valor (€)</label>
-            <input type="number" id="edit-repair-cost" min="0" step="0.01" required />
-          </div>
-          <div class="form-group">
-            <label for="edit-repair-notes">Oficina / Notas</label>
-            <input type="text" id="edit-repair-notes" />
-          </div>
+          <div class="form-group"><label for="edit-repair-date">Data</label><input type="date" id="edit-repair-date" required /></div>
+          <div class="form-group"><label for="edit-repair-odo">Quilómetros</label><input type="number" id="edit-repair-odo" min="0" step="1" required /></div>
+          <div class="form-group full"><label for="edit-repair-desc">Descrição</label><input type="text" id="edit-repair-desc" required /></div>
+          <div class="form-group"><label for="edit-repair-cost">Valor (€)</label><input type="number" id="edit-repair-cost" min="0" step="0.01" required /></div>
+          <div class="form-group"><label for="edit-repair-notes">Oficina / Notas</label><input type="text" id="edit-repair-notes" /></div>
         </div>
-
-        <button type="submit" class="btn-primary" style="margin-bottom: 8px;">Guardar Alterações</button>
-        <button type="button" class="btn-secondary" style="margin-bottom: 0;" onclick="closeEditRepairModal()">Cancelar</button>
+        <button type="submit" class="btn-primary" style="margin-bottom:8px;">Guardar Alterações</button>
+        <button type="button" class="btn-secondary" style="margin-bottom:0;" onclick="closeEditRepairModal()">Cancelar</button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL DE EDIÇÃO DE DOCUMENTAÇÃO -->
   <div class="modal-backdrop" id="edit-doc-modal">
     <div class="modal">
-      <div class="modal-header">
-        <h3 style="font-size: 1rem;">Editar Documentação</h3>
-        <button class="close-modal" onclick="closeEditDocModal()">✕</button>
-      </div>
+      <div class="modal-header"><h3 style="font-size:1rem;">Editar Documentação</h3><button class="close-modal" onclick="closeEditDocModal()">✕</button></div>
       <form onsubmit="saveEditDoc(event)">
         <input type="hidden" id="edit-doc-id" />
         <input type="hidden" id="edit-doc-type" value="insurance" />
-
         <div class="form-group full">
           <label>Tipo de Documento</label>
           <div class="segmented-toggle three">
-            <button type="button" id="edit-doc-insurance" class="seg-btn" onclick="setDocType('edit', 'insurance')">🛡️ Seguro</button>
-            <button type="button" id="edit-doc-iuc" class="seg-btn" onclick="setDocType('edit', 'iuc')">🏛️ IUC</button>
-            <button type="button" id="edit-doc-inspection" class="seg-btn" onclick="setDocType('edit', 'inspection')">✅ Inspeção</button>
+            <button type="button" id="edit-doc-insurance" class="seg-btn" onclick="setDocType('edit','insurance')">🛡️ Seguro</button>
+            <button type="button" id="edit-doc-iuc" class="seg-btn" onclick="setDocType('edit','iuc')">🏛️ IUC</button>
+            <button type="button" id="edit-doc-inspection" class="seg-btn" onclick="setDocType('edit','inspection')">✅ Inspeção</button>
           </div>
         </div>
-
         <div class="form-grid">
-          <div class="form-group">
-            <label for="edit-doc-date">Data do Pagamento</label>
-            <input type="date" id="edit-doc-date" required />
-          </div>
-          <div class="form-group">
-            <label for="edit-doc-valid">Válido até (opcional)</label>
-            <input type="date" id="edit-doc-valid" />
-          </div>
-          <div class="form-group">
-            <label for="edit-doc-cost">Valor (€)</label>
-            <input type="number" id="edit-doc-cost" min="0" step="0.01" required />
-          </div>
-          <div class="form-group">
-            <label for="edit-doc-notes">Entidade / Notas</label>
-            <input type="text" id="edit-doc-notes" />
-          </div>
+          <div class="form-group"><label for="edit-doc-date">Data do Pagamento</label><input type="date" id="edit-doc-date" required /></div>
+          <div class="form-group"><label for="edit-doc-valid">Válido até (opcional)</label><input type="date" id="edit-doc-valid" /></div>
+          <div class="form-group"><label for="edit-doc-cost">Valor (€)</label><input type="number" id="edit-doc-cost" min="0" step="0.01" required /></div>
+          <div class="form-group"><label for="edit-doc-notes">Entidade / Notas</label><input type="text" id="edit-doc-notes" /></div>
         </div>
-
-        <button type="submit" class="btn-primary" style="margin-bottom: 8px;">Guardar Alterações</button>
-        <button type="button" class="btn-secondary" style="margin-bottom: 0;" onclick="closeEditDocModal()">Cancelar</button>
+        <button type="submit" class="btn-primary" style="margin-bottom:8px;">Guardar Alterações</button>
+        <button type="button" class="btn-secondary" style="margin-bottom:0;" onclick="closeEditDocModal()">Cancelar</button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL DE DEFINIÇÕES / ÍCONE / BACKUP -->
   <div class="modal-backdrop" id="settings-modal">
     <div class="modal">
-      <div class="modal-header">
-        <h3 style="font-size: 1rem;">Foto Real, Ícone & Backup</h3>
-        <button class="close-modal" onclick="closeSettings()">✕</button>
-      </div>
-      <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;">
-        Carrega uma foto real da tua Mercedes C220. Podes descarregar o ficheiro <b>icon.png</b> (512×512) e colocá-lo na mesma pasta que este HTML para aparecer no ecrã inicial do telemóvel.
-      </p>
-      <button class="btn-primary" style="margin-bottom: 10px;" onclick="triggerIconUpload()">📷 Escolher Foto Real da Carrinha</button>
+      <div class="modal-header"><h3 style="font-size:1rem;">Foto Real, Ícone & Backup</h3><button class="close-modal" onclick="closeSettings()">✕</button></div>
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:14px;">Carrega uma foto real da tua Mercedes C220. Podes descarregar o ficheiro <b>icon.png</b> (512×512) e colocá-lo na mesma pasta que este HTML.</p>
+      <button class="btn-primary" style="margin-bottom:10px;" onclick="triggerIconUpload()">📷 Escolher Foto Real da Carrinha</button>
       <button class="btn-secondary" onclick="downloadCroppedIconPng()">🖼️ Descarregar icon.png (512×512)</button>
       <button class="btn-secondary" onclick="resetCustomIcon()">↩️ Limpar Foto Guardada</button>
-      <hr style="border: 0; border-top: 1px solid var(--border); margin: 12px 0;" />
+      <hr style="border:0;border-top:1px solid var(--border);margin:12px 0;" />
       <button class="btn-secondary" onclick="exportData()">💾 Exportar Dados (Backup JSON)</button>
       <button class="btn-secondary" onclick="document.getElementById('import-file').click()">📂 Importar Dados</button>
       <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)" />
-      <button class="btn-secondary" style="color: var(--red); border-color: rgba(239,68,68,0.35);" onclick="clearAllData()">🗑️ Apagar Todos os Registos</button>
+      <button class="btn-secondary" style="color:var(--red);border-color:rgba(239,68,68,.35);" onclick="clearAllData()">🗑️ Apagar Todos os Registos</button>
     </div>
   </div>
 
   <script>
     const STORAGE_KEY = 'my_mercedes_c220_data_v1';
     const ICON_STORAGE_KEY = 'my_mercedes_c220_custom_icon_v1';
-    let appData = { fuel: [], repairs: [], docs: [] };
+    let appData = { fuel: [], repairs: [], docs: [], specs: { custom: [] }, alerts: [] };
     let selectedMonth = new Date().toISOString().slice(0, 7);
     let repairFilter = 'all';
     let docFilter = 'all';
-
-    const DOC_LABELS = {
-      insurance: 'Seguro',
-      iuc: 'IUC',
-      inspection: 'Inspeção'
-    };
+    let fuelChartMode = 'avg';
+    let isEditingSpecs = false;
+    let tripUserEdited = false;
+    const DOC_LABELS = { insurance: 'Seguro', iuc: 'IUC', inspection: 'Inspeção' };
 
     window.addEventListener('DOMContentLoaded', () => {
       loadData();
@@ -1102,21 +580,18 @@
           if (!Array.isArray(appData.fuel)) appData.fuel = [];
           if (!Array.isArray(appData.repairs)) appData.repairs = [];
           if (!Array.isArray(appData.docs)) appData.docs = [];
-          appData.repairs = appData.repairs.map(r => ({
-            ...r,
-            category: r.category === 'maintenance' ? 'maintenance' : 'repair'
-          }));
+          if (!Array.isArray(appData.alerts)) appData.alerts = [];
+          if (!appData.specs || typeof appData.specs !== 'object') appData.specs = { custom: [] };
+          if (!Array.isArray(appData.specs.custom)) appData.specs.custom = [];
+          appData.repairs = appData.repairs.map(r => ({ ...r, category: r.category === 'maintenance' ? 'maintenance' : 'repair' }));
         }
       } catch (e) {
-        appData = { fuel: [], repairs: [], docs: [] };
+        appData = { fuel: [], repairs: [], docs: [], specs: { custom: [] }, alerts: [] };
       }
     }
 
-    function saveData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-    }
+    function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
 
-    // Gestão do Ícone com Foto Real
     function loadSavedIcon() {
       const savedIcon = localStorage.getItem(ICON_STORAGE_KEY);
       if (savedIcon) applyIconUrl(savedIcon);
@@ -1138,9 +613,7 @@
       document.getElementById('brand-placeholder').style.display = 'flex';
     }
 
-    function triggerIconUpload() {
-      document.getElementById('icon-upload').click();
-    }
+    function triggerIconUpload() { document.getElementById('icon-upload').click(); }
 
     function handleIconUpload(e) {
       const file = e.target.files[0];
@@ -1149,19 +622,14 @@
       reader.onload = function(evt) {
         const img = new Image();
         img.onload = function() {
-          const size = 512;
-          const canvas = document.createElement('canvas');
-          canvas.width = size;
-          canvas.height = size;
+          const size = 512, canvas = document.createElement('canvas');
+          canvas.width = size; canvas.height = size;
           const ctx = canvas.getContext('2d');
           ctx.fillStyle = '#0b0d11';
           ctx.fillRect(0, 0, size, size);
-
           const scale = Math.max(size / img.width, size / img.height);
-          const w = img.width * scale;
-          const h = img.height * scale;
+          const w = img.width * scale, h = img.height * scale;
           ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
-
           const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.9);
           localStorage.setItem(ICON_STORAGE_KEY, jpegDataUrl);
           applyIconUrl(jpegDataUrl);
@@ -1175,15 +643,11 @@
 
     function downloadCroppedIconPng() {
       const savedIcon = localStorage.getItem(ICON_STORAGE_KEY);
-      if (!savedIcon) {
-        alert('Primeiro escolhe uma foto real da carrinha!');
-        return;
-      }
+      if (!savedIcon) { alert('Primeiro escolhe uma foto real da carrinha!'); return; }
       const img = new Image();
       img.onload = function() {
         const canvas = document.createElement('canvas');
-        canvas.width = 512;
-        canvas.height = 512;
+        canvas.width = 512; canvas.height = 512;
         canvas.getContext('2d').drawImage(img, 0, 0, 512, 512);
         const a = document.createElement('a');
         a.href = canvas.toDataURL('image/png');
@@ -1199,12 +663,11 @@
       closeSettings();
     }
 
-    // Navegação
     function switchTab(tab, btn) {
       document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
       document.getElementById('tab-' + tab).classList.add('active');
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
       if (tab === 'fuel') updateFuelPreview();
     }
 
@@ -1212,7 +675,6 @@
       const inputId = mode === 'add' ? 'repair-category' : 'edit-repair-category';
       const maintBtnId = mode === 'add' ? 'add-cat-maint' : 'edit-cat-maint';
       const repairBtnId = mode === 'add' ? 'add-cat-repair' : 'edit-cat-repair';
-
       document.getElementById(inputId).value = category;
       document.getElementById(maintBtnId).className = 'seg-btn' + (category === 'maintenance' ? ' active-maint' : '');
       document.getElementById(repairBtnId).className = 'seg-btn' + (category === 'repair' ? ' active-repair' : '');
@@ -1222,7 +684,6 @@
       const prefix = mode === 'add' ? 'add-doc-' : 'edit-doc-';
       const inputId = mode === 'add' ? 'doc-type' : 'edit-doc-type';
       document.getElementById(inputId).value = type;
-
       document.getElementById(prefix + 'insurance').className = 'seg-btn' + (type === 'insurance' ? ' active-insurance' : '');
       document.getElementById(prefix + 'iuc').className = 'seg-btn' + (type === 'iuc' ? ' active-iuc' : '');
       document.getElementById(prefix + 'inspection').className = 'seg-btn' + (type === 'inspection' ? ' active-inspection' : '');
@@ -1242,9 +703,15 @@
       renderDocs();
     }
 
-    // Formatação
-    function formatEuro(val) {
-      return Number(val || 0).toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    function setFuelChartMode(mode, btn) {
+      fuelChartMode = mode;
+      document.querySelectorAll('#fuel-chart-card .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFuelChart();
+    }
+
+    function formatEuro(val, decimals = 2) {
+      return Number(val || 0).toLocaleString('pt-PT', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + ' €';
     }
 
     function formatNumber(val, decimals = 0) {
@@ -1259,106 +726,94 @@
 
     function formatMonthName(ym) {
       const [y, m] = ym.split('-');
-      const d = new Date(Number(y), Number(m) - 1, 1);
-      return d.toLocaleDateString('pt-PT', { month: 'long', year: 'numeric' });
+      return new Date(Number(y), Number(m) - 1, 1).toLocaleDateString('pt-PT', { month: 'long', year: 'numeric' });
+    }
+
+    function formatShortMonth(ym) {
+      const [y, m] = ym.split('-');
+      return new Date(Number(y), Number(m) - 1, 1).toLocaleDateString('pt-PT', { month: 'short' }).replace('.', '');
     }
 
     function daysUntil(dateStr) {
       if (!dateStr) return null;
       const todayStr = new Date().toISOString().slice(0, 10);
-      const t1 = new Date(todayStr + 'T00:00:00').getTime();
-      const t2 = new Date(dateStr + 'T00:00:00').getTime();
-      return Math.round((t2 - t1) / 86400000);
+      return Math.round((new Date(dateStr + 'T00:00:00').getTime() - new Date(todayStr + 'T00:00:00').getTime()) / 86400000);
     }
 
     function formatRemainingDays(diff) {
       if (diff === null) return 'Sem validade';
-      if (diff < 0) {
-        const abs = Math.abs(diff);
-        return `Expirou há ${abs} ${abs === 1 ? 'dia' : 'dias'}`;
-      }
+      if (diff < 0) { const abs = Math.abs(diff); return `Expirou há ${abs} ${abs === 1 ? 'dia' : 'dias'}`; }
       if (diff === 0) return 'Expira hoje!';
       if (diff === 1) return 'Falta 1 dia';
       return `Faltam ${diff} dias`;
     }
 
     function escapeHTML(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[s]));
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
     }
 
-    // Médias de Combustível
+    function getCurrentOdometer() {
+      let maxOdo = 0;
+      appData.fuel.forEach(f => { if (f.odo && f.odo > maxOdo) maxOdo = f.odo; });
+      appData.repairs.forEach(r => { if (r.odo && r.odo > maxOdo) maxOdo = r.odo; });
+      return maxOdo > 0 ? maxOdo : null;
+    }
+
+    function getOdometerSpan() {
+      const odos = [];
+      appData.fuel.forEach(f => { if (f.odo && f.odo > 0) odos.push(f.odo); });
+      appData.repairs.forEach(r => { if (r.odo && r.odo > 0) odos.push(r.odo); });
+      return odos.length < 2 ? 0 : Math.max(...odos) - Math.min(...odos);
+    }
+
     function computeFuelState() {
       const sorted = appData.fuel.map((item, idx) => ({ ...item, _idx: idx })).sort((a, b) => {
-        const dateCmp = a.date.localeCompare(b.date);
-        if (dateCmp !== 0) return dateCmp;
+        const cmp = a.date.localeCompare(b.date);
+        if (cmp !== 0) return cmp;
         if (a.odo && b.odo && a.odo !== b.odo) return a.odo - b.odo;
         return (a.createdAt || a._idx) - (b.createdAt || b._idx);
       });
 
-      let lastKnownOdo = null;
-      let pendingLiters = 0;
-      let brokenChain = false;
-
+      let lastKnownOdo = null, pendingLiters = 0, pendingCost = 0, brokenChain = false;
       const list = sorted.map(entry => {
-        const hasOdo = entry.odo !== null && entry.odo !== undefined && entry.odo > 0;
-        const hasLiters = entry.liters !== null && entry.liters !== undefined && entry.liters > 0;
-        const hasTrip = entry.manualTrip !== null && entry.manualTrip !== undefined && entry.manualTrip > 0;
+        const hasOdo = !!(entry.odo && entry.odo > 0);
+        const hasLiters = !!(entry.liters && entry.liters > 0);
+        const hasTrip = !!(entry.manualTrip && entry.manualTrip > 0);
         const pricePerLiter = hasLiters ? (entry.cost / entry.liters) : null;
-
-        let kmDriven = null, effectiveLiters = null, includedPendingLiters = 0, avg = null, statusText = '';
+        let kmDriven = null, effectiveLiters = null, effectiveCost = null, includedPendingLiters = 0, avg = null, statusText = '';
 
         if (hasOdo) {
           if (!hasLiters) {
-            lastKnownOdo = entry.odo;
-            pendingLiters = 0;
-            brokenChain = true;
+            lastKnownOdo = entry.odo; pendingLiters = 0; pendingCost = 0; brokenChain = true;
             statusText = 'Sem litros (reinicia média)';
           } else if (hasTrip) {
-            kmDriven = entry.manualTrip;
-            effectiveLiters = entry.liters + pendingLiters;
-            includedPendingLiters = pendingLiters;
-            avg = (effectiveLiters / kmDriven) * 100;
-            lastKnownOdo = entry.odo;
-            pendingLiters = 0;
-            brokenChain = false;
+            kmDriven = entry.manualTrip; effectiveLiters = entry.liters + pendingLiters; effectiveCost = entry.cost + pendingCost;
+            includedPendingLiters = pendingLiters; avg = (effectiveLiters / kmDriven) * 100;
+            lastKnownOdo = entry.odo; pendingLiters = 0; pendingCost = 0; brokenChain = false;
           } else if (lastKnownOdo !== null && !brokenChain && entry.odo > lastKnownOdo) {
-            kmDriven = entry.odo - lastKnownOdo;
-            effectiveLiters = entry.liters + pendingLiters;
-            includedPendingLiters = pendingLiters;
-            avg = (effectiveLiters / kmDriven) * 100;
-            lastKnownOdo = entry.odo;
-            pendingLiters = 0;
-            brokenChain = false;
+            kmDriven = entry.odo - lastKnownOdo; effectiveLiters = entry.liters + pendingLiters; effectiveCost = entry.cost + pendingCost;
+            includedPendingLiters = pendingLiters; avg = (effectiveLiters / kmDriven) * 100;
+            lastKnownOdo = entry.odo; pendingLiters = 0; pendingCost = 0; brokenChain = false;
           } else {
             statusText = brokenChain ? 'Nova base (anterior sem litros)' : '1.º registo (base)';
-            lastKnownOdo = entry.odo;
-            pendingLiters = 0;
-            brokenChain = false;
+            lastKnownOdo = entry.odo; pendingLiters = 0; pendingCost = 0; brokenChain = false;
           }
         } else {
           if (hasLiters) {
             if (lastKnownOdo !== null && !brokenChain) {
-              pendingLiters += entry.liters;
+              pendingLiters += entry.liters; pendingCost += entry.cost;
               statusText = 'Sem km (acumula para o próximo)';
             } else if (hasTrip) {
-              kmDriven = entry.manualTrip;
-              effectiveLiters = entry.liters;
+              kmDriven = entry.manualTrip; effectiveLiters = entry.liters; effectiveCost = entry.cost;
               avg = (effectiveLiters / kmDriven) * 100;
-            } else {
-              statusText = 'Sem km (aguarda 1.º odómetro)';
-            }
+            } else { statusText = 'Sem km (aguarda 1.º odómetro)'; }
           } else {
             if (lastKnownOdo !== null) brokenChain = true;
-            pendingLiters = 0;
-            statusText = 'Só valor € (pausa média)';
+            pendingLiters = 0; pendingCost = 0; statusText = 'Só valor € (pausa média)';
           }
         }
-
-        return { ...entry, hasOdo, hasLiters, kmDriven, effectiveLiters, includedPendingLiters, avg, pricePerLiter, statusText };
+        return { ...entry, hasOdo, hasLiters, kmDriven, effectiveLiters, effectiveCost, includedPendingLiters, avg, pricePerLiter, statusText };
       });
-
       return { list, lastKnownOdo, pendingLiters, brokenChain };
     }
 
@@ -1366,41 +821,34 @@
       const odoVal = document.getElementById('fuel-odo').value;
       const litersVal = document.getElementById('fuel-liters').value;
       const tripVal = document.getElementById('fuel-trip').value;
-
       const odo = odoVal ? parseFloat(odoVal) : null;
       const liters = litersVal ? parseFloat(litersVal) : null;
       const manualTrip = tripVal ? parseFloat(tripVal) : null;
       const previewEl = document.getElementById('fuel-preview-text');
-
       const { lastKnownOdo, pendingLiters, brokenChain } = computeFuelState();
 
       if (!odo && liters) {
-        if (lastKnownOdo !== null && !brokenChain) {
-          previewEl.textContent = `Sem km: estes ${formatNumber(liters, 2)} L vão acumular (total em espera: ${formatNumber(pendingLiters + liters, 2)} L) para o próximo abastecimento com km.`;
-        } else {
-          previewEl.textContent = 'Sem km: será registado na despesa mensal.';
-        }
+        previewEl.textContent = (lastKnownOdo !== null && !brokenChain)
+          ? `Sem km: estes ${formatNumber(liters, 2)} L vão acumular (total: ${formatNumber(pendingLiters + liters, 2)} L) para o próximo abastecimento com km.`
+          : 'Sem km: será registado na despesa mensal.';
         return;
       }
-
       if (!odo && !liters) {
-        previewEl.textContent = 'Sem km nem litros: será registado apenas o valor (€) nas despesas e a próxima média reinicia.';
+        previewEl.textContent = 'Sem km nem litros: regista só o valor (€) nas despesas e reinicia a próxima média.';
         return;
       }
-
       let km = null;
       if (manualTrip > 0) km = manualTrip;
       else if (lastKnownOdo !== null && !brokenChain && odo > lastKnownOdo) km = odo - lastKnownOdo;
 
       if (km && liters > 0) {
-        const totalL = liters + pendingLiters;
-        const avg = (totalL / km) * 100;
+        const avg = ((liters + pendingLiters) / km) * 100;
         const extra = pendingLiters > 0 ? ` (inclui +${formatNumber(pendingLiters, 2)} L acumulados)` : '';
         previewEl.textContent = `Distância: ${formatNumber(km)} km • Média: ${formatNumber(avg, 2)} L/100km${extra}`;
       } else if (brokenChain) {
-        previewEl.textContent = 'Abastecimento anterior não tinha litros: este registo servirá de nova base para a média.';
+        previewEl.textContent = 'Registo anterior sem litros: este será uma nova base para a média.';
       } else if (lastKnownOdo !== null) {
-        previewEl.textContent = `Último odómetro registado: ${formatNumber(lastKnownOdo)} km` + (pendingLiters > 0 ? ` • ${formatNumber(pendingLiters, 2)} L em espera` : '');
+        previewEl.textContent = `Último odómetro: ${formatNumber(lastKnownOdo)} km` + (pendingLiters > 0 ? ` • ${formatNumber(pendingLiters, 2)} L em espera` : '');
       } else {
         previewEl.textContent = '1.º registo com km: serve de base (ou coloca os km do contador parcial).';
       }
@@ -1413,17 +861,13 @@
       const litersVal = document.getElementById('fuel-liters').value;
       const cost = parseFloat(document.getElementById('fuel-cost').value);
       const tripVal = document.getElementById('fuel-trip').value;
-
       appData.fuel.push({
         id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        createdAt: Date.now(),
-        date,
+        createdAt: Date.now(), date,
         odo: odoVal ? parseFloat(odoVal) : null,
         liters: litersVal ? parseFloat(litersVal) : null,
-        cost,
-        manualTrip: tripVal ? parseFloat(tripVal) : null
+        cost, manualTrip: tripVal ? parseFloat(tripVal) : null
       });
-
       selectedMonth = date.slice(0, 7);
       saveData();
       document.getElementById('fuel-form').reset();
@@ -1435,7 +879,6 @@
     function openEditFuelModal(id) {
       const item = appData.fuel.find(f => f.id === id);
       if (!item) return;
-
       document.getElementById('edit-fuel-id').value = item.id;
       document.getElementById('edit-fuel-date').value = item.date;
       document.getElementById('edit-fuel-odo').value = item.odo || '';
@@ -1445,64 +888,129 @@
       document.getElementById('edit-fuel-modal').classList.add('open');
     }
 
-    function closeEditFuelModal() {
-      document.getElementById('edit-fuel-modal').classList.remove('open');
-    }
+    function closeEditFuelModal() { document.getElementById('edit-fuel-modal').classList.remove('open'); }
 
     function saveEditFuel(e) {
       e.preventDefault();
       const id = document.getElementById('edit-fuel-id').value;
       const idx = appData.fuel.findIndex(f => f.id === id);
       if (idx === -1) return;
-
       const updatedDate = document.getElementById('edit-fuel-date').value;
       const odoVal = document.getElementById('edit-fuel-odo').value;
       const litersVal = document.getElementById('edit-fuel-liters').value;
       const tripVal = document.getElementById('edit-fuel-trip').value;
-
       appData.fuel[idx] = {
-        ...appData.fuel[idx],
-        date: updatedDate,
+        ...appData.fuel[idx], date: updatedDate,
         odo: odoVal ? parseFloat(odoVal) : null,
         liters: litersVal ? parseFloat(litersVal) : null,
         cost: parseFloat(document.getElementById('edit-fuel-cost').value),
         manualTrip: tripVal ? parseFloat(tripVal) : null
       };
-
       selectedMonth = updatedDate.slice(0, 7);
-      saveData();
-      closeEditFuelModal();
-      renderAll();
-      updateFuelPreview();
+      saveData(); closeEditFuelModal(); renderAll(); updateFuelPreview();
     }
 
-    // Oficina
+    function updateTripCalc() {
+      const dist = parseFloat(document.getElementById('trip-dist').value);
+      const avg = parseFloat(document.getElementById('trip-avg').value);
+      const price = parseFloat(document.getElementById('trip-price').value);
+      const roundTrip = document.getElementById('trip-roundtrip').checked;
+      const litersEl = document.getElementById('trip-res-liters');
+      const costEl = document.getElementById('trip-res-cost');
+      if (!dist || dist <= 0 || !avg || avg <= 0) { litersEl.textContent = '-- L'; costEl.textContent = '-- €'; return; }
+      const neededLiters = ((roundTrip ? dist * 2 : dist) * avg) / 100;
+      litersEl.textContent = `${formatNumber(neededLiters, 2)} L`;
+      costEl.textContent = (price && price > 0) ? formatEuro(neededLiters * price) : '-- €';
+    }
+
+    function evaluateAlert(alert, currentOdo) {
+      let kmLeft = null, daysLeft = null, status = 'ok';
+      if (alert.targetOdo && currentOdo) {
+        kmLeft = alert.targetOdo - currentOdo;
+        if (kmLeft <= 500) status = 'danger';
+        else if (kmLeft <= 1500) status = 'warn';
+      }
+      if (alert.targetDate) {
+        daysLeft = daysUntil(alert.targetDate);
+        if (daysLeft <= 7) status = 'danger';
+        else if (daysLeft <= 30 && status !== 'danger') status = 'warn';
+      }
+      return { kmLeft, daysLeft, status };
+    }
+
+    function openAlertModal(id = null) {
+      const modalTitle = document.getElementById('alert-modal-title');
+      if (id) {
+        const a = appData.alerts.find(x => x.id === id);
+        if (!a) return;
+        modalTitle.textContent = 'Editar Alerta';
+        document.getElementById('alert-id').value = a.id;
+        document.getElementById('alert-title').value = a.title;
+        document.getElementById('alert-odo').value = a.targetOdo || '';
+        document.getElementById('alert-date').value = a.targetDate || '';
+        document.getElementById('alert-notes').value = a.notes || '';
+      } else {
+        modalTitle.textContent = 'Novo Alerta de Manutenção';
+        document.getElementById('alert-id').value = '';
+        document.getElementById('alert-title').value = '';
+        document.getElementById('alert-odo').value = '';
+        document.getElementById('alert-date').value = '';
+        document.getElementById('alert-notes').value = '';
+      }
+      document.getElementById('alert-modal').classList.add('open');
+    }
+
+    function closeAlertModal() { document.getElementById('alert-modal').classList.remove('open'); }
+    function bumpAlertOdo(km) { document.getElementById('alert-odo').value = (getCurrentOdometer() || 0) + km; }
+    function bumpAlertMonths(months) {
+      const d = new Date(); d.setMonth(d.getMonth() + months);
+      document.getElementById('alert-date').value = d.toISOString().slice(0, 10);
+    }
+
+    function saveAlert(e) {
+      e.preventDefault();
+      const id = document.getElementById('alert-id').value;
+      const title = document.getElementById('alert-title').value.trim();
+      const odoVal = document.getElementById('alert-odo').value;
+      const dateVal = document.getElementById('alert-date').value;
+      const notes = document.getElementById('alert-notes').value.trim();
+      const targetOdo = odoVal ? parseFloat(odoVal) : null;
+      const targetDate = dateVal || null;
+      if (!targetOdo && !targetDate) { alert('Define pelo menos uma quilometragem ou uma data para o alerta.'); return; }
+      if (id) {
+        const idx = appData.alerts.findIndex(x => x.id === id);
+        if (idx !== -1) appData.alerts[idx] = { ...appData.alerts[idx], title, targetOdo, targetDate, notes };
+      } else {
+        appData.alerts.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title, targetOdo, targetDate, notes });
+      }
+      saveData(); closeAlertModal(); renderAll();
+    }
+
+    function deleteAlert(id) {
+      if (!confirm('Remover este alerta de manutenção?')) return;
+      appData.alerts = appData.alerts.filter(a => a.id !== id);
+      saveData(); renderAll();
+    }
+
     function addRepair(e) {
       e.preventDefault();
       const category = document.getElementById('repair-category').value;
       const date = document.getElementById('repair-date').value;
-      const odo = parseFloat(document.getElementById('repair-odo').value);
-      const desc = document.getElementById('repair-desc').value.trim();
-      const cost = parseFloat(document.getElementById('repair-cost').value);
-      const notes = document.getElementById('repair-notes').value.trim();
-
       appData.repairs.push({
         id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        category, date, odo, desc, cost, notes
+        category, date,
+        odo: parseFloat(document.getElementById('repair-odo').value),
+        desc: document.getElementById('repair-desc').value.trim(),
+        cost: parseFloat(document.getElementById('repair-cost').value),
+        notes: document.getElementById('repair-notes').value.trim()
       });
-
       selectedMonth = date.slice(0, 7);
-      saveData();
-      document.getElementById('repair-form').reset();
-      setDefaultDates();
-      setCategory('add', category);
-      renderAll();
+      saveData(); document.getElementById('repair-form').reset(); setDefaultDates(); setCategory('add', category); renderAll();
     }
 
     function openEditRepairModal(id) {
       const item = appData.repairs.find(r => r.id === id);
       if (!item) return;
-
       document.getElementById('edit-repair-id').value = item.id;
       document.getElementById('edit-repair-date').value = item.date;
       document.getElementById('edit-repair-odo').value = item.odo;
@@ -1513,16 +1021,13 @@
       document.getElementById('edit-repair-modal').classList.add('open');
     }
 
-    function closeEditRepairModal() {
-      document.getElementById('edit-repair-modal').classList.remove('open');
-    }
+    function closeEditRepairModal() { document.getElementById('edit-repair-modal').classList.remove('open'); }
 
     function saveEditRepair(e) {
       e.preventDefault();
       const id = document.getElementById('edit-repair-id').value;
       const idx = appData.repairs.findIndex(r => r.id === id);
       if (idx === -1) return;
-
       const updatedDate = document.getElementById('edit-repair-date').value;
       appData.repairs[idx] = {
         ...appData.repairs[idx],
@@ -1533,39 +1038,28 @@
         cost: parseFloat(document.getElementById('edit-repair-cost').value),
         notes: document.getElementById('edit-repair-notes').value.trim()
       };
-
       selectedMonth = updatedDate.slice(0, 7);
-      saveData();
-      closeEditRepairModal();
-      renderAll();
+      saveData(); closeEditRepairModal(); renderAll();
     }
 
-    // Documentação
     function addDoc(e) {
       e.preventDefault();
       const type = document.getElementById('doc-type').value;
       const date = document.getElementById('doc-date').value;
-      const validUntil = document.getElementById('doc-valid').value || null;
-      const cost = parseFloat(document.getElementById('doc-cost').value);
-      const notes = document.getElementById('doc-notes').value.trim();
-
       appData.docs.push({
         id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        type, date, validUntil, cost, notes
+        type, date,
+        validUntil: document.getElementById('doc-valid').value || null,
+        cost: parseFloat(document.getElementById('doc-cost').value),
+        notes: document.getElementById('doc-notes').value.trim()
       });
-
       selectedMonth = date.slice(0, 7);
-      saveData();
-      document.getElementById('doc-form').reset();
-      setDefaultDates();
-      setDocType('add', type);
-      renderAll();
+      saveData(); document.getElementById('doc-form').reset(); setDefaultDates(); setDocType('add', type); renderAll();
     }
 
     function openEditDocModal(id) {
       const item = appData.docs.find(d => d.id === id);
       if (!item) return;
-
       document.getElementById('edit-doc-id').value = item.id;
       document.getElementById('edit-doc-date').value = item.date;
       document.getElementById('edit-doc-valid').value = item.validUntil || '';
@@ -1575,16 +1069,13 @@
       document.getElementById('edit-doc-modal').classList.add('open');
     }
 
-    function closeEditDocModal() {
-      document.getElementById('edit-doc-modal').classList.remove('open');
-    }
+    function closeEditDocModal() { document.getElementById('edit-doc-modal').classList.remove('open'); }
 
     function saveEditDoc(e) {
       e.preventDefault();
       const id = document.getElementById('edit-doc-id').value;
       const idx = appData.docs.findIndex(d => d.id === id);
       if (idx === -1) return;
-
       const updatedDate = document.getElementById('edit-doc-date').value;
       appData.docs[idx] = {
         ...appData.docs[idx],
@@ -1594,11 +1085,82 @@
         cost: parseFloat(document.getElementById('edit-doc-cost').value),
         notes: document.getElementById('edit-doc-notes').value.trim()
       };
-
       selectedMonth = updatedDate.slice(0, 7);
-      saveData();
-      closeEditDocModal();
-      renderAll();
+      saveData(); closeEditDocModal(); renderAll();
+    }
+
+    const SPEC_FIELD_IDS = {
+      plate:'spec-plate', paint:'spec-paint', vin:'spec-vin', engine:'spec-engine', power:'spec-power',
+      tireFront:'spec-tire-front', tireRear:'spec-tire-rear', pressFront:'spec-press-front', pressRear:'spec-press-rear', torque:'spec-torque',
+      oil:'spec-oil', oilQty:'spec-oil-qty', gearboxOil:'spec-gearbox-oil', coolant:'spec-coolant', brakeFluid:'spec-brake-fluid', acGas:'spec-ac-gas',
+      battery:'spec-battery', tank:'spec-tank', wipers:'spec-wipers', bulbs:'spec-bulbs', filters:'spec-filters', notes:'spec-notes'
+    };
+
+    function toggleSpecsEdit(forceState) {
+      isEditingSpecs = typeof forceState === 'boolean' ? forceState : !isEditingSpecs;
+      document.getElementById('specs-view-mode').style.display = isEditingSpecs ? 'none' : 'block';
+      document.getElementById('specs-edit-mode').style.display = isEditingSpecs ? 'block' : 'none';
+      document.getElementById('btn-toggle-specs-edit').textContent = isEditingSpecs ? '✕ Cancelar' : '✏️ Editar';
+      if (isEditingSpecs) {
+        const s = appData.specs || {};
+        Object.entries(SPEC_FIELD_IDS).forEach(([k, id]) => { document.getElementById(id).value = s[k] || ''; });
+        renderCustomSpecInputs(s.custom || []);
+      }
+    }
+
+    function renderCustomSpecInputs(customList) {
+      const container = document.getElementById('custom-specs-container');
+      if (!customList || customList.length === 0) {
+        container.innerHTML = `<p style="font-size:.78rem;color:var(--muted);margin-bottom:6px;">Usa "+ Adicionar" para criares campos extra.</p>`;
+        return;
+      }
+      container.innerHTML = customList.map(i => createCustomSpecRowHtml(i.label, i.value)).join('');
+    }
+
+    function createCustomSpecRowHtml(label = '', value = '') {
+      return `<div class="custom-spec-row"><input type="text" class="custom-spec-label" placeholder="Nome" value="${escapeHTML(label)}" /><input type="text" class="custom-spec-value" placeholder="Valor" value="${escapeHTML(value)}" /><button type="button" class="remove-custom-btn" onclick="this.parentElement.remove()">✕</button></div>`;
+    }
+
+    function addCustomSpecRow() {
+      const c = document.getElementById('custom-specs-container');
+      if (c.querySelector('p')) c.innerHTML = '';
+      c.insertAdjacentHTML('beforeend', createCustomSpecRowHtml());
+    }
+
+    function saveSpecs(e) {
+      e.preventDefault();
+      const newSpecs = {};
+      Object.entries(SPEC_FIELD_IDS).forEach(([k, id]) => {
+        const val = document.getElementById(id).value.trim();
+        if (val) newSpecs[k] = k === 'vin' ? val.toUpperCase() : val;
+      });
+      newSpecs.custom = Array.from(document.querySelectorAll('#custom-specs-container .custom-spec-row')).map(r => ({
+        label: r.querySelector('.custom-spec-label').value.trim(),
+        value: r.querySelector('.custom-spec-value').value.trim()
+      })).filter(x => x.label || x.value);
+      appData.specs = newSpecs;
+      saveData(); toggleSpecsEdit(false); renderSpecs();
+    }
+
+    function renderSpecs() {
+      const s = appData.specs || {};
+      const groups = [
+        { title:'🪪 Identificação', rows:[{label:'Matrícula',val:s.plate},{label:'Cor',val:s.paint},{label:'Nº Quadro (VIN)',val:s.vin},{label:'Motor',val:s.engine},{label:'Cilindrada / Potência',val:s.power}] },
+        { title:'🛞 Pneus & Pressões', rows:[{label:'Pneus Frente',val:s.tireFront},{label:'Pneus Trás',val:s.tireRear},{label:'Pressão Frente',val:s.pressFront},{label:'Pressão Trás',val:s.pressRear},{label:'Aperto Jantes',val:s.torque}] },
+        { title:'🛢️ Óleo & Fluidos', rows:[{label:'Óleo Motor',val:s.oil},{label:'Capacidade Óleo',val:s.oilQty},{label:'Óleo Caixa',val:s.gearboxOil},{label:'Anticongelante',val:s.coolant},{label:'Óleo Travões',val:s.brakeFluid},{label:'Gás AC',val:s.acGas}] },
+        { title:'🔧 Peças, Bateria & Elétrica', rows:[{label:'Bateria',val:s.battery},{label:'Depósito',val:s.tank},{label:'Escovas',val:s.wipers},{label:'Lâmpadas',val:s.bulbs},{label:'Referências de Filtros / Peças',val:s.filters,stacked:true}] }
+      ];
+      const customRows = (s.custom || []).map(c => ({ label: c.label || 'Extra', val: c.value }));
+      if (s.notes) customRows.push({ label: 'Notas Gerais', val: s.notes, stacked: true });
+      if (customRows.length > 0) groups.push({ title: '📝 Extras & Notas', rows: customRows });
+
+      const html = groups.map(g => {
+        const filled = g.rows.filter(r => r.val && r.val.trim() !== '');
+        if (filled.length === 0) return '';
+        return `<div class="card"><div class="card-title">${g.title}</div>${filled.map(r => `<div class="spec-row ${r.stacked ? 'stacked' : ''}"><span class="spec-key">${escapeHTML(r.label)}</span><span class="spec-val">${escapeHTML(r.val)}</span></div>`).join('')}</div>`;
+      }).join('');
+
+      document.getElementById('specs-view-mode').innerHTML = html || `<div class="card"><div class="empty-state">Ainda não anotaste especificações.<br><br>Toca em <b>✏️ Editar</b> para guardar pneus, óleo, bateria e filtros.</div></div>`;
     }
 
     function deleteItem(type, id) {
@@ -1606,58 +1168,38 @@
       if (type === 'fuel') appData.fuel = appData.fuel.filter(x => x.id !== id);
       else if (type === 'repair') appData.repairs = appData.repairs.filter(x => x.id !== id);
       else appData.docs = appData.docs.filter(x => x.id !== id);
-      saveData();
-      renderAll();
-      updateFuelPreview();
+      saveData(); renderAll(); updateFuelPreview();
     }
 
-    function selectMonth(ym) {
-      selectedMonth = ym;
-      renderHome();
-    }
+    function selectMonth(ym) { selectedMonth = ym; renderHome(); }
 
-    function renderAll() {
-      renderHome();
-      renderFuel();
-      renderRepairs();
-      renderDocs();
-    }
+    function renderAll() { renderHome(); renderFuel(); renderRepairs(); renderDocs(); renderSpecs(); }
 
     function renderHome() {
+      const currentOdo = getCurrentOdometer();
+      const urgentAlerts = appData.alerts.map(a => ({ ...a, eval: evaluateAlert(a, currentOdo) })).filter(a => a.eval.status !== 'ok');
+      const bannerEl = document.getElementById('home-alerts-banner');
+
+      if (urgentAlerts.length > 0) {
+        const hasDanger = urgentAlerts.some(a => a.eval.status === 'danger');
+        const lines = urgentAlerts.map(a => {
+          const parts = [];
+          if (a.eval.kmLeft !== null) parts.push(a.eval.kmLeft <= 0 ? `ultrapassado ${formatNumber(Math.abs(a.eval.kmLeft))} km` : `faltam ${formatNumber(a.eval.kmLeft)} km`);
+          if (a.eval.daysLeft !== null) parts.push(formatRemainingDays(a.eval.daysLeft).toLowerCase());
+          return `• <b>${escapeHTML(a.title)}</b> (${parts.join(' • ')})`;
+        }).join('<br>');
+        bannerEl.innerHTML = `<div class="alert-banner ${hasDanger ? 'danger' : ''}" onclick="switchTab('repairs',document.getElementById('nav-repairs'))"><div class="alert-banner-title">${hasDanger ? '🚨 Revisão Urgente!' : '⚠️ Revisão a Aproximar-se'}</div><div class="alert-banner-list">${lines}</div></div>`;
+      } else { bannerEl.innerHTML = ''; }
+
       const allItems = [
-        ...appData.fuel.map(f => {
-          const litrosTxt = f.liters ? ` (${formatNumber(f.liters, 2)} L)` : '';
-          const kmTxt = f.odo ? ` • ${formatNumber(f.odo)} km` : ' • Sem km';
-          return {
-            id: f.id, source: 'fuel', type: 'fuel', date: f.date, month: f.date.slice(0, 7),
-            title: `Abastecimento${litrosTxt}`,
-            subtitle: `${formatDatePT(f.date)}${kmTxt}`,
-            cost: f.cost
-          };
-        }),
-        ...appData.repairs.map(r => ({
-          id: r.id, source: 'repair',
-          type: r.category === 'maintenance' ? 'maintenance' : 'repair',
-          date: r.date, month: r.date.slice(0, 7),
-          title: r.desc,
-          subtitle: `${formatDatePT(r.date)} • ${formatNumber(r.odo)} km${r.notes ? ' • ' + r.notes : ''}`,
-          cost: r.cost
-        })),
-        ...appData.docs.map(d => ({
-          id: d.id, source: 'doc',
-          type: d.type,
-          date: d.date, month: d.date.slice(0, 7),
-          title: DOC_LABELS[d.type] || 'Documento',
-          subtitle: `${formatDatePT(d.date)}${d.validUntil ? ' • Válido até ' + formatDatePT(d.validUntil) : ''}${d.notes ? ' • ' + d.notes : ''}`,
-          cost: d.cost
-        }))
+        ...appData.fuel.map(f => ({ id:f.id, source:'fuel', type:'fuel', date:f.date, month:f.date.slice(0,7), title:`Abastecimento${f.liters ? ` (${formatNumber(f.liters,2)} L)` : ''}`, subtitle:`${formatDatePT(f.date)}${f.odo ? ` • ${formatNumber(f.odo)} km` : ' • Sem km'}`, cost:f.cost })),
+        ...appData.repairs.map(r => ({ id:r.id, source:'repair', type:r.category==='maintenance'?'maintenance':'repair', date:r.date, month:r.date.slice(0,7), title:r.desc, subtitle:`${formatDatePT(r.date)} • ${formatNumber(r.odo)} km${r.notes ? ' • ' + r.notes : ''}`, cost:r.cost })),
+        ...appData.docs.map(d => ({ id:d.id, source:'doc', type:d.type, date:d.date, month:d.date.slice(0,7), title:DOC_LABELS[d.type]||'Documento', subtitle:`${formatDatePT(d.date)}${d.validUntil ? ' • Válido até ' + formatDatePT(d.validUntil) : ''}${d.notes ? ' • ' + d.notes : ''}`, cost:d.cost }))
       ];
 
       const monthsMap = {};
       allItems.forEach(item => {
-        if (!monthsMap[item.month]) {
-          monthsMap[item.month] = { month: item.month, fuel: 0, office: 0, docs: 0, total: 0, items: [] };
-        }
+        if (!monthsMap[item.month]) monthsMap[item.month] = { month:item.month, fuel:0, office:0, docs:0, total:0, items:[] };
         if (item.source === 'fuel') monthsMap[item.month].fuel += item.cost;
         else if (item.source === 'repair') monthsMap[item.month].office += item.cost;
         else monthsMap[item.month].docs += item.cost;
@@ -1666,95 +1208,106 @@
       });
 
       const monthsSorted = Object.values(monthsMap).sort((a, b) => b.month.localeCompare(a.month));
-      if (monthsSorted.length > 0 && !monthsMap[selectedMonth]) {
-        selectedMonth = monthsSorted[0].month;
-      }
-
-      const activeMonthObj = monthsMap[selectedMonth] || { month: selectedMonth, fuel: 0, office: 0, docs: 0, total: 0, items: [] };
+      if (monthsSorted.length > 0 && !monthsMap[selectedMonth]) selectedMonth = monthsSorted[0].month;
+      const activeMonthObj = monthsMap[selectedMonth] || { month:selectedMonth, fuel:0, office:0, docs:0, total:0, items:[] };
       const grandTotal = allItems.reduce((sum, i) => sum + i.cost, 0);
 
       document.getElementById('home-current-month-label').textContent = formatMonthName(selectedMonth);
       document.getElementById('home-month-total').textContent = formatEuro(activeMonthObj.total);
-      document.getElementById('home-month-split').textContent =
-        `Comb: ${formatEuro(activeMonthObj.fuel)} • Ofic: ${formatEuro(activeMonthObj.office)} • Docs: ${formatEuro(activeMonthObj.docs)}`;
+      document.getElementById('home-month-split').textContent = `Comb: ${formatEuro(activeMonthObj.fuel)} • Ofic: ${formatEuro(activeMonthObj.office)} • Docs: ${formatEuro(activeMonthObj.docs)}`;
       document.getElementById('home-all-total').textContent = formatEuro(grandTotal);
       document.getElementById('home-all-count').textContent = `${allItems.length} registo(s) totais`;
 
-      const summaryListEl = document.getElementById('monthly-summary-list');
-      if (monthsSorted.length === 0) {
-        summaryListEl.innerHTML = `<div class="empty-state">Ainda não tens despesas registadas.<br>Adiciona abastecimentos, oficina ou documentação nas abas abaixo.</div>`;
+      const { list: computedFuel } = computeFuelState();
+      let validKm = 0, validFuelCost = 0;
+      computedFuel.forEach(i => { if (i.avg !== null && i.kmDriven > 0) { validKm += i.kmDriven; validFuelCost += i.effectiveCost || i.cost; } });
+      const totalKmSpan = Math.max(validKm, getOdometerSpan());
+
+      if (validKm > 0) {
+        const fKm = validFuelCost / validKm;
+        document.getElementById('stat-fuel-km-cost').textContent = `${formatNumber(fKm, 3)} €/km`;
+        document.getElementById('stat-fuel-100-cost').textContent = `${formatNumber(fKm * 100, 2)} €/100`;
       } else {
-        summaryListEl.innerHTML = monthsSorted.map(m => `
-          <div class="month-card ${m.month === selectedMonth ? 'active' : ''}" onclick="selectMonth('${m.month}')">
-            <div class="month-row">
-              <span class="month-name">${formatMonthName(m.month)}</span>
-              <span class="month-total">${formatEuro(m.total)}</span>
-            </div>
-            <div class="month-breakdown">
-              <span>⛽ Combustível: ${formatEuro(m.fuel)}</span>
-              <span>🔧 Oficina: ${formatEuro(m.office)}</span>
-              <span>📋 Documentação: ${formatEuro(m.docs)}</span>
-            </div>
-          </div>
-        `).join('');
+        document.getElementById('stat-fuel-km-cost').textContent = '-- €/km';
+        document.getElementById('stat-fuel-100-cost').textContent = 'Precisa 2 km';
       }
 
-      document.getElementById('month-detail-title').textContent = `Despesas de ${formatMonthName(selectedMonth)}`;
-      const detailListEl = document.getElementById('month-expenses-list');
-      const monthItems = [...activeMonthObj.items].sort((a, b) => b.date.localeCompare(a.date));
-
-      if (monthItems.length === 0) {
-        detailListEl.innerHTML = `<div class="empty-state">Sem despesas neste mês.</div>`;
+      if (totalKmSpan > 0) {
+        document.getElementById('stat-total-km-cost').textContent = `${formatNumber(grandTotal / totalKmSpan, 3)} €/km`;
+        document.getElementById('stat-total-km-span').textContent = `${formatNumber(totalKmSpan)} km`;
       } else {
-        detailListEl.innerHTML = monthItems.map(item => {
-          const badgeMap = {
-            fuel: ['badge-fuel', 'Gasóleo'],
-            maintenance: ['badge-maint', 'Manutenção'],
-            repair: ['badge-repair', 'Reparação'],
-            insurance: ['badge-insurance', 'Seguro'],
-            iuc: ['badge-iuc', 'IUC'],
-            inspection: ['badge-inspection', 'Inspeção']
-          };
-          const [badgeClass, badgeLabel] = badgeMap[item.type] || ['badge-fuel', 'Despesa'];
+        document.getElementById('stat-total-km-cost').textContent = '-- €/km';
+        document.getElementById('stat-total-km-span').textContent = 'Precisa 2 km';
+      }
 
-          let editFn = '';
-          if (item.source === 'fuel') editFn = `openEditFuelModal('${item.id}')`;
-          else if (item.source === 'repair') editFn = `openEditRepairModal('${item.id}')`;
-          else editFn = `openEditDocModal('${item.id}')`;
+      const mCount = monthsSorted.length;
+      document.getElementById('stat-monthly-avg').textContent = mCount > 0 ? formatEuro(grandTotal / mCount) : '0,00 €';
+      document.getElementById('stat-months-count').textContent = `${mCount} ${mCount === 1 ? 'mês' : 'meses'}`;
 
-          return `
-            <div class="list-item">
-              <div class="item-left">
-                <div class="item-title">
-                  <span class="badge ${badgeClass}">${badgeLabel}</span>
-                  <span>${escapeHTML(item.title)}</span>
-                </div>
-                <div class="item-meta">${escapeHTML(item.subtitle)}</div>
-              </div>
-              <div class="item-right">
-                <div class="item-price">${formatEuro(item.cost)}</div>
-                <div class="item-actions">
-                  <button class="action-btn edit-btn" onclick="${editFn}">Editar</button>
-                  <button class="action-btn delete-btn" onclick="deleteItem('${item.source}', '${item.id}')">Apagar</button>
-                </div>
-              </div>
-            </div>
-          `;
+      const chartCard = document.getElementById('home-chart-card');
+      const chartEl = document.getElementById('home-bar-chart');
+      if (monthsSorted.length === 0) { chartCard.style.display = 'none'; }
+      else {
+        chartCard.style.display = 'block';
+        const chartMonths = [...monthsSorted].slice(0, 6).reverse();
+        const maxVal = Math.max(...chartMonths.map(m => m.total), 1);
+        chartEl.innerHTML = chartMonths.map(m => {
+          const totalPct = Math.max((m.total / maxVal) * 100, 6);
+          const fH = m.total > 0 ? (m.fuel / m.total) * 100 : 0;
+          const oH = m.total > 0 ? (m.office / m.total) * 100 : 0;
+          const dH = m.total > 0 ? (m.docs / m.total) * 100 : 0;
+          return `<div class="bar-col ${m.month === selectedMonth ? 'active' : ''}" onclick="selectMonth('${m.month}')"><div class="bar-val">${Math.round(m.total)}€</div><div class="bar-stack" style="height:${totalPct}%;">${fH > 0 ? `<div class="bar-seg-fuel" style="height:${fH}%"></div>` : ''}${oH > 0 ? `<div class="bar-seg-office" style="height:${oH}%"></div>` : ''}${dH > 0 ? `<div class="bar-seg-docs" style="height:${dH}%"></div>` : ''}</div><div class="bar-label">${formatShortMonth(m.month)}</div></div>`;
         }).join('');
       }
+
+      document.getElementById('monthly-summary-list').innerHTML = monthsSorted.length === 0
+        ? `<div class="empty-state">Ainda não tens despesas registadas.</div>`
+        : monthsSorted.map(m => `<div class="month-card ${m.month === selectedMonth ? 'active' : ''}" onclick="selectMonth('${m.month}')"><div class="month-row"><span class="month-name">${formatMonthName(m.month)}</span><span class="month-total">${formatEuro(m.total)}</span></div><div class="month-breakdown"><span>⛽ Combustível: ${formatEuro(m.fuel)}</span><span>🔧 Oficina: ${formatEuro(m.office)}</span><span>📋 Documentação: ${formatEuro(m.docs)}</span></div></div>`).join('');
+
+      document.getElementById('month-detail-title').textContent = `Despesas de ${formatMonthName(selectedMonth)}`;
+      const monthItems = [...activeMonthObj.items].sort((a, b) => b.date.localeCompare(a.date));
+      const badgeMap = { fuel:['badge-fuel','Gasóleo'], maintenance:['badge-maint','Manutenção'], repair:['badge-repair','Reparação'], insurance:['badge-insurance','Seguro'], iuc:['badge-iuc','IUC'], inspection:['badge-inspection','Inspeção'] };
+
+      document.getElementById('month-expenses-list').innerHTML = monthItems.length === 0
+        ? `<div class="empty-state">Sem despesas neste mês.</div>`
+        : monthItems.map(item => {
+            const [badgeClass, badgeLabel] = badgeMap[item.type] || ['badge-fuel', 'Despesa'];
+            const editFn = item.source === 'fuel' ? `openEditFuelModal('${item.id}')` : (item.source === 'repair' ? `openEditRepairModal('${item.id}')` : `openEditDocModal('${item.id}')`);
+            return `<div class="list-item"><div class="item-left"><div class="item-title"><span class="badge ${badgeClass}">${badgeLabel}</span><span>${escapeHTML(item.title)}</span></div><div class="item-meta">${escapeHTML(item.subtitle)}</div></div><div class="item-right"><div class="item-price">${formatEuro(item.cost)}</div><div class="item-actions"><button class="action-btn edit-btn" onclick="${editFn}">Editar</button><button class="action-btn delete-btn" onclick="deleteItem('${item.source}','${item.id}')">Apagar</button></div></div></div>`;
+          }).join('');
+    }
+
+    function renderFuelChart() {
+      const container = document.getElementById('fuel-chart-container');
+      const { list: computed } = computeFuelState();
+      const points = computed.filter(i => fuelChartMode === 'avg' ? i.avg !== null : i.pricePerLiter !== null).slice(-12).map(i => ({
+        val: fuelChartMode === 'avg' ? i.avg : i.pricePerLiter, date: formatDatePT(i.date).slice(0, 5)
+      }));
+      if (points.length < 2) { container.innerHTML = `<div class="empty-state" style="padding:14px 8px;">Precisas de pelo menos 2 registos calculados para ver o gráfico.</div>`; return; }
+
+      const vals = points.map(p => p.val), minVal = Math.min(...vals), maxVal = Math.max(...vals);
+      const avgVal = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const decimals = fuelChartMode === 'avg' ? 2 : 3, unit = fuelChartMode === 'avg' ? 'L/100' : '€/L', color = fuelChartMode === 'avg' ? '#38bdf8' : '#22c55e';
+      const w = 360, h = 130, padX = 16, padTop = 20, padBot = 24, plotW = w - padX * 2, plotH = h - padTop - padBot, range = maxVal - minVal || 1;
+
+      const coords = points.map((p, i) => ({ x: padX + (i / (points.length - 1)) * plotW, y: padTop + (1 - (p.val - minVal) / range) * plotH, val: p.val, date: p.date }));
+      const polylinePts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+      const areaPts = `${coords[0].x.toFixed(1)},${h - padBot} ${polylinePts} ${coords[coords.length - 1].x.toFixed(1)},${h - padBot}`;
+      const dotsHtml = coords.map((c, idx) => {
+        const showLbl = coords.length <= 6 || idx === 0 || idx === coords.length - 1;
+        return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="${color}" stroke="#0b0d11" stroke-width="1.5" />${showLbl ? `<text x="${c.x.toFixed(1)}" y="${(c.y - 8).toFixed(1)}" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">${formatNumber(c.val, decimals)}</text><text x="${c.x.toFixed(1)}" y="${h - 6}" text-anchor="middle" fill="#64748b" font-size="9">${c.date}</text>` : ''}`;
+      }).join('');
+
+      container.innerHTML = `<div class="chart-mini-stats"><span>Mín: <b>${formatNumber(minVal, decimals)} ${unit}</b></span><span>Méd: <b>${formatNumber(avgVal, decimals)} ${unit}</b></span><span>Máx: <b>${formatNumber(maxVal, decimals)} ${unit}</b></span></div><div class="svg-chart-wrap"><svg viewBox="0 0 ${w} ${h}" width="100%" height="auto"><line x1="${padX}" y1="${padTop}" x2="${w - padX}" y2="${padTop}" stroke="#2a3140" stroke-dasharray="3 3" /><line x1="${padX}" y1="${h - padBot}" x2="${w - padX}" y2="${h - padBot}" stroke="#2a3140" /><polygon points="${areaPts}" fill="${color}" opacity="0.12" /><polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}" />${dotsHtml}</svg></div>`;
     }
 
     function renderFuel() {
       const { list: computed } = computeFuelState();
-      let validKm = 0, validLiters = 0, totalSpent = 0, lastAvg = null;
-
+      let validKm = 0, validLiters = 0, totalSpent = 0, lastAvg = null, lastPrice = null;
       computed.forEach(item => {
         totalSpent += item.cost;
-        if (item.avg !== null && item.kmDriven > 0) {
-          validKm += item.kmDriven;
-          validLiters += item.effectiveLiters;
-          lastAvg = item.avg;
-        }
+        if (item.pricePerLiter !== null) lastPrice = item.pricePerLiter;
+        if (item.avg !== null && item.kmDriven > 0) { validKm += item.kmDriven; validLiters += item.effectiveLiters; lastAvg = item.avg; }
       });
 
       const globalAvg = validKm > 0 ? (validLiters / validKm) * 100 : null;
@@ -1763,55 +1316,39 @@
       document.getElementById('fuel-last-avg').textContent = lastAvg !== null ? `${formatNumber(lastAvg, 2)} L/100` : '-- L/100';
       document.getElementById('fuel-total-spent').textContent = `${formatEuro(totalSpent)} no total`;
 
-      const listEl = document.getElementById('fuel-history-list');
-      if (computed.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">Nenhum abastecimento registado ainda.</div>`;
-        return;
+      if (!tripUserEdited) {
+        document.getElementById('trip-avg').value = (globalAvg !== null ? globalAvg : (lastAvg !== null ? lastAvg : 6.5)).toFixed(2);
+        if (lastPrice !== null) document.getElementById('trip-price').value = lastPrice.toFixed(3);
       }
+      updateTripCalc(); renderFuelChart();
 
-      listEl.innerHTML = [...computed].reverse().map(item => {
-        const odoLabel = item.hasOdo ? `${formatNumber(item.odo)} km` : 'Sem km';
-        const badgeHtml = item.avg !== null
-          ? `<span class="badge badge-avg">${formatNumber(item.avg, 2)} L/100km</span>`
-          : `<span class="badge badge-pending">${escapeHTML(item.statusText)}</span>`;
-
-        const litersLine = item.hasLiters
-          ? ` • ${formatNumber(item.liters, 2)} L (${formatNumber(item.pricePerLiter, 3)} €/L)`
-          : ' • Sem litros anotados';
-        const kmLine = item.kmDriven ? ` • +${formatNumber(item.kmDriven)} km` : '';
-        const accumLine = item.includedPendingLiters > 0
-          ? `<br><span style="color: var(--accent);">Inclui +${formatNumber(item.includedPendingLiters, 2)} L de abastecimento(s) sem km</span>`
-          : '';
-
-        return `
-          <div class="list-item">
-            <div class="item-left">
-              <div class="item-title">
-                <span>${odoLabel}</span>
-                ${badgeHtml}
-              </div>
-              <div class="item-meta">
-                ${formatDatePT(item.date)}${litersLine}${kmLine}${accumLine}
-              </div>
-            </div>
-            <div class="item-right">
-              <div class="item-price">${formatEuro(item.cost)}</div>
-              <div class="item-actions">
-                <button class="action-btn edit-btn" onclick="openEditFuelModal('${item.id}')">Editar</button>
-                <button class="action-btn delete-btn" onclick="deleteItem('fuel', '${item.id}')">Apagar</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      document.getElementById('fuel-history-list').innerHTML = computed.length === 0
+        ? `<div class="empty-state">Nenhum abastecimento registado ainda.</div>`
+        : [...computed].reverse().map(item => {
+            const badge = item.avg !== null ? `<span class="badge badge-avg">${formatNumber(item.avg, 2)} L/100km</span>` : `<span class="badge badge-pending">${escapeHTML(item.statusText)}</span>`;
+            const litersLine = item.hasLiters ? ` • ${formatNumber(item.liters, 2)} L (${formatNumber(item.pricePerLiter, 3)} €/L)` : ' • Sem litros';
+            const accum = item.includedPendingLiters > 0 ? `<br><span style="color:var(--accent);">Inclui +${formatNumber(item.includedPendingLiters, 2)} L sem km</span>` : '';
+            return `<div class="list-item"><div class="item-left"><div class="item-title"><span>${item.hasOdo ? `${formatNumber(item.odo)} km` : 'Sem km'}</span>${badge}</div><div class="item-meta">${formatDatePT(item.date)}${litersLine}${item.kmDriven ? ` • +${formatNumber(item.kmDriven)} km` : ''}${accum}</div></div><div class="item-right"><div class="item-price">${formatEuro(item.cost)}</div><div class="item-actions"><button class="action-btn edit-btn" onclick="openEditFuelModal('${item.id}')">Editar</button><button class="action-btn delete-btn" onclick="deleteItem('fuel','${item.id}')">Apagar</button></div></div></div>`;
+          }).join('');
     }
 
     function renderRepairs() {
+      const currentOdo = getCurrentOdometer();
+      document.getElementById('alerts-odo-info').textContent = currentOdo ? `Odómetro atual registado: ${formatNumber(currentOdo)} km` : 'Regista pelo menos 1 abastecimento ou intervenção com km.';
+
+      document.getElementById('alerts-list').innerHTML = appData.alerts.length === 0
+        ? `<div class="empty-state" style="padding:12px 8px;">Sem alertas configurados.</div>`
+        : appData.alerts.map(a => {
+            const ev = evaluateAlert(a, currentOdo), metaParts = [];
+            if (a.targetOdo) metaParts.push(ev.kmLeft !== null ? `Aos ${formatNumber(a.targetOdo)} km (${ev.kmLeft <= 0 ? `ultrapassado ${formatNumber(Math.abs(ev.kmLeft))} km!` : `faltam ${formatNumber(ev.kmLeft)} km`})` : `Aos ${formatNumber(a.targetOdo)} km`);
+            if (a.targetDate) metaParts.push(`Data: ${formatDatePT(a.targetDate)} (${formatRemainingDays(ev.daysLeft)})`);
+            const badge = ev.status === 'danger' ? `<span class="badge badge-danger">Urgente</span>` : (ev.status === 'warn' ? `<span class="badge badge-warn">Brevemente</span>` : `<span class="badge badge-avg">Em dia</span>`);
+            return `<div class="alert-item ${ev.status !== 'ok' ? ev.status : ''}"><div class="item-left"><div class="item-title">${badge}<span>${escapeHTML(a.title)}</span></div><div class="item-meta">${metaParts.join(' • ')}${a.notes ? `<br>${escapeHTML(a.notes)}` : ''}</div></div><div class="item-right"><div class="item-actions" style="margin-top:0;"><button class="action-btn edit-btn" onclick="openAlertModal('${a.id}')">Editar</button><button class="action-btn delete-btn" onclick="deleteAlert('${a.id}')">Apagar</button></div></div></div>`;
+          }).join('');
+
       const maintItems = appData.repairs.filter(r => r.category === 'maintenance');
       const repairItems = appData.repairs.filter(r => r.category !== 'maintenance');
-
-      const maintTotal = maintItems.reduce((s, r) => s + r.cost, 0);
-      const repairTotal = repairItems.reduce((s, r) => s + r.cost, 0);
+      const maintTotal = maintItems.reduce((s, r) => s + r.cost, 0), repairTotal = repairItems.reduce((s, r) => s + r.cost, 0);
 
       document.getElementById('maint-total-spent').textContent = formatEuro(maintTotal);
       document.getElementById('maint-count').textContent = `${maintItems.length} registo(s)`;
@@ -1819,131 +1356,46 @@
       document.getElementById('repairs-count').textContent = `${repairItems.length} registo(s)`;
       document.getElementById('office-grand-total').textContent = `Total: ${formatEuro(maintTotal + repairTotal)}`;
 
-      let filtered = appData.repairs;
-      if (repairFilter === 'maintenance') filtered = maintItems;
-      else if (repairFilter === 'repair') filtered = repairItems;
-
-      const listEl = document.getElementById('repairs-history-list');
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">Sem registos nesta categoria.</div>`;
-        return;
-      }
-
-      const sorted = [...filtered].sort((a, b) => b.date.localeCompare(a.date));
-      listEl.innerHTML = sorted.map(r => {
-        const isMaint = r.category === 'maintenance';
-        return `
-          <div class="list-item">
-            <div class="item-left">
-              <div class="item-title">
-                <span class="badge ${isMaint ? 'badge-maint' : 'badge-repair'}">
-                  ${isMaint ? 'Manutenção' : 'Reparação'}
-                </span>
-                <span>${escapeHTML(r.desc)}</span>
-              </div>
-              <div class="item-meta">
-                ${formatDatePT(r.date)} • ${formatNumber(r.odo)} km
-                ${r.notes ? `<br>${escapeHTML(r.notes)}` : ''}
-              </div>
-            </div>
-            <div class="item-right">
-              <div class="item-price">${formatEuro(r.cost)}</div>
-              <div class="item-actions">
-                <button class="action-btn edit-btn" onclick="openEditRepairModal('${r.id}')">Editar</button>
-                <button class="action-btn delete-btn" onclick="deleteItem('repair', '${r.id}')">Apagar</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      const filtered = repairFilter === 'maintenance' ? maintItems : (repairFilter === 'repair' ? repairItems : appData.repairs);
+      document.getElementById('repairs-history-list').innerHTML = filtered.length === 0
+        ? `<div class="empty-state">Sem registos nesta categoria.</div>`
+        : [...filtered].sort((a, b) => b.date.localeCompare(a.date)).map(r => {
+            const isMaint = r.category === 'maintenance';
+            return `<div class="list-item"><div class="item-left"><div class="item-title"><span class="badge ${isMaint ? 'badge-maint' : 'badge-repair'}">${isMaint ? 'Manutenção' : 'Reparação'}</span><span>${escapeHTML(r.desc)}</span></div><div class="item-meta">${formatDatePT(r.date)} • ${formatNumber(r.odo)} km${r.notes ? `<br>${escapeHTML(r.notes)}` : ''}</div></div><div class="item-right"><div class="item-price">${formatEuro(r.cost)}</div><div class="item-actions"><button class="action-btn edit-btn" onclick="openEditRepairModal('${r.id}')">Editar</button><button class="action-btn delete-btn" onclick="deleteItem('repair','${r.id}')">Apagar</button></div></div></div>`;
+          }).join('');
     }
 
     function renderDocs() {
-      const total = appData.docs.reduce((s, d) => s + d.cost, 0);
-      document.getElementById('docs-total-spent').textContent = formatEuro(total);
+      document.getElementById('docs-total-spent').textContent = formatEuro(appData.docs.reduce((s, d) => s + d.cost, 0));
       document.getElementById('docs-total-count').textContent = `${appData.docs.length} registo(s) efetuados`;
 
-      const types = [
-        { key: 'insurance', icon: '🛡️', label: 'Seguro' },
-        { key: 'iuc', icon: '🏛️', label: 'IUC' },
-        { key: 'inspection', icon: '✅', label: 'Inspeção' }
-      ];
-
-      const validityHtml = types.map(t => {
-        const ofType = appData.docs
-          .filter(d => d.type === t.key && d.validUntil)
-          .sort((a, b) => b.validUntil.localeCompare(a.validUntil));
-
-        const latest = ofType[0];
-        let chipClass = '';
-        let dateText = 'Por definir';
-        let daysText = 'Sem validade';
-
+      const types = [{key:'insurance',icon:'🛡️',label:'Seguro'},{key:'iuc',icon:'🏛️',label:'IUC'},{key:'inspection',icon:'✅',label:'Inspeção'}];
+      document.getElementById('docs-validity-bar').innerHTML = types.map(t => {
+        const latest = appData.docs.filter(d => d.type === t.key && d.validUntil).sort((a, b) => b.validUntil.localeCompare(a.validUntil))[0];
+        let chipClass = '', dateText = 'Por definir', daysText = 'Sem validade';
         if (latest) {
           dateText = formatDatePT(latest.validUntil);
           const diff = daysUntil(latest.validUntil);
           daysText = formatRemainingDays(diff);
-
-          if (diff <= 7) chipClass = 'danger';       // 7 dias ou menos / expirado -> Vermelho
-          else if (diff <= 30) chipClass = 'warn';   // 30 a 8 dias -> Amarelo
+          if (diff <= 7) chipClass = 'danger';
+          else if (diff <= 30) chipClass = 'warn';
         }
-
-        return `
-          <div class="validity-chip ${chipClass}">
-            <div class="v-title">${t.icon} ${t.label}</div>
-            <div class="v-date">${dateText}</div>
-            <div class="v-days">${daysText}</div>
-          </div>
-        `;
+        return `<div class="validity-chip ${chipClass}"><div class="v-title">${t.icon} ${t.label}</div><div class="v-date">${dateText}</div><div class="v-days">${daysText}</div></div>`;
       }).join('');
 
-      document.getElementById('docs-validity-bar').innerHTML = validityHtml;
-
-      let filtered = appData.docs;
-      if (docFilter !== 'all') filtered = appData.docs.filter(d => d.type === docFilter);
-
-      const listEl = document.getElementById('docs-history-list');
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">Sem registos de documentação nesta categoria.</div>`;
-        return;
-      }
-
-      const sorted = [...filtered].sort((a, b) => b.date.localeCompare(a.date));
-      listEl.innerHTML = sorted.map(d => {
-        const badgeClass = d.type === 'insurance' ? 'badge-insurance' : (d.type === 'iuc' ? 'badge-iuc' : 'badge-inspection');
-        const label = DOC_LABELS[d.type] || 'Documento';
-
-        let validTxt = '';
-        if (d.validUntil) {
-          const diff = daysUntil(d.validUntil);
-          let color = 'var(--muted)';
-          if (diff <= 7) color = '#f87171';
-          else if (diff <= 30) color = '#fbbf24';
-          validTxt = ` • <span style="color:${color};">Válido até ${formatDatePT(d.validUntil)} (${formatRemainingDays(diff)})</span>`;
-        }
-
-        return `
-          <div class="list-item">
-            <div class="item-left">
-              <div class="item-title">
-                <span class="badge ${badgeClass}">${label}</span>
-                <span>${formatDatePT(d.date)}</span>
-              </div>
-              <div class="item-meta">
-                Pago em ${formatDatePT(d.date)}${validTxt}
-                ${d.notes ? `<br>${escapeHTML(d.notes)}` : ''}
-              </div>
-            </div>
-            <div class="item-right">
-              <div class="item-price">${formatEuro(d.cost)}</div>
-              <div class="item-actions">
-                <button class="action-btn edit-btn" onclick="openEditDocModal('${d.id}')">Editar</button>
-                <button class="action-btn delete-btn" onclick="deleteItem('doc', '${d.id}')">Apagar</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      const filtered = docFilter === 'all' ? appData.docs : appData.docs.filter(d => d.type === docFilter);
+      document.getElementById('docs-history-list').innerHTML = filtered.length === 0
+        ? `<div class="empty-state">Sem registos de documentação.</div>`
+        : [...filtered].sort((a, b) => b.date.localeCompare(a.date)).map(d => {
+            const badgeClass = d.type === 'insurance' ? 'badge-insurance' : (d.type === 'iuc' ? 'badge-iuc' : 'badge-inspection');
+            let validTxt = '';
+            if (d.validUntil) {
+              const diff = daysUntil(d.validUntil);
+              const color = diff <= 7 ? '#f87171' : (diff <= 30 ? '#fbbf24' : 'var(--muted)');
+              validTxt = ` • <span style="color:${color};">Válido até ${formatDatePT(d.validUntil)} (${formatRemainingDays(diff)})</span>`;
+            }
+            return `<div class="list-item"><div class="item-left"><div class="item-title"><span class="badge ${badgeClass}">${DOC_LABELS[d.type] || 'Documento'}</span><span>${formatDatePT(d.date)}</span></div><div class="item-meta">Pago em ${formatDatePT(d.date)}${validTxt}${d.notes ? `<br>${escapeHTML(d.notes)}` : ''}</div></div><div class="item-right"><div class="item-price">${formatEuro(d.cost)}</div><div class="item-actions"><button class="action-btn edit-btn" onclick="openEditDocModal('${d.id}')">Editar</button><button class="action-btn delete-btn" onclick="deleteItem('doc','${d.id}')">Apagar</button></div></div></div>`;
+          }).join('');
     }
 
     function openSettings() { document.getElementById('settings-modal').classList.add('open'); }
@@ -1953,10 +1405,8 @@
       const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `My-Mercedes-C220-Backup-${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+      a.href = url; a.download = `My-Mercedes-C220-Backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click(); URL.revokeObjectURL(url);
     }
 
     function importData(e) {
@@ -1969,35 +1419,24 @@
           if (Array.isArray(parsed.fuel) && Array.isArray(parsed.repairs)) {
             appData = {
               fuel: parsed.fuel,
-              repairs: parsed.repairs.map(r => ({
-                ...r,
-                category: r.category === 'maintenance' ? 'maintenance' : 'repair'
-              })),
-              docs: Array.isArray(parsed.docs) ? parsed.docs : []
+              repairs: parsed.repairs.map(r => ({ ...r, category: r.category === 'maintenance' ? 'maintenance' : 'repair' })),
+              docs: Array.isArray(parsed.docs) ? parsed.docs : [],
+              alerts: Array.isArray(parsed.alerts) ? parsed.alerts : [],
+              specs: (parsed.specs && typeof parsed.specs === 'object') ? { custom: [], ...parsed.specs } : { custom: [] }
             };
-            saveData();
-            renderAll();
-            closeSettings();
-            alert('Dados importados com sucesso!');
-          } else {
-            alert('Ficheiro inválido.');
-          }
-        } catch {
-          alert('Erro ao ler o ficheiro.');
-        }
+            saveData(); tripUserEdited = false; renderAll(); closeSettings(); alert('Dados importados com sucesso!');
+          } else { alert('Ficheiro inválido.'); }
+        } catch { alert('Erro ao ler o ficheiro.'); }
       };
-      reader.readAsText(file);
-      e.target.value = '';
+      reader.readAsText(file); e.target.value = '';
     }
 
     function clearAllData() {
-      if (confirm('Atenção: isto vai apagar TODOS os registos (combustível, oficina e documentação). Continuar?')) {
-        appData = { fuel: [], repairs: [], docs: [] };
-        saveData();
-        renderAll();
-        closeSettings();
+      if (confirm('Atenção: isto vai apagar TODOS os registos. Continuar?')) {
+        appData = { fuel: [], repairs: [], docs: [], specs: { custom: [] }, alerts: [] };
+        saveData(); tripUserEdited = false; toggleSpecsEdit(false); renderAll(); closeSettings();
       }
     }
   </script>
 </body>
-        </html>
+</html>
